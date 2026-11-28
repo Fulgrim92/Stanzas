@@ -1,0 +1,189 @@
+== Perseus
+  + Marcus Aurelius / Τὰ εἰς ἑαυτόν (Meditations) (tlg0562.tlg001.perseus-grc2.xml; structure book×12 > chapter×17 > section×1): 486
+  + Epictetus / Ἐγχειρίδιον (Enchiridion) (tlg0557.tlg002.perseus-grc2.xml; structure chapter×53 > section×5): 53
+  + Plato / Ἀπολογία Σωκράτους (Apology) (tlg0059.tlg002.perseus-grc2.xml; structure section×26): 26
+  + Plato / Συμπόσιον (Symposium) (tlg0059.tlg011.perseus-grc2.xml; structure section×52): 52
+  + Catullus / Carmina (phi0472.phi001.perseus-lat2.xml; structure book×3 > poem×58): 3
+  + Horace / Carmina (Odes) (phi0893.phi001.perseus-lat2.xml; structure book×4 > poem×38): 103
+  + Virgil / Eclogae (phi0690.phi001.perseus-lat2.xml; structure poem×10): 10
+  + Seneca / Epistulae morales ad Lucilium (phi1017.phi015.perseus-lat2.xml; structure book×17 > letter×12 > section×5): 17
+== PoetryDB
+PoetryDB: 129 authors listed
+  + William Shakespeare (William Shakespeare): 160
+  + Emily Dickinson (Emily Dickinson): 446
+  + William Blake (William Blake): 52
+  + William Wordsworth (William Wordsworth): 2
+  + John Keats (John Keats): 29
+  ! Percy Bysshe Shelley: https://poetrydb.org/author/Percy%20Bysshe%20Shelley: HTTP Error 503: Service Unavailable; fetching poem by poem
+  + Percy Bysshe Shelley (Percy Bysshe Shelley): 289
+  ! Lord Byron: https://poetrydb.org/author/George%20Gordon%2C%20Lord%20Byron: HTTP Error 503: Service Unavailable; fetching poem by poem
+  + Lord Byron (George Gordon, Lord Byron): 308
+  + Alfred Lord Tennyson (Lord Alfred Tennyson): 43
+  + Walt Whitman (Walt Whitman): 67
+  + John Donne (John Donne): 28
+  + Elizabeth Barrett Browning (Elizabeth Barrett Browning): 32
+  + Robert Browning (Robert Browning): 66
+  + Gerard Manley Hopkins (Gerard Manley Hopkins): 26
+  - W. B. Yeats: not in PoetryDB
+  + John Milton (John Milton): 26
+  + Samuel Taylor Coleridge (Mary Elizabeth Coleridge, Samuel Coleridge): 25
+  + Robert Burns (Robert Burns): 97
+  + Edgar Allan Poe (Edgar Allan Poe): 50
+  + Christina Rossetti (Christina Rossetti): 13
+  + Andrew Marvell (Andrew Marvell): 10
+  + George Herbert (George Herbert): 16
+  + Emily Bronte (Anne Bronte, Charlotte Bronte, Emily Bronte): 32
+  + Matthew Arnold (Matthew Arnold): 8
+  - Thomas Hardy: not in PoetryDB
+  - A. E. Housman: not in PoetryDB
+  - Rudyard Kipling: not in PoetryDB
+  + Wilfred Owen (Wilfred Owen): 5
+  + Henry Wadsworth Longfellow (Henry Wadsworth Longfellow): 39
+  + Ralph Waldo Emerson (Ralph Waldo Emerson): 5
+  + Oscar Wilde (Oscar Wilde): 10
+  + Robert Herrick (Robert Herrick): 59
+  + Thomas Gray (Thomas Gray): 3
+  + John Clare (John Clare): 143
+  + Edmund Spenser (Edmund Spenser): 13
+  + Philip Sidney (Sidney Lanier, Sir Philip Sidney): 28
+  + Ben Jonson (Ben Jonson): 13
+  - Sara Teasdale: not in PoetryDB
+  + Rupert Brooke (Rupert Brooke): 21
+  + Edward Thomas (Edward Thomas): 135
+  + Henry Vaughan (Henry Vaughan): 6
+  + William Cowper (William Cowper): 23
+  + Alexander Pope (Alexander Pope): 63
+  + Robert Louis Stevenson (Robert Louis Stevenson): 44
+  + Paul Laurence Dunbar (Paul Laurence Dunbar): 9
+  - Amy Lowell: not in PoetryDB
+  + Stephen Crane (Stephen Crane): 24
+  + Lewis Carroll (Lewis Carroll): 9
+  + Edward Lear (Edward Lear): 2
+  + Walter Scott (Sir Walter Scott): 5
+== Project Gutenberg
+    dante cantos found: 101
+  + Dante Alighieri / "La Divina Commedia di Dante" (#1012): 101 (4s)  e.g. Inferno, Canto I:   Nel mezzo del cammin di nostra vita || Inferno, Canto II:   Lo giorno se n’andava, e l’aere bruno || Purgatorio, Canto XVII:   Ricorditi, lettor, se mai ne l’alpe
+  + Friedrich Nietzsche / "Also Sprach Zarathustra" (#7205): 161 (4s)  e.g. Friedrich Nietzsche: Also sprach Zarathustra || Erster Theil: Zarathustra's Vorrede. || Von alten und neuen Tafeln 12: Oh meine Brüder, ich weihe und weise euch zu einem
+  + Friedrich Nietzsche / "Jenseits von Gut und Bose" (#7204): 305 (4s)  e.g. Jenseits von Gut und Bose 1: Hauptstück: Von den Vorurtheilen der Philosophen. || Jenseits von Gut und Bose 2: Hauptstück: Der freie Geist. || Jenseits von Gut und Bose, Jenseits von : Wenn ein Weib gelehrte Neigungen hat, so ist gewöh
+  + Friedrich Nietzsche / "Gotzen-Dammerung" (#7203): 145 (4s)  e.g. Gotzen-Dammerung 1: Müssiggang ist aller Psychologie Anfang. Wie? wäre || Gotzen-Dammerung 2: Auch der Muthigste von uns hat nur selten den Muth || Gotzen-Dammerung, Irrthums; Höhepunkt de: Gesetzt, dass man das Frevelhafte einer solchen Au
+  ! gutendex frohliche wissenschaft: https://gutendex.com/books/?search=frohliche+wissenschaft&languages=de: The read operation timed out
+  - Friedrich Nietzsche / frohliche wissenschaft: no text found (46s)
+  + Friedrich Nietzsche / "Menschliches, Allzumenschliches" (#7207): 648 (4s)  e.g. Menschliches, Allzumenschliches 1: Es ist mir oft genug und immer mit grossem Befremd || Menschliches, Allzumenschliches 2: - So habe ich denn einstmals, als ich es nöthig ha || Menschliches, Allzumenschliches 317: Motiv des Angriffs. - Man greift nicht nur an, um 
+  ! gutendex morgenrote: https://gutendex.com/books/?search=morgenrote&languages=de: The read operation timed out
+  - Friedrich Nietzsche / morgenrote: no text found (46s)
+  + François de La Rochefoucauld / "Réflexions ou sentences et maximes morales" (#14913): 705 (4s)  e.g. Maxime 1: Portrait de Mme de Montespan || Maxime 2: Portrait du cardinal de Retz || Maxime 304: Nous pardonnons souvent à ceux qui nous ennuient, 
+  + Blaise Pascal / "Oeuvres de Blaise Pascal" (#29772): 0 (3s)  e.g. 
+  + Laozi / "Lau-zi dao de jing" (#7337): 81 (3s)  e.g. 第一章: 道可道，非常道。名可名，非常名。無，名天地之始﹔有，名萬物之母。 || 第二章: 天下皆知美之為美，斯惡矣﹔皆知善之為善，斯不善矣。故有無相生，難 || 第四十一章: 上士聞道，勤而行之﹔中士聞道，若存若亡﹔下士聞道，大笑之。不笑不
+  + Heinrich Heine / "BUCH DER LIEDER" (#3498): 251 (4s)  e.g. Copyright laws are changing all over the: Please take a look at the important information in || **Welcome To The World of Free Plain Van: **Etexts Readable By Both Humans and By Computers, || Die Heimkehr 1823-1824 I: In mein gar zu dunkles Leben
+  + Rainer Maria Rilke / "Neue Gedichte" (#33863): 83 (3s)  e.g. NEUE GEDICHTE: Von || FRÜHER APOLLO: Wie manches Mal durch das noch unbelaubte || KINDHEIT: Es wäre gut viel nachzudenken, um
+  + Rainer Maria Rilke / "Das Stunden-Buch" (#24288): 12 (3s)  e.g. Das Stunden-Buch:                  enthaltend die drei Bücher: || Erstes Buch:                Das Buch vom mönchischen Leben || In diesem Dorfe steht das letzte Haus so: Die Straße, die das kleine Dorf nicht hält,
+  + Rainer Maria Rilke / "Das Buch der Bilder" (#34521): 81 (3s)  e.g. DAS BUCH DER BILDER: VON || LEIPZIG: IM INSEL-VERLAG || GEBET: Nacht, stille Nacht, in die verwoben sind
+  ! gutendex duineser elegien: https://gutendex.com/books/?search=duineser+elegien&languages=de: The read operation timed out
+  - Rainer Maria Rilke / duineser elegien: no text found (46s)
+  ! gutendex gedichte goethe: https://gutendex.com/books/?search=gedichte+goethe&languages=de: The read operation timed out
+  - Johann Wolfgang von Goethe / gedichte goethe: no text found (46s)
+  + Johann Wolfgang von Goethe / "West ostlicher Divan" (#2319): 200 (3s)  e.g. **Welcome To The World of Free Plain Van: **Etexts Readable By Both Humans and By Computers, || West-östlicher Divan: by Johann Wolfgang Goethe || Ists möglich: Ists möglich, daß ich, Liebchen, dich kose,
+  ! gutendex gedichte holderlin: https://gutendex.com/books/?search=gedichte+holderlin&languages=de: The read operation timed out
+  - Friedrich Hölderlin / gedichte holderlin: no text found (46s)
+  ! gutendex gedichte eichendorff: https://gutendex.com/books/?search=gedichte+eichendorff&languages=de: The read operation timed out
+  - Joseph von Eichendorff / gedichte eichendorff: no text found (46s)
+  + Friedrich Schiller / "Einige Gedichte" (#6649): 28 (3s)  e.g. Einige Gedichte:   Friedrich von Schiller || Abschied vom Leser:   Die Muse schweigt.  Mit jungfräulichen Wangen, || Der Abend (Nach einem Gemälde):   Senke, strahlender Gott--die Fluren dürsten
+  ! gutendex gedichte morike: https://gutendex.com/books/?search=gedichte+morike&languages=de: The read operation timed out
+  - Eduard Mörike / gedichte morike: no text found (46s)
+  + Novalis / "Hymnen an die Nacht / Die Christenheit oder Europa" (#43821): 4 (3s)  e.g. Hymnen an die Nacht:                                    * || Hymnen an die Nacht: Welcher Lebendige, Sinnbegabte, liebt nicht vor al || Sehnsucht nach dem Tode:         Hinunter in der Erde Schoß,
+  + Georg Trakl / "Gedichte" (#40221): 69 (3s)  e.g. DIE RABEN:    Über den schwarzen Winkel hasten || Ludwig von Ficker zugeeignet 1:    Oft am Brunnen, wenn es dämmert, || DER SPAZIERGANG 1:    Musik summt im Gehölz am Nachmittag.
+  + Charles Baudelaire / "Les Fleurs du Mal" (#6099): 120 (3s)  e.g. LES FLEURS DU MAL: par || PRÉFACE: Charles Baudelaire avait un ami, Auguste Poulet-Ma || MADRIGAL TRISTE:   Que m'importe que tu sois sage?
+  + Paul Verlaine / "Oeuvres complètes de Paul Verlaine, Vol. 1" (#15112): 215 (3s)  e.g. POÈMES SATURNIENS: _Les Sages d'autrefois, qui valaient bien ceux-ci, || PROLOGUE: Dans ces temps fabuleux, les limbes de l'histoire, || SAGESSE I: Bon chevalier masqué qui chevauche en silence,
+  ! gutendex poesies rimbaud: https://gutendex.com/books/?search=poesies+rimbaud&languages=fr: The read operation timed out
+  - Arthur Rimbaud / poesies rimbaud: no text found (46s)
+  + Giacomo Leopardi / "I Canti" (#55236): 42 (3s)  e.g. CANTI: GIACOMO LEOPARDI || ALL'ITALIA.:   O patria mia, vedo le mura e gli archi || A SILVIA.:   Silvia, rimembri ancora
+  ! gutendex canzoniere petrarca: https://gutendex.com/books/?search=canzoniere+petrarca&languages=it: The read operation timed out
+  - Francesco Petrarca / canzoniere petrarca: no text found (46s)
+  + William Wordsworth / "Lyrical Ballads with Other Poems, 1800, Vol. 2" (#8912): 38 (3s)  e.g. LYRICAL BALLADS: WITH OTHER POEMS. || HART-LEAP WELL: Hart-Leap Well is a small spring of water, about f || _INSCRIPTION For the House (an Outhouse):   Rude is this Edifice, and Thou hast seen
+  + William Wordsworth / "Collected Poems" (#24334): 115 (4s)  e.g. Majores majora sonent: NEW YORK || AT THE SIGN OF THE LYRE.:     "At the Sign of the Lyre," || THE CLIMACTERIC.:     When do the reasoning Powers decline?
+  + John Keats / "Keats: Poems Published in 1820" (#23684): 28 (4s)  e.g. KEATS: POEMS PUBLISHED IN 1820 || PREFACE.: The text of this edition is a reprint (page for pa || TO AUTUMN. 1:   Season of mists and mellow fruitfulness,
+  + Percy Bysshe Shelley / "The Complete Poetical Works of Percy Bysshe Shelley Volume I" (#4800): 380 (5s)  e.g. THE COMPLETE: POETICAL WORKS || OXFORD EDITION.: INCLUDING MATERIALS NEVER BEFORE || TO THE MOON.: [Published (1) by Mrs. Shelley, "Posthumous Poems"
+  ! gutendex hebrew melodies: https://gutendex.com/books/?search=hebrew+melodies&languages=en: The read operation timed out
+  - Lord Byron / hebrew melodies: no text found (46s)
+  + William Blake / "Songs of Innocence and Songs of Experience" (#1934): 48 (3s)  e.g. BY WILLIAM BLAKE:                  [Picture: The Astolaf Press, Guil || INTRODUCTION: Piping down the valleys wild, || THE LITTLE GIRL LOST: In futurity
+  + William Blake / "Poetical Works" (#32276): 10 (3s)  e.g. THE BANKRUPT.:    Oft have you pray’d me, when in youth, || EPITAPH TO THE ABOVE.:    Faithful in friendship kind to all, || ALBERT TO HANNAH.:    I’ve read your letter o’er and o’er again,
+  + W. B. Yeats / "The Wind Among the Reeds" (#32233): 49 (3s)  e.g. The WIND AMONG THE REEDS: By || THE HOSTING OF THE SIDHE:     The host is riding from Knocknarea || AEDH TELLS OF A VALLEY FULL OF LOVERS:     I dreamed that I stood in a valley, and amid s
+  + W. B. Yeats / "The Wild Swans at Coole" (#32491): 64 (3s)  e.g. THE WILD SWANS AT COOLE: THE MACMILLAN COMPANY || THE WILD SWANS AT COOLE: BY || THE HAWK:     'Call down the hawk from the air;
+  + W. B. Yeats / "The Collected Works in Verse and Prose of William Butler Yea" (#49608): 104 (4s)  e.g. THE COLLECTED WORKS OF WILLIAM BUTLER YE:    POEMS LYRICAL AND NARRATIVE || THE HOSTING OF THE SIDHE:   THE host is riding from Knocknarea || TO SOME I HAVE TALKED WITH BY THE FIRE. :   WHILE I wrought out these fitful Danaan rhymes,
+  + A. E. Housman / "A Shropshire Lad" (#5720): 65 (3s)  e.g. A SHROPSHIRE LAD: By A. E. Housman || INTRODUCTION: The method of the poems in _ A Shropshire Lad _ il || (1) Pronounced Breedon. XXXI:           On Wenlock Edge the wood's in trouble;
+  + Thomas Hardy / "Wessex Poems and Other Verses" (#3167): 53 (3s)  e.g. * * * * *:                                     BY || PREFACE TO WESSEX POEMS: OF the miscellaneous collection of verse that foll || See “The Trumpet-Major”:             IN MEMORY OF ONE OF THE WRITER’S FAMIL
+  + Thomas Hardy / "Satires of Circumstance" (#2863): 106 (3s)  e.g. * * * * *:                                     BY || IN FRONT OF THE LANDSCAPE:    PLUNGING and labouring on in a tide of visions, || WITHOUT CEREMONY:    IT was your way, my dear,
+  + Rudyard Kipling / "Barrack-Room Ballads" (#2819): 40 (3s)  e.g. Dedication:  To T. A.: Contents: || Second Series (1896):      21 'Bobs' || Gentlemen-Rankers:    To the legion of the lost ones, to the cohort o
+  + Sara Teasdale / "Rivers to the Sea" (#596): 104 (3s)  e.g. PART I:   SPRING NIGHT || PART II:   INDIAN SUMMER || INDIAN SUMMER:   LYRIC night of the lingering Indian Summer,
+  + Sara Teasdale / "Love Songs" (#442): 77 (3s)  e.g. By: Sara Teasdale || To E.:      I have remembered beauty in the night, || Jewels:   If I should see your eyes again,
+  + Gerard Manley Hopkins / "Poems of Gerard Manley Hopkins" (#22403): 69 (3s)  e.g. Poems: of || CATHARINAE: HVNC LIBRVM || _35 Ribblesdale_: EARTH, sweet Earth, sweet landscape, with leavès t
+  + Christina Rossetti / "Goblin Market, The Prince's Progress, and Other Poems" (#16950): 138 (3s)  e.g. Christina Georgina Rossetti: Born, 38 Charlotte Street, Portland Place, London, || GOBLIN MARKET: Morning and evening || TWICE: I took my heart in my hand
+== 7973 passages by 68 authors, version 40fbab1abcd1
+     101  ( 10 famous)  Dante Alighieri  {'Nature': 44, 'Philosophy': 57}
+       8  (  1 famous)  Matthew Arnold  {'Nature': 7, 'Philosophy': 1}
+     486  (  8 famous)  Marcus Aurelius  {'Philosophy': 486}
+     120  ( 15 famous)  Charles Baudelaire  {'Love': 86, 'Nature': 50}
+     110  ( 26 famous)  William Blake  {'Philosophy': 49, 'Nature': 57, 'Love': 12}
+      32  (  2 famous)  Emily Bronte  {'Love': 5, 'Philosophy': 8, 'Nature': 19}
+      21  (  3 famous)  Rupert Brooke  {'Philosophy': 9, 'Nature': 8, 'Love': 6}
+      32  (  2 famous)  Elizabeth Barrett Browning  {'Love': 19, 'Nature': 17}
+      66  ( 10 famous)  Robert Browning  {'Philosophy': 41, 'Nature': 18, 'Love': 10}
+      97  (  1 famous)  Robert Burns  {'Nature': 28, 'Love': 80}
+     308  ( 10 famous)  Lord Byron  {'Love': 254, 'Nature': 66}
+       9  (  1 famous)  Lewis Carroll  {'Philosophy': 8, 'Nature': 1}
+       3  (  0 famous)  Catullus  {'Love': 3}
+     143  (  3 famous)  John Clare  {'Nature': 139, 'Love': 21}
+      25  (  3 famous)  Samuel Taylor Coleridge  {'Nature': 24, 'Love': 2}
+      23  (  1 famous)  William Cowper  {'Nature': 7, 'Philosophy': 16}
+      24  (  1 famous)  Stephen Crane  {'Nature': 11, 'Philosophy': 13, 'Love': 2}
+     446  ( 17 famous)  Emily Dickinson  {'Philosophy': 281, 'Nature': 159, 'Love': 7}
+      28  (  3 famous)  John Donne  {'Love': 24, 'Nature': 5}
+       9  (  2 famous)  Paul Laurence Dunbar  {'Nature': 5, 'Philosophy': 3, 'Love': 1}
+       5  (  0 famous)  Ralph Waldo Emerson  {'Nature': 5}
+      53  (  4 famous)  Epictetus  {'Philosophy': 53}
+     200  (  2 famous)  Johann Wolfgang von Goethe  {'Love': 134, 'Nature': 83}
+       3  (  0 famous)  Thomas Gray  {'Nature': 3}
+     159  (  4 famous)  Thomas Hardy  {'Philosophy': 96, 'Nature': 49, 'Love': 18}
+     251  ( 10 famous)  Heinrich Heine  {'Love': 179, 'Nature': 129}
+      16  (  3 famous)  George Herbert  {'Nature': 6, 'Philosophy': 9, 'Love': 1}
+      59  (  1 famous)  Robert Herrick  {'Love': 41, 'Nature': 24}
+      95  (  8 famous)  Gerard Manley Hopkins  {'Nature': 92, 'Love': 7}
+     103  (  9 famous)  Horace  {'Nature': 33, 'Philosophy': 66, 'Love': 10}
+      65  (  8 famous)  A. E. Housman  {'Nature': 61, 'Love': 9}
+      13  (  4 famous)  Ben Jonson  {'Nature': 2, 'Love': 11}
+      57  ( 23 famous)  John Keats  {'Nature': 57, 'Love': 2}
+      40  (  3 famous)  Rudyard Kipling  {'Philosophy': 33, 'Love': 2, 'Nature': 5}
+      81  (  7 famous)  Laozi  {'Philosophy': 81}
+       2  (  1 famous)  Edward Lear  {'Nature': 2}
+      42  ( 11 famous)  Giacomo Leopardi  {'Philosophy': 18, 'Nature': 21, 'Love': 5}
+      39  (  7 famous)  Henry Wadsworth Longfellow  {'Nature': 31, 'Philosophy': 8, 'Love': 2}
+      10  (  0 famous)  Andrew Marvell  {'Love': 6, 'Nature': 4}
+      26  ( 14 famous)  John Milton  {'Philosophy': 16, 'Love': 2, 'Nature': 8}
+    1259  (  8 famous)  Friedrich Nietzsche  {'Philosophy': 693, 'Nature': 524, 'Love': 84}
+       4  (  3 famous)  Novalis  {'Philosophy': 2, 'Nature': 1, 'Love': 2}
+       5  (  2 famous)  Wilfred Owen  {'Nature': 2, 'Philosophy': 3}
+      78  (  0 famous)  Plato  {'Philosophy': 26, 'Love': 52}
+      50  ( 12 famous)  Edgar Allan Poe  {'Nature': 33, 'Philosophy': 13, 'Love': 8}
+      63  (  4 famous)  Alexander Pope  {'Philosophy': 43, 'Nature': 11, 'Love': 10}
+     176  (  7 famous)  Rainer Maria Rilke  {'Nature': 113, 'Philosophy': 59, 'Love': 7}
+     705  ( 17 famous)  François de La Rochefoucauld  {'Philosophy': 661, 'Love': 42, 'Nature': 2}
+     151  ( 15 famous)  Christina Rossetti  {'Nature': 93, 'Love': 30, 'Philosophy': 41}
+      28  (  0 famous)  Friedrich Schiller  {'Nature': 15, 'Love': 10, 'Philosophy': 12}
+       5  (  1 famous)  Walter Scott  {'Nature': 5}
+      17  (  3 famous)  Seneca  {'Philosophy': 15, 'Nature': 1, 'Love': 1}
+     160  ( 14 famous)  William Shakespeare  {'Love': 130, 'Nature': 49}
+     669  ( 33 famous)  Percy Bysshe Shelley  {'Nature': 350, 'Philosophy': 278, 'Love': 77}
+      28  (  5 famous)  Philip Sidney  {'Nature': 18, 'Love': 15}
+      13  (  5 famous)  Edmund Spenser  {'Love': 8, 'Nature': 5}
+      44  (  0 famous)  Robert Louis Stevenson  {'Nature': 43, 'Love': 6}
+     181  (  9 famous)  Sara Teasdale  {'Nature': 119, 'Love': 90}
+      43  (  7 famous)  Alfred Lord Tennyson  {'Philosophy': 20, 'Nature': 22, 'Love': 2}
+     135  ( 10 famous)  Edward Thomas  {'Nature': 132, 'Love': 16}
+      69  (  5 famous)  Georg Trakl  {'Nature': 69, 'Love': 3}
+       6  (  1 famous)  Henry Vaughan  {'Nature': 4, 'Philosophy': 1, 'Love': 2}
+     215  (  0 famous)  Paul Verlaine  {'Love': 158, 'Nature': 63}
+      10  (  3 famous)  Virgil  {'Nature': 9, 'Love': 2}
+      67  (  3 famous)  Walt Whitman  {'Love': 7, 'Philosophy': 33, 'Nature': 30}
+      10  (  1 famous)  Oscar Wilde  {'Nature': 9, 'Love': 5}
+     155  (  3 famous)  William Wordsworth  {'Nature': 151, 'Love': 6}
+     217  ( 17 famous)  W. B. Yeats  {'Love': 45, 'Nature': 122, 'Philosophy': 71}
