@@ -1,7 +1,7 @@
 {
- "version": "9aa14f577f83",
- "built": "2026-11-28T15:38:39Z",
- "total": 9632,
+ "version": "45ed47b8eb10",
+ "built": "2026-11-28T15:52:12Z",
+ "total": 9648,
  "shards": [
   {
    "author": "Dante Alighieri",
@@ -191,8 +191,8 @@
    "file": "catullus.json",
    "count": 115,
    "famous": 9,
-   "hash": "6d39e915c1eb",
-   "bytes": 118688,
+   "hash": "55efee853472",
+   "bytes": 123816,
    "cats": {
     "Love": 111,
     "Nature": 6
@@ -328,12 +328,12 @@
   {
    "author": "Joseph von Eichendorff",
    "file": "joseph-von-eichendorff.json",
-   "count": 31,
+   "count": 33,
    "famous": 1,
-   "hash": "49fbbe9e88f1",
-   "bytes": 42541,
+   "hash": "7856c3f4deba",
+   "bytes": 45191,
    "cats": {
-    "Nature": 27,
+    "Nature": 29,
     "Love": 14
    },
    "langs": [
@@ -359,8 +359,8 @@
    "file": "epictetus.json",
    "count": 53,
    "famous": 4,
-   "hash": "0649e8824c32",
-   "bytes": 103334,
+   "hash": "715a9df76cbc",
+   "bytes": 126624,
    "cats": {
     "Philosophy": 53
    },
@@ -585,13 +585,13 @@
   {
    "author": "Victor Hugo",
    "file": "victor-hugo.json",
-   "count": 50,
+   "count": 52,
    "famous": 0,
-   "hash": "db25cfc716e7",
-   "bytes": 142308,
+   "hash": "7390c7185683",
+   "bytes": 146405,
    "cats": {
     "Philosophy": 22,
-    "Nature": 28,
+    "Nature": 30,
     "Love": 2
    },
    "langs": [
@@ -783,14 +783,14 @@
   {
    "author": "John Milton",
    "file": "john-milton.json",
-   "count": 43,
+   "count": 46,
    "famous": 17,
-   "hash": "ed9a93c169e5",
-   "bytes": 844443,
+   "hash": "1e946c78837d",
+   "bytes": 855710,
    "cats": {
-    "Philosophy": 31,
+    "Philosophy": 33,
     "Love": 3,
-    "Nature": 10
+    "Nature": 11
    },
    "langs": [
     "en"
@@ -861,8 +861,8 @@
    "file": "friedrich-nietzsche.json",
    "count": 1165,
    "famous": 7,
-   "hash": "6e188e05bb07",
-   "bytes": 2299855,
+   "hash": "262588900edd",
+   "bytes": 2468376,
    "cats": {
     "Love": 5,
     "Philosophy": 1164,
@@ -984,8 +984,8 @@
    "file": "francois-de-la-rochefoucauld.json",
    "count": 696,
    "famous": 7,
-   "hash": "5c360ea62bbb",
-   "bytes": 393025,
+   "hash": "97401686d225",
+   "bytes": 394012,
    "cats": {
     "Philosophy": 696
    },
@@ -1237,12 +1237,12 @@
   {
    "author": "Ludwig Uhland",
    "file": "ludwig-uhland.json",
-   "count": 136,
+   "count": 138,
    "famous": 0,
-   "hash": "3a5b65774856",
-   "bytes": 213010,
+   "hash": "23a3a5e552a1",
+   "bytes": 214557,
    "cats": {
-    "Nature": 124,
+    "Nature": 126,
     "Love": 23
    },
    "langs": [
@@ -1267,12 +1267,12 @@
   {
    "author": "Paul Verlaine",
    "file": "paul-verlaine.json",
-   "count": 342,
+   "count": 349,
    "famous": 0,
-   "hash": "7c7018d3d5d6",
-   "bytes": 521309,
+   "hash": "cbff77d87465",
+   "bytes": 533660,
    "cats": {
-    "Love": 277,
+    "Love": 284,
     "Nature": 78
    },
    "langs": [

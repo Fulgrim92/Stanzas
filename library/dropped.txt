@@ -173,6 +173,7 @@ Christian Morgenstern | Kronprätendenten | Kronprätendenten | not a page of th
 Christian Morgenstern | Der Lattenzaun | Der Lattenzaun | not a page of the author's own works | 
 Christian Morgenstern | Das Lied vom blonden Korken | Das Lied vom blonden Korken | not a page of the author's own works | 
 Christian Morgenstern | Lunovis | Lunovis | not a page of the author's own works | 
+Christian Morgenstern | Maimorgen | Maimorgen | not a page of the author's own works | 
 Christian Morgenstern | Die Mitternachtsmaus | Die Mitternachtsmaus | not a page of the author's own works | 
 Christian Morgenstern | Mondendinge | Mondendinge | not a page of the author's own works | 
 Christian Morgenstern | Das Mondschaf | Das Mondschaf | not a page of the author's own works | 
@@ -201,6 +202,7 @@ Christian Morgenstern | Die Trichter | Die Trichter | not a page of the author's
 Christian Morgenstern | Überwinde! Jede Stunde | Überwinde! Jede Stunde | not a page of the author's own works | 
 Christian Morgenstern | Die unmögliche Tatsache | Die unmögliche Tatsache | not a page of the author's own works | 
 Christian Morgenstern | Unter Schwarzkünstlern | Unter Schwarzkünstlern | not a page of the author's own works | 
+Christian Morgenstern | Unter Zeiten | Unter Zeiten | not a page of the author's own works | 
 Christian Morgenstern | Vice versa | Vice versa | not a page of the author's own works | 
 Christian Morgenstern | Der vorgeschlafene Heilschlaf | Der vorgeschlafene Heilschlaf | not a page of the author's own works | 
 Christian Morgenstern | Der Walfafisch oder Das Überwasser | Der Walfafisch oder Das Überwasser | not a page of the author's own works | 
@@ -240,6 +242,8 @@ Clemens Brentano | Romanzen vom Rosenkranz/Romanze XV: Meliore und Biondetta –
 Clemens Brentano | Romanzen vom Rosenkranz/Romanze XVI: Kosme krank – Pietros Garten brennt | Romanze XVI: Kosme krank – Pietros Garten brennt | not a page of the author's own works | 
 Clemens Brentano | Romanzen vom Rosenkranz/Romanze XVII: Totenmesse – Meliore und Rosablanka beichten | Romanze XVII: Totenmesse – Meliore und Rosablanka  | not a page of the author's own works | 
 Clemens Brentano | Romanzen vom Rosenkranz/Romanze XVIII: Biondetta ersticht sich | Romanze XVIII: Biondetta ersticht sich | not a page of the author's own works | 
+Clemens Brentano | Romanzen vom Rosenkranz/Romanze XIX: Moles in Biondettens Leiche | Romanze XIX: Moles in Biondettens Leiche | not a page of the author's own works | 
+Clemens Brentano | Romanzen vom Rosenkranz/Romanze XX: Rosarosens Leichenzug | Romanze XX: Rosarosens Leichenzug | not a page of the author's own works | 
 Clemens Brentano | Romanzen vom Rosenkranz/Anmerkungen | I.0 Zu den ausgeführten Dichtungen | not a page of the author's own works | 
 Clemens Brentano | Als Herr Künzel neulich bat | Als Herr Künzel neulich bat | not a page of the author's own works | 
 Clemens Brentano | Kennt ihr das Fräulein Dienchen nicht ... | Kennt ihr das Fräulein Dienchen nicht ... | not a page of the author's own works | 
@@ -473,6 +477,7 @@ Friedrich Hölderlin | Lied der Freundschaft | Lied der Freundschaft | not a pag
 Friedrich Hölderlin | Sokrates und Alcibiades | Sokrates und Alcibiades | not a page of the author's own works | 
 Friedrich Hölderlin | Das Unverzeihliche | Das Unverzeihliche | not a page of the author's own works | 
 Friedrich Hölderlin | Der Winkel von Hahrdt | Der Winkel von Hahrdt | not a page of the author's own works | 
+Friedrich Nietzsche | Dionysos-Dithyramben | Dionysos-Dithyramben. | not a page of the author's own works | 
 Friedrich Nietzsche | An den Mistral | An den Mistral | not a page of the author's own works | 
 Friedrich Nietzsche | An Goethe | An Goethe | not a page of the author's own works | 
 Friedrich Nietzsche | Dichters Berufung | Dichters Berufung | not a page of the author's own works | 
@@ -504,6 +509,9 @@ Friedrich Nietzsche | Vogel-Urtheil | Vogel-Urtheil | not a page of the author's
 Friedrich Nietzsche | Von der Armut des Reichsten | Von der Armut des Reichsten | not a page of the author's own works | 
 Friedrich Nietzsche | Zwischen Raubvögeln | Zwischen Raubvögeln | not a page of the author's own works | 
 Friedrich Rückert | Dank an die Glückwünschenden zum 16. Mai 1863 | Dank an die Glückwünschenden zum 16. Mai 1863 | not a page of the author's own works | 
+Friedrich Rückert | Einladung auf Weihnachten | Einladung auf Weihnachten | not a page of the author's own works | 
+Friedrich Rückert | Einladung auf Weihnachten | Nachtrag | not a page of the author's own works | 
+Friedrich Rückert | Des fremden Kindes heiliger Christ | Des fremden Kindes heiliger Christ | not a page of the author's own works | 
 Friedrich Rückert | Der Gartenlaube! | Friedrich Rückert. | not a page of the author's own works | 
 Friedrich Rückert | Herbstblumen | Herbstblumen | not a page of the author's own works | 
 Friedrich Rückert | Ich hatte dich lieb! | Ich hatte dich lieb! | not a page of the author's own works | 
@@ -1397,6 +1405,8 @@ Georg Heym | Der Schläfer im Walde | Der Schläfer im Walde | not a page of the
 Georg Heym | Schwarze Visionen | Schwarze Visionen | not a page of the author's own works | 
 Georg Heym | Sonnwendtag | Sonnwendtag | not a page of the author's own works | 
 Georg Heym | Styx | Styx | not a page of the author's own works | 
+Georg Heym | Die Tote im Wasser | Die Tote im Wasser | not a page of the author's own works | 
+Georg Heym | Die Vorstadt | Die Vorstadt | not a page of the author's own works | 
 Georg Heym | Wolken | Wolken | not a page of the author's own works | 
 Georg Heym | Die Züge | Die Züge | not a page of the author's own works | 
 Gérard de Nerval | Contre Sainte-Beuve/Gérard de Nerval | ix GÉRARD DE NERVAL | not a page of the author's own works | 
@@ -1803,6 +1813,8 @@ Johann Wolfgang von Goethe | Der Gott und die Bajadere | Der Gott und die Bajade
 Johann Wolfgang von Goethe | Das Göttliche | Das Göttliche. | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Götz von Berlichingen mit der eisernen Hand | Liebetraut | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Gränzen der Menschheit (1789) | Gränzen der Menschheit. | not a page of the author's own works | 
+Johann Wolfgang von Goethe | Gränzen der Menschheit (1827) | Gränzen der Menschheit | not a page of the author's own works | 
+Johann Wolfgang von Goethe | Harfenspieler | Harfenspieler | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Harzreise im Winter | Harzreise im Winter. | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Heidenröslein | Heidenröslein. | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Das Heilige und Heiligste | Das Heilige und Heiligste | not a page of the author's own works | 
@@ -1860,6 +1872,7 @@ Johann Wolfgang von Goethe | Prometheus (Gedicht, frühe Fassung) | Prometheus |
 Johann Wolfgang von Goethe | Prometheus (Gedicht, späte Fassung) | Prometheus | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Rastlose Liebe | Rastlose Liebe. | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Der Rathsherr | Der Rathsherr | not a page of the author's own works | 
+Johann Wolfgang von Goethe | Sängerwürde | Sängerwürde | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Schäfers Klagelied | Schäfers Klagelied | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Der Schatzgräber | Der Schatzgräber | not a page of the author's own works | 
 Johann Wolfgang von Goethe | Scheintod | Scheintod | not a page of the author's own works | 
@@ -1962,6 +1975,8 @@ Ludwig Uhland | Entschluß | Entschluß | not a page of the author's own works |
 Ludwig Uhland | Fräuleins Wache | Fräuleins Wache | not a page of the author's own works | 
 Ludwig Uhland | Freie Kunst | Freie Kunst | not a page of the author's own works | 
 Ludwig Uhland | Frühlingsglaube | Frühlingsglaube | not a page of the author's own works | 
+Ludwig Uhland | Frühlingslieder | Frühlingslieder | not a page of the author's own works | 
+Ludwig Uhland |  | Gedichte von Ludwig Uhland | if fold(title.strip( .)) in (fold(author), fold(author.spl | Vorwort.
 Ludwig Uhland | Gesang der Jünglinge | Gesang der Jünglinge | not a page of the author's own works | 
 Ludwig Uhland | Gesang der Nonnen | Gesang der Nonnen | not a page of the author's own works | 
 Ludwig Uhland | Des Goldschmieds Töchterlein | Des Goldschmieds Töchterlein | not a page of the author's own works | 
@@ -1990,6 +2005,7 @@ Ludwig Uhland | Lied eines Armen | Lied eines Armen | not a page of the author's
 Ludwig Uhland | Lied eines deutschen Sängers | Lied eines deutschen Sängers | not a page of the author's own works | 
 Ludwig Uhland | Lindheimer | Lindheimer | not a page of the author's own works | 
 Ludwig Uhland | Maiklage | Maiklage | not a page of the author's own works | 
+Ludwig Uhland | Mein Gesang | Mein Gesang | not a page of the author's own works | 
 Ludwig Uhland | Metzelsuppenlied | Metzelsuppenlied | not a page of the author's own works | 
 Ludwig Uhland | Mönch und Schäfer | Mönch und Schäfer | not a page of the author's own works | 
 Ludwig Uhland | Nachts | Nachts | not a page of the author's own works | 
@@ -2042,6 +2058,7 @@ Ludwig Uhland | Schlimme Nachbarschaft | Schlimme Nachbarschaft | not a page of 
 Ludwig Uhland | Schlußsonett | Schlußsonett | not a page of the author's own works | 
 Ludwig Uhland | Der Schmied | Der Schmied | not a page of the author's own works | 
 Ludwig Uhland | Seliger Tod | Seliger Tod | not a page of the author's own works | 
+Ludwig Uhland | Die Siegesbotschaft | Die Siegesbotschaft | not a page of the author's own works | 
 Ludwig Uhland |  | Wir sollten eine schwärzre Nacht erwarten | if len(verse) < 3 and len( .join(verse)) < 80: | Mit unsrem Frevel gegen die Musik;
 Ludwig Uhland |  | Hier ist kein Frevel! Meiner Dame Herz | if len(verse) < 3 and len( .join(verse)) < 80: | Möcht’ ich ersteigen auf der Töne Leiter.
 Ludwig Uhland |  | O trauet Eurer Leiter nicht zu sehr! | if len(verse) < 3 and len( .join(verse)) < 80: | Es krachen, brechen alle Stufen.
@@ -3179,6 +3196,7 @@ Theodor Storm | Der Schimmelreiter | Ernst Storm, | not a page of the author's o
 Theodor Storm | Schleswig-holsteinische Gräber | Schleswig-holsteinische Gräber. | not a page of the author's own works | 
 Theodor Storm | Schleswig-Holsteinische Sagen | Schleswig-Holsteinische Sagen. | not a page of the author's own works | 
 Theodor Storm | Schließe mir die Augen beide | Schließe mir die Augen beide | not a page of the author's own works | 
+Theodor Storm |  | Schneewittchen | drama scene | 
 Theodor Storm | Sprich, bist du stark | Sprich, bist du stark | not a page of the author's own works | 
 Theodor Storm | Sturmnacht | Sturmnacht | not a page of the author's own works | 
 Theodor Storm | Tannkönig | Tannkönig | not a page of the author's own works | 
@@ -3920,6 +3938,7 @@ John Milton | Comus and other poems/Sonnets/Sonnet 4 | Sonnet 4 | periodical or 
 John Milton | Comus and other poems/Lycidas | Lycidas | periodical or play page | 
 John Milton | Comus and other poems/Sonnets/Sonnet 1 | Sonnet 1 | periodical or play page | 
 John Milton | Poems of Mr. John Milton, Both English and Latin, Compos'd at several times | On May Morning | duplicate of an earlier source | NOw the bright morning Star, Dayes harbinger,
+John Milton | Comus and other poems/On the morning of Christs Nativity | On the morning of Christs Nativity | periodical or play page | 
 John Milton | Paradise Lost | Book I | duplicate of an earlier source | Of Man's first disobedience, and the fruit
 John Milton | Paradise Lost | Book II | if avg > 75 or len(verse) > 900 or prose_like(verse): | High on a throne of royal state, which far
 John Milton | Paradise Lost | Book III | duplicate of an earlier source | Hail, holy Light, offspring of Heaven firstborn,
