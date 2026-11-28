@@ -1,7 +1,7 @@
 {
- "version": "2c878a09021b",
- "built": "2026-11-28T12:51:03Z",
- "total": 8237,
+ "version": "fbd743579068",
+ "built": "2026-11-28T13:20:37Z",
+ "total": 8286,
  "shards": [
   {
    "author": "Dante Alighieri",
@@ -329,8 +329,8 @@
    "file": "epictetus.json",
    "count": 53,
    "famous": 4,
-   "hash": "180377c44d46",
-   "bytes": 73027,
+   "hash": "6a9460fa7c50",
+   "bytes": 127476,
    "cats": {
     "Philosophy": 53
    },
@@ -613,12 +613,26 @@
    ]
   },
   {
+   "author": "Michel de Montaigne",
+   "file": "michel-de-montaigne.json",
+   "count": 44,
+   "famous": 0,
+   "hash": "dc0722185593",
+   "bytes": 557601,
+   "cats": {
+    "Philosophy": 44
+   },
+   "langs": [
+    "fr"
+   ]
+  },
+  {
    "author": "Friedrich Nietzsche",
    "file": "friedrich-nietzsche.json",
    "count": 1164,
    "famous": 7,
-   "hash": "568f9fdd16e7",
-   "bytes": 1895706,
+   "hash": "d2b1c83e8df0",
+   "bytes": 2253712,
    "cats": {
     "Philosophy": 1164,
     "Love": 4,
@@ -776,6 +790,20 @@
     "Love": 12,
     "Nature": 10,
     "Philosophy": 14
+   },
+   "langs": [
+    "de"
+   ]
+  },
+  {
+   "author": "Arthur Schopenhauer",
+   "file": "arthur-schopenhauer.json",
+   "count": 5,
+   "famous": 0,
+   "hash": "39bbafb52b8a",
+   "bytes": 225360,
+   "cats": {
+    "Philosophy": 5
    },
    "langs": [
     "de"

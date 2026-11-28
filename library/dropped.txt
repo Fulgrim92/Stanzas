@@ -125,6 +125,24 @@ François de La Rochefoucauld | Réflexions ou sentences et maximes morales · R
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 10 | duplicate of an earlier source | Les femmes qui aiment pardonnent plus aisément les grandes i
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 12 | duplicate of an earlier source | C'est en quelque sorte se donner part aux belles actions que
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 13 | duplicate of an earlier source | La plus véritable marque d'être né avec de grandes qualités,
+Arthur Schopenhauer | Aphorismen zur Lebensweisheit | Schopenhauer | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Aphorismen zur Lebensweisheit
+Arthur Schopenhauer | Aphorismen zur Lebensweisheit | Inhalt | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Einleitung Kapitel I. Grundeinteilung. Kapitel II. Von dem, 
+Arthur Schopenhauer | Aphorismen zur Lebensweisheit | _Le bonheur n'est pas chose aisée: il est très dif | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | *Chamfort.*
+Arthur Schopenhauer | Aphorismen zur Lebensweisheit | Einleitung. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Ich nehme den Begriff der Lebensweisheit hier gänzlich im im
+Michel de Montaigne | Essais de Montaigne | Au lecteur | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Cette version électronique reproduit dans son intégralité la
+Michel de Montaigne | Essais de Montaigne | 1907 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | * Édition se suffisant à elle-même
+Michel de Montaigne | Essais de Montaigne | TABLE GÉNÉRALE DES CHAPITRES | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | ET
+Michel de Montaigne | Essais de Montaigne | Volume | prose unit under 200 characters | AV LECTEVR.--L'auteur au lecteur                            
+Michel de Montaigne | Essais de Montaigne | ANNEXE. | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | CLASSIFICATION DES CHAPITRES D'APRÈS L'ORDRE ALPHABÉTIQUE DE
+Michel de Montaigne | Essais de Montaigne | =Jalousie= (Sur la),--(III, 5), =III=. | prose unit under 200 characters | =Jeunesse= (Sur la),--(I, 57), =I=.
+Michel de Montaigne | Essais de Montaigne | =Obéissance= (De l') à ses supérieurs,--(I, 46), = | prose unit under 200 characters | =Oisiveté= (Sur l'),--(I, 8), I;--(II, 21), =II=.
+Michel de Montaigne | Essais de Montaigne | =Torture= (Sur la),--(II, 5), =I=. | prose unit under 200 characters | =Tranquillité d'âme= (Sur la) dans les circonstances graves,
+Michel de Montaigne | Essais de Montaigne | ESSAIS | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | DE
+Michel de Montaigne | Essais de Montaigne | CHAPITRE X. | prose unit under 200 characters | Du parler prompt ou tardif.
+Michel de Montaigne | Essais de Montaigne | CHAPITRE XVII. | prose unit under 200 characters | De la peur.
+Michel de Montaigne | Essais de Montaigne | SONNETS | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | I
+Michel de Montaigne | Essais de Montaigne | Pages. | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | AVERTISSEMENT DU TRADUCTEUR.                                
+Michel de Montaigne | Essais de Montaigne | ERRATA DU PREMIER VOLUME. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Page 502, lig. 43.--Au lieu de: «esfleuée» lire: «esleuée»
 Heinrich Heine | Buch der Lieder | Buch der Lieder | if fold(title.strip( .)) == fold(work) and len(verse) < 6: | by Heinrich Heine
 Heinrich Heine | Buch der Lieder | IV | if len(verse) < 3 and len( .join(verse)) < 80: | Der arme Peter
 Heinrich Heine | Buch der Lieder | X | if re.search(rgutenberg|e-?texts?\b|small print, joined, r | Epilog
