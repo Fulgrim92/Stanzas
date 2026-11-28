@@ -63,41 +63,41 @@ PoetryDB: 129 authors listed
 == Wikisource (de, it, fr)
   + Alphonse de Lamartine (fr, Wikisource 2026-11-28): 43 kept, 47 dropped of 90
   + Annette von Droste-Hülshoff (de, Wikisource 2026-11-28): 0 kept, 15 dropped of 15
-  + Christian Morgenstern (de, Wikisource 2026-11-28): 7 kept, 91 dropped of 98
-  + Clemens Brentano (de, Wikisource 2026-11-28): 0 kept, 28 dropped of 28
-  + Conrad Ferdinand Meyer (de, Wikisource 2026-11-28): 24 kept, 155 dropped of 179
-  + Eduard Mörike (de, Wikisource 2026-11-28): 4 kept, 44 dropped of 48
+  + Christian Morgenstern (de, Wikisource 2026-11-28): 98 kept, 0 dropped of 98
+  + Clemens Brentano (de, Wikisource 2026-11-28): 24 kept, 4 dropped of 28
+  + Conrad Ferdinand Meyer (de, Wikisource 2026-11-28): 178 kept, 1 dropped of 179
+  + Eduard Mörike (de, Wikisource 2026-11-28): 35 kept, 13 dropped of 48
   + Francesco Petrarca (it, Wikisource 2026-11-28): 0 kept, 6 dropped of 6
   + Friedrich Gottlieb Klopstock (de, Wikisource 2026-11-28): 0 kept, 1 dropped of 1
-  + Friedrich Hölderlin (de, Wikisource 2026-11-28): 7 kept, 23 dropped of 30
-  + Friedrich Nietzsche (de, Wikisource 2026-11-28): 1 kept, 31 dropped of 32
-  + Friedrich Rückert (de, Wikisource 2026-11-28): 1 kept, 12 dropped of 13
-  + Friedrich Schiller (de, Wikisource 2026-11-28): 12 kept, 861 dropped of 873
-  + Georg Heym (de, Wikisource 2026-11-28): 14 kept, 28 dropped of 42
+  + Friedrich Hölderlin (de, Wikisource 2026-11-28): 30 kept, 0 dropped of 30
+  + Friedrich Nietzsche (de, Wikisource 2026-11-28): 30 kept, 2 dropped of 32
+  + Friedrich Rückert (de, Wikisource 2026-11-28): 12 kept, 1 dropped of 13
+  + Friedrich Schiller (de, Wikisource 2026-11-28): 164 kept, 79 dropped of 243
+  + Georg Heym (de, Wikisource 2026-11-28): 42 kept, 0 dropped of 42
   + Gérard de Nerval (fr, Wikisource 2026-11-28): 12 kept, 132 dropped of 144
   + Giacomo Leopardi (it, Wikisource 2026-11-28): 2 kept, 1 dropped of 3
-  + Heinrich Heine (de, Wikisource 2026-11-28): 4 kept, 3 dropped of 7
-  + Hugo von Hofmannsthal (de, Wikisource 2026-11-28): 4 kept, 34 dropped of 38
-  + Johann Wolfgang von Goethe (de, Wikisource 2026-11-28): 26 kept, 335 dropped of 361
-  + Joseph von Eichendorff (de, Wikisource 2026-11-28): 33 kept, 43 dropped of 76
-  + Ludwig Uhland (de, Wikisource 2026-11-28): 138 kept, 130 dropped of 268
-  + Matthias Claudius (de, Wikisource 2026-11-28): 3 kept, 8 dropped of 11
-  + Nikolaus Lenau (de, Wikisource 2026-11-28): 12 kept, 30 dropped of 42
+  + Heinrich Heine (de, Wikisource 2026-11-28): 577 kept, 32 dropped of 609
+  + Hugo von Hofmannsthal (de, Wikisource 2026-11-28): 38 kept, 0 dropped of 38
+  + Johann Wolfgang von Goethe (de, Wikisource 2026-11-28): 170 kept, 191 dropped of 361
+  + Joseph von Eichendorff (de, Wikisource 2026-11-28): 76 kept, 0 dropped of 76
+  + Ludwig Uhland (de, Wikisource 2026-11-28): 223 kept, 45 dropped of 268
+  + Matthias Claudius (de, Wikisource 2026-11-28): 10 kept, 1 dropped of 11
+  + Nikolaus Lenau (de, Wikisource 2026-11-28): 36 kept, 6 dropped of 42
   + Paul Verlaine (fr, Wikisource 2026-11-28): 236 kept, 112 dropped of 348
   + Pierre de Ronsard (fr, Wikisource 2026-11-28): 2 kept, 0 dropped of 2
-  + Rainer Maria Rilke (de, Wikisource 2026-11-28): 204 kept, 334 dropped of 538
-  + Stéphane Mallarmé (fr, Wikisource 2026-11-28): 223 kept, 401 dropped of 624
-  + Theodor Fontane (de, Wikisource 2026-11-28): 102 kept, 181 dropped of 283
-  + Theodor Storm (de, Wikisource 2026-11-28): 11 kept, 61 dropped of 72
+  + Rainer Maria Rilke (de, Wikisource 2026-11-28): 521 kept, 17 dropped of 538
+  + Stéphane Mallarmé (fr, Wikisource 2026-11-28): 225 kept, 410 dropped of 635
+  + Theodor Fontane (de, Wikisource 2026-11-28): 262 kept, 34 dropped of 296
+  + Theodor Storm (de, Wikisource 2026-11-28): 66 kept, 6 dropped of 72
   + Ugo Foscolo (it, Wikisource 2026-11-28): 12 kept, 5 dropped of 17
   + Victor Hugo (fr, Wikisource 2026-11-28): 52 kept, 1 dropped of 53
 == Project Gutenberg
     dante cantos found: 101
-  + Dante Alighieri / "La Divina Commedia di Dante" (#1012, GITenberg): 101 kept, 0 dropped, 0 untitled lines (3s)  e.g. Inferno, Canto I: Nel mezzo del cammin di nostra vita || Inferno, Canto II: Lo giorno se n’andava, e l’aere bruno || Inferno, Canto III: ‘Per me si va ne la città dolente, || Purgatorio, Canto XVII: Ricorditi, lettor, se mai ne l’alpe
-  + Friedrich Nietzsche / "Also Sprach Zarathustra" (#7205, GITenberg): 75 kept, 8 dropped, 291 untitled lines (4s)  e.g. Erster Theil 2: Zarathustra stieg allein das Gebirge abwärts und N || Von den Lehrstühlen der Tugend: Man rühmte Zarathustra einen Weisen, der gut vom S || Von den Hinterweltlern: Einst warf auch Zarathustra seinen Wahn jenseits d || Von den Gelehrten: Als ich im Schlafe lag, da frass ein Schaf am Ephe
+  + Dante Alighieri / "La Divina Commedia di Dante" (#1012, GITenberg): 101 kept, 0 dropped, 0 untitled lines (4s)  e.g. Inferno, Canto I: Nel mezzo del cammin di nostra vita || Inferno, Canto II: Lo giorno se n’andava, e l’aere bruno || Inferno, Canto III: ‘Per me si va ne la città dolente, || Purgatorio, Canto XVII: Ricorditi, lettor, se mai ne l’alpe
+  + Friedrich Nietzsche / "Also Sprach Zarathustra" (#7205, GITenberg): 74 kept, 9 dropped, 291 untitled lines (4s)  e.g. Erster Theil 2: Zarathustra stieg allein das Gebirge abwärts und N || Von den Lehrstühlen der Tugend: Man rühmte Zarathustra einen Weisen, der gut vom S || Von den Hinterweltlern: Einst warf auch Zarathustra seinen Wahn jenseits d || Von den Gelehrten: Als ich im Schlafe lag, da frass ein Schaf am Ephe
   + Friedrich Nietzsche / "Jenseits von Gut und Bose" (#7204, GITenberg): 296 kept, 0 dropped, 0 untitled lines (3s)  e.g. Jenseits von Gut und Böse 1: Der Wille zur Wahrheit, der uns noch zu manchem Wa || Jenseits von Gut und Böse 2: "Wie könnte Etwas aus seinem Gegensatz entstehn? Z || Jenseits von Gut und Böse 3: Nachdem ich lange genug den Philosophen zwischen d || Jenseits von Gut und Böse 149: Was eine Zeit als böse empfindet, ist gewöhnlich e
   + Friedrich Nietzsche / "Gotzen-Dammerung" (#7203, GITenberg): 145 kept, 0 dropped, 0 untitled lines (3s)  e.g. Götzen-Dämmerung, Teil 1, 1: Müssiggang ist aller Psychologie Anfang. Wie? wäre || Götzen-Dämmerung, Teil 1, 2: Auch der Muthigste von uns hat nur selten den Muth || Götzen-Dämmerung, Teil 1, 3: Um allein zu leben, muss man ein Thier oder ein Go || Moral als Widernatur 5: Gesetzt, dass man das Frevelhafte einer solchen Au
-  + Friedrich Nietzsche / "Menschliches, Allzumenschliches" (#7207, GITenberg): 648 kept, 0 dropped, 0 untitled lines (3s)  e.g. Menschliches, Allzumenschliches, Teil 1,: Es ist mir oft genug und immer mit grossem Befremd || Menschliches, Allzumenschliches, Teil 1,: - So habe ich denn einstmals, als ich es nöthig ha || Menschliches, Allzumenschliches, Teil 1,: Man darf vermuthen, dass ein Geist, in dem der Typ || Menschliches, Allzumenschliches 317: Motiv des Angriffs. - Man greift nicht nur an, um
+  + Friedrich Nietzsche / "Menschliches, Allzumenschliches" (#7207, GITenberg): 648 kept, 0 dropped, 0 untitled lines (4s)  e.g. Menschliches, Allzumenschliches, Teil 1,: Es ist mir oft genug und immer mit grossem Befremd || Menschliches, Allzumenschliches, Teil 1,: - So habe ich denn einstmals, als ich es nöthig ha || Menschliches, Allzumenschliches, Teil 1,: Man darf vermuthen, dass ein Geist, in dem der Typ || Menschliches, Allzumenschliches 317: Motiv des Angriffs. - Man greift nicht nur an, um
     catalog from https://gutenberg.pglaf.org/GUTINDEX.ALL: 78764 entries
   - Friedrich Nietzsche / fröhliche wissenschaft: not found in the catalog
   - Friedrich Nietzsche / morgenröthe: not found in the catalog
@@ -110,12 +110,12 @@ PoetryDB: 129 authors listed
   + Michel de Montaigne / "Essais de Montaigne (self-edition)" (#48529, GITenberg): 44 kept, 14 dropped, 19339 untitled lines (3s)  e.g. AVERTISSEMENT: La présente édition des =Essais de Montaigne= (sel || LIVRE PREMIER: Ch. 1.—=Par diuers moyens l'on arriue à pareille f || LIVRE DEUXIEME: Ch. 1.—=De l'inconstance de nos actions.=—(Variati || CHAPITRE XL: _Que le goust des biens et des maux despend en bon
   - Søren Kierkegaard / enten-eller: not found in the catalog
   + Laozi / "Lau-zi dao de jing" (#7337, GITenberg): 81 kept, 0 dropped, 0 untitled lines (3s)  e.g. 第一章: 道可道，非常道。名可名，非常名。無，名天地之始﹔有，名萬物之母。 || 第二章: 天下皆知美之為美，斯惡矣﹔皆知善之為善，斯不善矣。故有無相生，難 || 第三章: 不尚賢，使民不爭﹔不貴難得之貨，使民不為盜﹔不見可欲，使民心不亂 || 第四十一章: 上士聞道，勤而行之﹔中士聞道，若存若亡﹔下士聞道，大笑之。不笑不
-  + Heinrich Heine / "BUCH DER LIEDER" (#3498, GITenberg): 245 kept, 3 dropped, 18 untitled lines (3s)  e.g. Vorrede zur dritten Auflage: Das ist der alte Mährchenwald! || Traumbilder I: Mir träumte einst von wildem Liebesglühn, || Traumbilder II: Ein Traum, gar seltsam schauerlich, || Die Heimkehr 1823-1824 III: Mein Herz, mein Herz ist traurig,
+  + Heinrich Heine / "BUCH DER LIEDER" (#3498, GITenberg): 235 kept, 13 dropped, 18 untitled lines (3s)  e.g. Vorrede zur dritten Auflage: Das ist der alte Mährchenwald! || Traumbilder I: Mir träumte einst von wildem Liebesglühn, || Traumbilder II: Ein Traum, gar seltsam schauerlich, || Fresko-Sonette an Christian S LXV: Die alten, bösen Lieder,
   - Heinrich Heine / neue gedichte: not found in the catalog
-  + Heinrich Heine / "Romanzero" (#5607, GITenberg): 44 kept, 4 dropped, 0 untitled lines (3s)  e.g. Erstes Buch Historien: Wenn man an dir Verrat geübt, || Rhampsenit: Als der König Rhampsenit || Der weiße Elefant: Der König von Siam, Mahawasant, || Vitzliputzli: Präludium
-  + Rainer Maria Rilke / "Neue Gedichte" (#33863, GITenberg): 64 kept, 10 dropped, 0 untitled lines (3s)  e.g. FRÜHER APOLLO: Wie manches Mal durch das noch unbelaubte || MÄDCHENKLAGE: Diese Neigung, in den Jahren, || LIEBESLIED: Wie soll ich meine Seele halten, daß || KINDHEIT: Es wäre gut viel nachzudenken, um
+  + Heinrich Heine / "Romanzero" (#5607, GITenberg): 25 kept, 23 dropped, 0 untitled lines (3s)  e.g. Erstes Buch Historien: Wenn man an dir Verrat geübt, || Rhampsenit: Als der König Rhampsenit || Der weiße Elefant: Der König von Siam, Mahawasant, || Der Dichter Firdusi: I
+  + Rainer Maria Rilke / "Neue Gedichte" (#33863, GITenberg): 21 kept, 53 dropped, 0 untitled lines (3s)  e.g. MÄDCHENKLAGE: Diese Neigung, in den Jahren, || OPFER: O wie blüht mein Leib aus jeder Ader || JOSUAS LANDTAG: So wie der Strom am Ausgang seine Dämme || SELBSTBILDNIS AUS DEM JAHRE 1906: Des alten lange adligen Geschlechtes
   + Rainer Maria Rilke / "Das Stunden-Buch" (#24288, GITenberg): 9 kept, 5 dropped, 0 untitled lines (3s)  e.g. Erstes Buch: Das Buch vom mönchischen Leben || Stimme eines jungen Bruders: Ich verrinne, ich verrinne || An den jungen Bruder: Du, gestern Knabe, dem die Wirrnis kam: || Zweites Buch: Das Buch von der Pilgerschaft
-  + Rainer Maria Rilke / "Das Buch der Bilder" (#34521, GITenberg): 62 kept, 18 dropped, 0 untitled lines (3s)  e.g. AUS EINEM APRIL: Wieder duftet der Wald. || RITTER: Reitet der Ritter im schwarzen Stahl || Mir fällt ein junger Ritter ein fast wie: Der kam. So kommt manchmal im Hain || STROPHEN: Ist einer, der nimmt alle in die Hand,
+  + Rainer Maria Rilke / "Das Buch der Bilder" (#34521, GITenberg): 39 kept, 41 dropped, 0 untitled lines (3s)  e.g. AUS EINEM APRIL: Wieder duftet der Wald. || RITTER: Reitet der Ritter im schwarzen Stahl || Mir fällt ein junger Ritter ein fast wie: Der kam. So kommt manchmal im Hain || LEGENDE: Einst als am Saum der Wüsten sich
   - Rainer Maria Rilke / duineser: not found in the catalog
   - Rainer Maria Rilke / sonette an orpheus: not found in the catalog
   - Rainer Maria Rilke / frühe gedichte: not found in the catalog
@@ -124,7 +124,7 @@ PoetryDB: 129 authors listed
   - Johann Wolfgang von Goethe / balladen: not found in the catalog
   - Friedrich Hölderlin / gedichte: not found in the catalog
   - Joseph von Eichendorff / gedichte: not found in the catalog
-  + Friedrich Schiller / "Einige Gedichte" (#6649, GITenberg): 28 kept, 0 dropped, 3 untitled lines (3s)  e.g. Einige Gedichte: Friedrich von Schiller || Abschied vom Leser: Die Muse schweigt.  Mit jungfräulichen Wangen, || Amalia: Schön wie Engel voll Walhallas Wonne, || Der Abend (Nach einem Gemälde): Senke, strahlender Gott—die Fluren dürsten
+  + Friedrich Schiller / "Einige Gedichte" (#6649, GITenberg): 27 kept, 1 dropped, 3 untitled lines (3s)  e.g. Einige Gedichte: Friedrich von Schiller || Abschied vom Leser: Die Muse schweigt.  Mit jungfräulichen Wangen, || Amalia: Schön wie Engel voll Walhallas Wonne, || Der Abend (Nach einem Gemälde): Senke, strahlender Gott—die Fluren dürsten
   - Eduard Mörike / gedichte: not found in the catalog
   + Novalis / "Hymnen an die Nacht / Die Christenheit oder Europa" (#43821, GITenberg): 3 kept, 2 dropped, 0 untitled lines (3s)  e.g. Hymnen an die Nacht: Welcher Lebendige, Sinnbegabte, liebt nicht vor al || Sehnsucht nach dem Tode: Hinunter in der Erde Schoß, Weg aus des Lichtes Re || Die Christenheit: oder || Sehnsucht nach dem Tode: Hinunter in der Erde Schoß, Weg aus des Lichtes Re
   + Georg Trakl / "Gedichte" (#40221, GITenberg): 50 kept, 6 dropped, 0 untitled lines (3s)  e.g. DIE RABEN: Über den schwarzen Winkel hasten || Ludwig von Ficker zugeeignet: 1. || ROMANZE ZUR NACHT: Einsamer unterm Sternenzelt || IN EIN ALTES STAMMBUCH: Immer wieder kehrst du, Melancholie,
@@ -137,20 +137,20 @@ PoetryDB: 129 authors listed
   - Francesco Petrarca / rime: not found in the catalog
   + William Wordsworth / "Lyrical Ballads, With Other Poems, 1800, Vol. I." (#8905, GITenberg): 12 kept, 13 dropped, 0 untitled lines (3s)  e.g. EXPOSTULATION AND REPLY: "Why, William, on that old grey stone, || A SKETCH: The little hedge-row birds || THE COMPLAINT, etc: Before I see another day, || WE ARE SEVEN: A simple child, dear brother Jim,
   + William Wordsworth / "Lyrical Ballads with Other Poems, 1800, Vol. 2" (#8912, GITenberg): 22 kept, 7 dropped, 0 untitled lines (6s)  e.g. HART-LEAP WELL: Hart-Leap Well is a small spring of water, about f || PART SECOND: The moving accident is not my trade. || LEONARD: If that day || RUTH: When Ruth was left half desolate,
-  + William Wordsworth / "Lyrical Ballads 1798" (#9622, GITenberg): 12 kept, 14 dropped, 0 untitled lines (8s)  e.g. ARGUMENT: How a Ship having passed the Line was driven by St || GOODY BLAKE, AND HARRY GILL, A TRUE STOR: Oh! what's the matter? what's the matter? || LINES WRITTEN AT A SMALL DISTANCE FROM M: It is the first mild day of March: || LINES WRITTEN NEAR RICHMOND, UPON THE TH: How rich the wave, in front, imprest
+  + William Wordsworth / "Lyrical Ballads 1798" (#9622, GITenberg): 12 kept, 14 dropped, 0 untitled lines (9s)  e.g. ARGUMENT: How a Ship having passed the Line was driven by St || GOODY BLAKE, AND HARRY GILL, A TRUE STOR: Oh! what's the matter? what's the matter? || LINES WRITTEN AT A SMALL DISTANCE FROM M: It is the first mild day of March: || LINES WRITTEN NEAR RICHMOND, UPON THE TH: How rich the wave, in front, imprest
   + William Wordsworth / "Poems In Two Volumes, Vol. 1" (#8774, GITenberg): 42 kept, 11 dropped, 0 untitled lines (3s)  e.g. To the Daisy: Louisa || POEMS, COMPOSED DURING A TOUR, CHIEFLY O: 1. Beggars || SONNETS: Prefatory Sonnet || 5. RESOLUTION AND INDEPENDENCE: There was a roaring in the wind all night;
-  + William Wordsworth / "Poems In Two Volumes, Vol. 2" (#8824, GITenberg): 28 kept, 11 dropped, 0 untitled lines (5s)  e.g. POEMS WRITTEN DURING A TOUR IN SCOTLAND: 1. Rob Roy's Grave || POEMS WRITTEN DURING A TOUR IN SCOTLAND: ROB ROY's GRAVE. || 2. THE SOLITARY REAPER: Behold her, single in the field, || 12. TO A BUTTERFLY: I've watch'd you now a full half hour,
+  + William Wordsworth / "Poems In Two Volumes, Vol. 2" (#8824, GITenberg): 28 kept, 11 dropped, 0 untitled lines (6s)  e.g. POEMS WRITTEN DURING A TOUR IN SCOTLAND: 1. Rob Roy's Grave || POEMS WRITTEN DURING A TOUR IN SCOTLAND: ROB ROY's GRAVE. || 2. THE SOLITARY REAPER: Behold her, single in the field, || 12. TO A BUTTERFLY: I've watch'd you now a full half hour,
   + John Keats / "Keats: Poems Published in 1820" (#23684, GITenberg): 14 kept, 31 dropped, 14 untitled lines (3s)  e.g. PART II: Love in a hut, with water and a crust, || A STORY FROM BOCCACCIO: I. || THE: EVE OF ST. AGNES. || ROBIN HOOD: TO A FRIEND.
   + John Keats / "Poems 1817" (#8209, GITenberg): 21 kept, 6 dropped, 0 untitled lines (3s)  e.g. "Places of nestling green for Poets made: I stood tip-toe upon a little hill, || SPECIMEN OF AN INDUCTION TO A POEM: Lo! I must tell a tale of chivalry; || CALIDORE: A fragment. || II. TO * * * * * *: Had I a man's fair form, then might my sighs
   + Percy Bysshe Shelley / "The Complete Poetical Works of Percy Bysshe Shelley Volume I" (#4800, GITenberg): 0 kept, 0 dropped, 0 untitled lines (3s)  e.g. 
   - Lord Byron / hebrew melodies: not found in the catalog
   + William Blake / "Songs of Innocence and Songs of Experience" (#1934, GITenberg): 7 kept, 42 dropped, 6 untitled lines (3s)  e.g. NURSE’S SONG: When voices of children are heard on the green, || NURSE’S SONG: When the voices of children are heard on the green || THE TIGER: Tiger, tiger, burning bright || THE GARDEN OF LOVE: I went to the Garden of Love,
-  + William Blake / "poems" (#79363, mirror): 54 kept, 49 dropped, 0 untitled lines (5s)  e.g. To Spring: O thou with dewy locks, who lookest dow || To Summer: O thou who passest through our valleys in || To Autumn: O Autumn, laden with fruit, and stained || To My Dear Friend, Mrs: Anna Flaxman
+  + William Blake / "poems" (#79363, mirror): 54 kept, 49 dropped, 0 untitled lines (3s)  e.g. To Spring: O thou with dewy locks, who lookest dow || To Summer: O thou who passest through our valleys in || To Autumn: O Autumn, laden with fruit, and stained || To My Dear Friend, Mrs: Anna Flaxman
   + W. B. Yeats / "The Wind Among the Reeds" (#32233, GITenberg): 36 kept, 14 dropped, 4 untitled lines (3s)  e.g. THE HOSTING OF THE SIDHE: The host is riding from Knocknarea || THE EVERLASTING VOICES: O sweet everlasting Voices be still; || THE MOODS: Time drops in decay, || AEDH GIVES HIS BELOVED CERTAIN RHYMES: Fasten your hair with a golden pin,
   + W. B. Yeats / "The Wild Swans at Coole" (#32491, GITenberg): 39 kept, 6 dropped, 4 untitled lines (3s)  e.g. THE WILD SWANS AT COOLE: The trees are in their autumn beauty, || IN MEMORY OF MAJOR ROBERT GREGORY: 1 || AN IRISH AIRMAN FORESEES HIS DEATH: I know that I shall meet my fate || HER PRAISE: She is foremost of those that I would hear pra
   + W. B. Yeats / "The Collected Works in Verse and Prose of William Butler Yea" (#49608, GITenberg): 59 kept, 51 dropped, 4 untitled lines (3s)  e.g. A CRADLE SONG: THE Danaan children laugh, in cradles of wrought || MAID QUIET: WHERE has Maid Quiet gone to, || A LOVER SPEAKS TO THE HEARERS OF HIS SON: O, WOMEN, kneeling by your altar rails long henc || THE STOLEN CHILD: WHERE dips the rocky highland
   + W. B. Yeats / "The Green Helmet and Other Poems" (#30488, GITenberg): 27 kept, 4 dropped, 4 untitled lines (3s)  e.g. HIS DREAM: I swayed upon the gaudy stern || A WOMAN HOMER SUNG: If any man drew near || THAT THE NIGHT COME: She lived in storm and strife. || THE COMING OF WISDOM WITH TIME: Though leaves are many, the root is one;
-  + W. B. Yeats / "Seven Poems and a Fragment" (#31959, GITenberg): 22 kept, 8 dropped, 0 untitled lines (5s)  e.g. SUGGESTED BY A PICTURE OF A BLACK CENTAU: Your hooves have stamped at the black margin of || THOUGHTS UPON THE PRESENT STATE OF THE W: I || THE NEW FACES: If you, that have grown old were the first dead || OLDEST PUPIL: King, king, he is dead; some strange triumphant
+  + W. B. Yeats / "Seven Poems and a Fragment" (#31959, GITenberg): 22 kept, 8 dropped, 0 untitled lines (6s)  e.g. SUGGESTED BY A PICTURE OF A BLACK CENTAU: Your hooves have stamped at the black margin of || THOUGHTS UPON THE PRESENT STATE OF THE W: I || THE NEW FACES: If you, that have grown old were the first dead || OLDEST PUPIL: King, king, he is dead; some strange triumphant
   + A. E. Housman / "A Shropshire Lad" (#5720, GITenberg): 63 kept, 2 dropped, 0 untitled lines (3s)  e.g. A Shropshire Lad 1887: From Clee to heaven the beacon burns, || A Shropshire Lad II: Loveliest of trees, the cherry now || A Shropshire Lad III: THE RECRUIT || A Shropshire Lad XXXII: From far, from eve and morning
   + Thomas Hardy / "Wessex Poems and Other Verses" (#3167, GITenberg): 52 kept, 2 dropped, 3 untitled lines (3s)  e.g. WESSEX POEMS AND OTHER VERSES: BY || THE TEMPORARY THE ALL: CHANGE and chancefulness in my flowering youtht || AMABEL: I MARKED her ruined hues, || HER DEATH AND AFTER: ’TWAS a death-bed summons, and forth I went
   + Thomas Hardy / "Satires of Circumstance" (#2863, GITenberg): 102 kept, 5 dropped, 15 untitled lines (3s)  e.g. IN FRONT OF THE LANDSCAPE: PLUNGING and labouring on in a tide of visions, || CHANNEL FIRING: THAT night your great guns, unawares, || (Lines on the loss of the “Titanic”): I || “I FOUND HER OUT THERE”: I FOUND her out there
@@ -161,13 +161,13 @@ PoetryDB: 129 authors listed
   + Sara Teasdale / "Love Songs" (#442, GITenberg): 51 kept, 27 dropped, 0 untitled lines (3s)  e.g. To E: I have remembered beauty in the night, || Prefatory Note: Beside new poems, this book contains lyrics taken || Barter: Life has loveliness to sell, || The frail white stars moved slowly over : And now, far off
   + Gerard Manley Hopkins / "Poems of Gerard Manley Hopkins" (#22403, GITenberg): 43 kept, 10 dropped, 0 untitled lines (3s)  e.g. CATHARINAE: HVNC LIBRVM || Some of the sonnets in this book* (*See : Nos. 13 and 22 are Curtal-Sonnets, that is they ar || POEMS 1876-1889: _4 || 26 The Candle Indoors: SOME candle clear burns somewhere I come by.
   + Christina Rossetti / "Goblin Market, The Prince's Progress, and Other Poems" (#16950, GITenberg): 120 kept, 20 dropped, 0 untitled lines (3s)  e.g. GOBLIN MARKET: Morning and evening || IN THE ROUND TOWER AT JHANSI: June 8, 1857 || DREAM LAND: Where sunless rivers weep || A BIRD'S-EYE VIEW: 'Croak, croak, croak,'
-  + Walt Whitman / "Leaves of Grass" (#1322, GITenberg): 314 kept, 70 dropped, 0 untitled lines (3s)  e.g. LEAVES OF GRASS: By Walt Whitman || One's-Self I Sing: One's-self I sing, a simple separate person, || As I Ponder'd in Silence: As I ponder'd in silence, || Warble for Lilac-Time: Warble me now for joy of lilac-time, (returning
-  + John Donne / "The Poems of John Donne [2 vols.] Volume I" (#48688, GITenberg): 256 kept, 39 dropped, 3 untitled lines (3s)  e.g. 1633, 1635, 1639, 1650, 1654, 1669: Contractions: || EDITIONS OCCASIONALLY CITED: 1649, in lists of editions and MSS. appended t || LIST OF MS. SIGLA: A10 Additional MS. 10,309, British Museum. || To M^r T. W: At once, from hence, my lines and I depart,
+  + Walt Whitman / "Leaves of Grass" (#1322, GITenberg): 314 kept, 70 dropped, 0 untitled lines (4s)  e.g. LEAVES OF GRASS: By Walt Whitman || One's-Self I Sing: One's-self I sing, a simple separate person, || As I Ponder'd in Silence: As I ponder'd in silence, || Warble for Lilac-Time: Warble me now for joy of lilac-time, (returning
+  + John Donne / "The Poems of John Donne [2 vols.] Volume I" (#48688, GITenberg): 256 kept, 39 dropped, 3 untitled lines (4s)  e.g. 1633, 1635, 1639, 1650, 1654, 1669: Contractions: || EDITIONS OCCASIONALLY CITED: 1649, in lists of editions and MSS. appended t || LIST OF MS. SIGLA: A10 Additional MS. 10,309, British Museum. || To M^r T. W: At once, from hence, my lines and I depart,
   + Alfred Lord Tennyson / "Maud, and Other Poems" (#56913, GITenberg): 5 kept, 4 dropped, 5 untitled lines (3s)  e.g. THE LETTERS: 1. || THE DAISY. WRITTEN AT EDINBURGH: O LOVE, what hours were thine and mine, || TO THE REV. F. D. MAURICE: Come, when no graver cares employ, || TO THE REV. F. D. MAURICE: Come, when no graver cares employ,
   + Alfred Lord Tennyson / "In memoriam" (#70950, GITenberg): 124 kept, 25 dropped, 0 untitled lines (3s)  e.g. In memoriam 1850: LONDON: || In memoriam I: I held it truth, with him who sings || In memoriam II: Old Yew, which graspest at the stones || In memoriam LXVI: When in the down I sink my head,
 == Wikisource (en)
-  + Andrew Marvell (en, Wikisource 2026-11-28): 0 kept, 1 dropped of 1
-  + John Keats (en, Wikisource 2026-11-28): 159 kept, 13 dropped of 172
+  + Andrew Marvell (en, Wikisource 2026-11-28): 0 kept, 2 dropped of 2
+  + John Keats (en, Wikisource 2026-11-28): 160 kept, 13 dropped of 173
   + John Milton (en, Wikisource 2026-11-28): 20 kept, 31 dropped of 51
   + Samuel Taylor Coleridge (en, Wikisource 2026-11-28): 3 kept, 2 dropped of 5
   + William Wordsworth (en, Wikisource 2026-11-28): 13 kept, 6 dropped of 19
@@ -194,12 +194,13 @@ PoetryDB: 129 authors listed
   + Catullus [en] Tr. Richard  Burton, Project Gutenberg #20732: 43 of 113 passages get this translation (88% consistent)
     Horace [en] Project Gutenberg #27663: only 1 of 103 matched, not used
     Seneca [en] Tr. R. M. Gummere (1917–25), Wikisource: lengths disagree (61% consistent), not used
-== 9648 passages by 89 authors, version 45ed47b8eb10
+== 11539 passages by 90 authors, version bef6889c5d60
      101  ( 10 famous)  Dante Alighieri  {'Philosophy': 99, 'Nature': 2}
        8  (  1 famous)  Matthew Arnold  {'Nature': 7, 'Love': 1}
      486  (  8 famous)  Marcus Aurelius  {'Philosophy': 486}
       93  ( 11 famous)  Charles Baudelaire  {'Love': 73, 'Nature': 29}
      113  ( 12 famous)  William Blake  {'Philosophy': 45, 'Nature': 60, 'Love': 18}
+      24  (  0 famous)  Clemens Brentano  {'Love': 10, 'Nature': 15}
       32  (  2 famous)  Emily Bronte  {'Love': 10, 'Philosophy': 8, 'Nature': 16}
       21  (  1 famous)  Rupert Brooke  {'Love': 7, 'Nature': 8, 'Philosophy': 8}
       32  (  2 famous)  Elizabeth Barrett Browning  {'Nature': 14, 'Love': 23}
@@ -209,61 +210,61 @@ PoetryDB: 129 authors listed
        9  (  1 famous)  Lewis Carroll  {'Philosophy': 8, 'Nature': 1}
      115  (  9 famous)  Catullus  {'Love': 111, 'Nature': 6}
      143  (  3 famous)  John Clare  {'Nature': 140, 'Love': 24}
-       3  (  0 famous)  Matthias Claudius  {'Nature': 1, 'Philosophy': 2}
+      10  (  0 famous)  Matthias Claudius  {'Nature': 4, 'Philosophy': 6}
       28  (  4 famous)  Samuel Taylor Coleridge  {'Nature': 26, 'Love': 4}
       23  (  1 famous)  William Cowper  {'Nature': 4, 'Love': 2, 'Philosophy': 17}
       24  (  1 famous)  Stephen Crane  {'Nature': 10, 'Philosophy': 13, 'Love': 1}
      446  ( 17 famous)  Emily Dickinson  {'Philosophy': 285, 'Nature': 148, 'Love': 13}
      284  (  9 famous)  John Donne  {'Love': 269, 'Nature': 21}
        9  (  0 famous)  Paul Laurence Dunbar  {'Nature': 5, 'Love': 2, 'Philosophy': 3}
-      33  (  1 famous)  Joseph von Eichendorff  {'Nature': 29, 'Love': 14}
+      76  (  4 famous)  Joseph von Eichendorff  {'Nature': 71, 'Love': 32}
        5  (  0 famous)  Ralph Waldo Emerson  {'Nature': 5}
       53  (  4 famous)  Epictetus  {'Philosophy': 53}
-     102  (  0 famous)  Theodor Fontane  {'Philosophy': 69, 'Nature': 28, 'Love': 10}
+     262  (  0 famous)  Theodor Fontane  {'Philosophy': 164, 'Nature': 77, 'Love': 34}
       12  (  0 famous)  Ugo Foscolo  {'Philosophy': 11, 'Nature': 1}
-     219  (  2 famous)  Johann Wolfgang von Goethe  {'Love': 181, 'Nature': 49}
+     363  ( 15 famous)  Johann Wolfgang von Goethe  {'Love': 236, 'Nature': 160}
        3  (  0 famous)  Thomas Gray  {'Nature': 3}
      222  (  3 famous)  Thomas Hardy  {'Philosophy': 142, 'Nature': 54, 'Love': 34}
-     293  ( 10 famous)  Heinrich Heine  {'Love': 206, 'Nature': 97, 'Philosophy': 25}
+     837  ( 20 famous)  Heinrich Heine  {'Nature': 280, 'Love': 646, 'Philosophy': 17}
       16  (  1 famous)  George Herbert  {'Nature': 5, 'Love': 4, 'Philosophy': 8}
       59  (  1 famous)  Robert Herrick  {'Love': 44, 'Nature': 20}
-      14  (  0 famous)  Georg Heym  {'Nature': 14}
-       4  (  0 famous)  Hugo von Hofmannsthal  {'Nature': 2, 'Philosophy': 2}
-       7  (  3 famous)  Friedrich Hölderlin  {'Nature': 4, 'Love': 3, 'Philosophy': 1}
+      42  (  0 famous)  Georg Heym  {'Nature': 42, 'Love': 1}
+      38  (  0 famous)  Hugo von Hofmannsthal  {'Nature': 19, 'Philosophy': 15, 'Love': 4}
+      30  (  5 famous)  Friedrich Hölderlin  {'Philosophy': 14, 'Nature': 10, 'Love': 10}
       68  (  9 famous)  Gerard Manley Hopkins  {'Nature': 58, 'Love': 13}
      103  (  9 famous)  Horace  {'Philosophy': 78, 'Nature': 22, 'Love': 4}
       63  (  8 famous)  A. E. Housman  {'Nature': 56, 'Love': 13}
       52  (  0 famous)  Victor Hugo  {'Philosophy': 22, 'Nature': 30, 'Love': 2}
       13  (  4 famous)  Ben Jonson  {'Nature': 1, 'Love': 12}
-     223  ( 25 famous)  John Keats  {'Nature': 211, 'Love': 21}
+     224  ( 25 famous)  John Keats  {'Nature': 212, 'Love': 21}
       89  (  2 famous)  Rudyard Kipling  {'Philosophy': 72, 'Love': 5, 'Nature': 13}
       43  (  0 famous)  Alphonse de Lamartine  {'Nature': 42, 'Love': 1}
       81  (  7 famous)  Laozi  {'Philosophy': 81}
        2  (  1 famous)  Edward Lear  {'Nature': 2}
-      12  (  0 famous)  Nikolaus Lenau  {'Love': 2, 'Nature': 10}
+      36  (  0 famous)  Nikolaus Lenau  {'Nature': 31, 'Love': 7}
       38  ( 10 famous)  Giacomo Leopardi  {'Philosophy': 30, 'Nature': 8}
       39  (  7 famous)  Henry Wadsworth Longfellow  {'Nature': 30, 'Philosophy': 7, 'Love': 4}
-     223  (  0 famous)  Stéphane Mallarmé  {'Philosophy': 179, 'Nature': 38, 'Love': 10}
+     225  (  0 famous)  Stéphane Mallarmé  {'Philosophy': 181, 'Nature': 38, 'Love': 10}
       10  (  0 famous)  Andrew Marvell  {'Love': 7, 'Nature': 3}
-      24  (  0 famous)  Conrad Ferdinand Meyer  {'Nature': 13, 'Philosophy': 10, 'Love': 3}
+     178  (  0 famous)  Conrad Ferdinand Meyer  {'Nature': 62, 'Philosophy': 101, 'Love': 24}
       46  ( 17 famous)  John Milton  {'Philosophy': 33, 'Love': 3, 'Nature': 11}
       44  (  0 famous)  Michel de Montaigne  {'Philosophy': 44}
-       7  (  0 famous)  Christian Morgenstern  {'Philosophy': 6, 'Nature': 1}
-       4  (  0 famous)  Eduard Mörike  {'Nature': 3, 'Love': 1}
+      98  (  0 famous)  Christian Morgenstern  {'Philosophy': 69, 'Nature': 24, 'Love': 7}
+      35  (  3 famous)  Eduard Mörike  {'Nature': 33, 'Love': 3}
       12  (  0 famous)  Gérard de Nerval  {'Nature': 4, 'Philosophy': 6, 'Love': 2}
-    1165  (  7 famous)  Friedrich Nietzsche  {'Love': 5, 'Philosophy': 1164, 'Nature': 2}
+    1193  (  7 famous)  Friedrich Nietzsche  {'Philosophy': 1175, 'Nature': 15, 'Love': 10}
        3  (  1 famous)  Novalis  {'Philosophy': 3}
        5  (  2 famous)  Wilfred Owen  {'Nature': 2, 'Philosophy': 3}
       78  (  0 famous)  Plato  {'Philosophy': 26, 'Love': 52}
       50  ( 10 famous)  Edgar Allan Poe  {'Nature': 29, 'Philosophy': 15, 'Love': 13}
       61  (  4 famous)  Alexander Pope  {'Philosophy': 40, 'Nature': 10, 'Love': 13}
-     339  (  7 famous)  Rainer Maria Rilke  {'Nature': 104, 'Philosophy': 227, 'Love': 13}
+     590  ( 13 famous)  Rainer Maria Rilke  {'Philosophy': 385, 'Nature': 179, 'Love': 34}
       43  (  0 famous)  Arthur Rimbaud  {'Nature': 40, 'Love': 6}
      696  (  7 famous)  François de La Rochefoucauld  {'Philosophy': 696}
        2  (  0 famous)  Pierre de Ronsard  {'Love': 1, 'Nature': 1}
      133  (  5 famous)  Christina Rossetti  {'Nature': 75, 'Love': 36, 'Philosophy': 35}
-       1  (  0 famous)  Friedrich Rückert  {'Love': 1}
-      40  (  1 famous)  Friedrich Schiller  {'Nature': 16, 'Love': 15, 'Philosophy': 19}
+      12  (  0 famous)  Friedrich Rückert  {'Nature': 8, 'Love': 5}
+     191  (  8 famous)  Friedrich Schiller  {'Nature': 63, 'Love': 48, 'Philosophy': 105}
        5  (  1 famous)  Walter Scott  {'Nature': 5, 'Love': 1}
      122  (  6 famous)  Seneca  {'Philosophy': 122}
      160  ( 14 famous)  William Shakespeare  {'Love': 135, 'Nature': 36}
@@ -271,12 +272,12 @@ PoetryDB: 129 authors listed
       26  (  3 famous)  Philip Sidney  {'Nature': 14, 'Love': 18}
       12  (  4 famous)  Edmund Spenser  {'Love': 12}
       44  (  0 famous)  Robert Louis Stevenson  {'Nature': 41, 'Love': 12}
-      11  (  0 famous)  Theodor Storm  {'Nature': 10, 'Love': 2}
+      66  (  0 famous)  Theodor Storm  {'Love': 17, 'Nature': 55}
      141  (  1 famous)  Sara Teasdale  {'Love': 80, 'Nature': 95}
      169  (  4 famous)  Alfred Lord Tennyson  {'Philosophy': 75, 'Nature': 67, 'Love': 39}
      135  (  4 famous)  Edward Thomas  {'Nature': 132, 'Love': 16}
       50  (  5 famous)  Georg Trakl  {'Nature': 50, 'Love': 2}
-     138  (  0 famous)  Ludwig Uhland  {'Nature': 126, 'Love': 23}
+     223  (  0 famous)  Ludwig Uhland  {'Nature': 204, 'Love': 42}
        6  (  0 famous)  Henry Vaughan  {'Nature': 5, 'Love': 2}
      349  (  0 famous)  Paul Verlaine  {'Love': 284, 'Nature': 78}
       10  (  3 famous)  Virgil  {'Nature': 9, 'Love': 1}
