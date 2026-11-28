@@ -413,11 +413,10 @@ G = [
     ('Sara Teasdale', 'love songs', 'en', 'poems', 'Love', 'Poem', 442, {'work': 'Love Songs'}),
     ('Gerard Manley Hopkins', 'poems', 'en', 'poems', 'Nature', 'Poem', 22403, {'work': 'Poems (1918)'}),
     ('Christina Rossetti', 'goblin market', 'en', 'poems', 'Philosophy', 'Poem', 16950, {}),
-    ('Emily Dickinson', 'poems', 'en', 'poems', 'Philosophy', 'Poem', None, {'n': 3}),
     ('Walt Whitman', 'leaves of grass', 'en', 'poems', 'Philosophy', 'Poem', 1322, {'work': 'Leaves of Grass'}),
-    ('John Donne', 'poems', 'en', 'poems', 'Love', 'Poem', None, {'n': 2}),
+    ('John Donne', 'poems', 'en', 'poems', 'Love', 'Poem', 48688, {'work': 'The Poems of John Donne (1912), vol. I'}),
     ('Alfred Lord Tennyson', 'poems', 'en', 'poems', 'Philosophy', 'Poem', None, {'n': 2}),
-    ('Alfred Lord Tennyson', 'en', 'poems', 'Philosophy', 'Poem', None, {'num': 'poems'}),
+    ('Alfred Lord Tennyson', 'in memoriam', 'en', 'poems', 'Philosophy', 'Poem', None, {'num': 'poems'}),
     ('Robert Frost', 'north of boston', 'en', 'poems', 'Nature', 'Poem', None, {'skip': True}),
 ]
 
@@ -658,10 +657,12 @@ def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stan
             continue
         if fold(title.strip(' .')) == fold(work) and len(verse) < 6:
             continue
-        if fold(title.strip(' .')) in (fold(author), fold(author.split()[-1])):
+        if fold(title.strip(' .')) in (fold(author), fold(author.split()[-1])) or (len(title) < 40 and name_ok(title, author)):
+            continue
+        if re.match(r'^(editorial|poems?$|by$|edited|the world.s classics)', fold(title.strip(' .:'))):
             continue
         caps = sum(1 for l in verse if l.strip().isupper()) / len(verse)
-        if caps >= 0.5:
+        if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25):
             continue
         if len(re.findall(r'\b(price|cloth|crown 8vo|8vo|12mo|post free|illustrated|vols?\.|net\b|\d+s\. ?\d*d\.?)', joined, re.I)) >= 2:
             continue
