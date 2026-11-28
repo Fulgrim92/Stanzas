@@ -1,7 +1,7 @@
 {
- "version": "2cde9d3b3673",
- "built": "2026-11-28T12:35:57Z",
- "total": 7809,
+ "version": "2c878a09021b",
+ "built": "2026-11-28T12:51:03Z",
+ "total": 8237,
  "shards": [
   {
    "author": "Dante Alighieri",
@@ -50,13 +50,13 @@
   {
    "author": "Charles Baudelaire",
    "file": "charles-baudelaire.json",
-   "count": 92,
-   "famous": 12,
-   "hash": "7c58118daabd",
-   "bytes": 143514,
+   "count": 93,
+   "famous": 11,
+   "hash": "c060dd2c50af",
+   "bytes": 144791,
    "cats": {
-    "Love": 72,
-    "Nature": 30
+    "Love": 73,
+    "Nature": 29
    },
    "langs": [
     "fr"
@@ -282,13 +282,13 @@
   {
    "author": "John Donne",
    "file": "john-donne.json",
-   "count": 203,
-   "famous": 4,
-   "hash": "0919a0b7f4b9",
-   "bytes": 521725,
+   "count": 284,
+   "famous": 9,
+   "hash": "761eaaa9fa1d",
+   "bytes": 638369,
    "cats": {
-    "Love": 192,
-    "Nature": 15
+    "Love": 269,
+    "Nature": 21
    },
    "langs": [
     "en"
@@ -494,12 +494,12 @@
   {
    "author": "John Keats",
    "file": "john-keats.json",
-   "count": 52,
+   "count": 64,
    "famous": 19,
-   "hash": "3f67a5862d1c",
-   "bytes": 448267,
+   "hash": "a8ed690fdf75",
+   "bytes": 497871,
    "cats": {
-    "Nature": 52,
+    "Nature": 64,
     "Love": 3
    },
    "langs": [
@@ -615,12 +615,12 @@
   {
    "author": "Friedrich Nietzsche",
    "file": "friedrich-nietzsche.json",
-   "count": 868,
-   "famous": 5,
-   "hash": "2b531e5e29fb",
-   "bytes": 1438652,
+   "count": 1164,
+   "famous": 7,
+   "hash": "568f9fdd16e7",
+   "bytes": 1895706,
    "cats": {
-    "Philosophy": 868,
+    "Philosophy": 1164,
     "Love": 4,
     "Nature": 2
    },
@@ -707,13 +707,13 @@
   {
    "author": "Rainer Maria Rilke",
    "file": "rainer-maria-rilke.json",
-   "count": 136,
-   "famous": 3,
-   "hash": "b76acdf0e4dc",
-   "bytes": 261304,
+   "count": 153,
+   "famous": 6,
+   "hash": "ebef45ffd058",
+   "bytes": 287944,
    "cats": {
-    "Nature": 43,
-    "Philosophy": 88,
+    "Nature": 47,
+    "Philosophy": 101,
     "Love": 6
    },
    "langs": [
@@ -752,14 +752,14 @@
   {
    "author": "Christina Rossetti",
    "file": "christina-rossetti.json",
-   "count": 131,
+   "count": 133,
    "famous": 5,
-   "hash": "7aebe23aaa9e",
-   "bytes": 302993,
+   "hash": "fd04545159e5",
+   "bytes": 310095,
    "cats": {
-    "Nature": 74,
+    "Nature": 75,
     "Love": 36,
-    "Philosophy": 34
+    "Philosophy": 35
    },
    "langs": [
     "en"
@@ -905,7 +905,7 @@
    "file": "alfred-lord-tennyson.json",
    "count": 169,
    "famous": 4,
-   "hash": "5f549a57c8aa",
+   "hash": "7dcbbea3776d",
    "bytes": 693327,
    "cats": {
     "Philosophy": 75,
@@ -934,12 +934,12 @@
   {
    "author": "Georg Trakl",
    "file": "georg-trakl.json",
-   "count": 49,
+   "count": 50,
    "famous": 5,
-   "hash": "f5fb44d47eb2",
-   "bytes": 49304,
+   "hash": "52b8ad1e6d56",
+   "bytes": 49915,
    "cats": {
-    "Nature": 49,
+    "Nature": 50,
     "Love": 2
    },
    "langs": [
@@ -964,13 +964,13 @@
   {
    "author": "Paul Verlaine",
    "file": "paul-verlaine.json",
-   "count": 107,
+   "count": 113,
    "famous": 0,
-   "hash": "1f2a6a7df7d1",
-   "bytes": 222352,
+   "hash": "624b0f6141a7",
+   "bytes": 232696,
    "cats": {
-    "Love": 78,
-    "Nature": 33
+    "Love": 83,
+    "Nature": 34
    },
    "langs": [
     "fr"
@@ -1025,13 +1025,13 @@
   {
    "author": "William Wordsworth",
    "file": "william-wordsworth.json",
-   "count": 107,
-   "famous": 5,
-   "hash": "9f2f706d28b9",
-   "bytes": 397550,
+   "count": 118,
+   "famous": 6,
+   "hash": "7a0f5d04d887",
+   "bytes": 423875,
    "cats": {
-    "Nature": 102,
-    "Love": 13
+    "Nature": 113,
+    "Love": 14
    },
    "langs": [
     "en"
@@ -1040,13 +1040,13 @@
   {
    "author": "W. B. Yeats",
    "file": "w-b-yeats.json",
-   "count": 182,
+   "count": 183,
    "famous": 9,
-   "hash": "c1c235ee01f7",
-   "bytes": 268006,
+   "hash": "0916e73b6eba",
+   "bytes": 270391,
    "cats": {
     "Love": 61,
-    "Nature": 92,
+    "Nature": 93,
     "Philosophy": 62
    },
    "langs": [
