@@ -1,15 +1,15 @@
 {
- "version": "40fbab1abcd1",
- "built": "2026-11-28T11:46:35Z",
- "total": 7973,
+ "version": "67df8549b255",
+ "built": "2026-11-28T12:02:21Z",
+ "total": 7562,
  "shards": [
   {
    "author": "Dante Alighieri",
    "file": "dante-alighieri.json",
    "count": 101,
    "famous": 10,
-   "hash": "0e7a63f0fc86",
-   "bytes": 640083,
+   "hash": "1f8d28dcf4f8",
+   "bytes": 640003,
    "cats": {
     "Nature": 44,
     "Philosophy": 57
@@ -36,12 +36,12 @@
   {
    "author": "Marcus Aurelius",
    "file": "marcus-aurelius.json",
-   "count": 486,
-   "famous": 8,
-   "hash": "bda4848f5680",
-   "bytes": 477724,
+   "count": 3,
+   "famous": 0,
+   "hash": "0a09e7ace29e",
+   "bytes": 11642,
    "cats": {
-    "Philosophy": 486
+    "Philosophy": 3
    },
    "langs": [
     "grc"
@@ -50,13 +50,13 @@
   {
    "author": "Charles Baudelaire",
    "file": "charles-baudelaire.json",
-   "count": 120,
-   "famous": 15,
-   "hash": "67c3d20a6413",
-   "bytes": 180815,
+   "count": 92,
+   "famous": 14,
+   "hash": "aab8dac13693",
+   "bytes": 143560,
    "cats": {
-    "Love": 86,
-    "Nature": 50
+    "Love": 64,
+    "Nature": 40
    },
    "langs": [
     "fr"
@@ -65,14 +65,14 @@
   {
    "author": "William Blake",
    "file": "william-blake.json",
-   "count": 110,
-   "famous": 26,
-   "hash": "8313b31ff497",
-   "bytes": 119471,
+   "count": 118,
+   "famous": 17,
+   "hash": "7fb92f393448",
+   "bytes": 196958,
    "cats": {
-    "Philosophy": 49,
-    "Nature": 57,
-    "Love": 12
+    "Philosophy": 46,
+    "Nature": 66,
+    "Love": 18
    },
    "langs": [
     "en"
@@ -159,13 +159,13 @@
   {
    "author": "Lord Byron",
    "file": "lord-byron.json",
-   "count": 308,
+   "count": 299,
    "famous": 10,
-   "hash": "3faf97de9cfc",
-   "bytes": 3161939,
+   "hash": "83a32fee6564",
+   "bytes": 2408116,
    "cats": {
-    "Love": 254,
-    "Nature": 66
+    "Love": 246,
+    "Nature": 65
    },
    "langs": [
     "en"
@@ -189,12 +189,13 @@
   {
    "author": "Catullus",
    "file": "catullus.json",
-   "count": 3,
-   "famous": 0,
-   "hash": "a299930a77ee",
-   "bytes": 90912,
+   "count": 115,
+   "famous": 9,
+   "hash": "0729ced9af7f",
+   "bytes": 112317,
    "cats": {
-    "Love": 3
+    "Love": 97,
+    "Nature": 23
    },
    "langs": [
     "la"
@@ -264,13 +265,13 @@
   {
    "author": "Emily Dickinson",
    "file": "emily-dickinson.json",
-   "count": 446,
+   "count": 449,
    "famous": 17,
-   "hash": "3398bcf90a90",
-   "bytes": 248282,
+   "hash": "b3322859ec50",
+   "bytes": 274223,
    "cats": {
-    "Philosophy": 281,
-    "Nature": 159,
+    "Philosophy": 282,
+    "Nature": 161,
     "Love": 7
    },
    "langs": [
@@ -280,13 +281,13 @@
   {
    "author": "John Donne",
    "file": "john-donne.json",
-   "count": 28,
-   "famous": 3,
-   "hash": "8b3462c71b33",
-   "bytes": 29003,
+   "count": 254,
+   "famous": 7,
+   "hash": "14fcc6226f5f",
+   "bytes": 672035,
    "cats": {
-    "Love": 24,
-    "Nature": 5
+    "Love": 215,
+    "Nature": 49
    },
    "langs": [
     "en"
@@ -325,12 +326,12 @@
   {
    "author": "Epictetus",
    "file": "epictetus.json",
-   "count": 53,
-   "famous": 4,
-   "hash": "180377c44d46",
-   "bytes": 73027,
+   "count": 3,
+   "famous": 2,
+   "hash": "f8efe2e26c99",
+   "bytes": 10765,
    "cats": {
-    "Philosophy": 53
+    "Philosophy": 3
    },
    "langs": [
     "grc"
@@ -339,12 +340,12 @@
   {
    "author": "Johann Wolfgang von Goethe",
    "file": "johann-wolfgang-von-goethe.json",
-   "count": 200,
+   "count": 193,
    "famous": 2,
-   "hash": "8080fc6daed8",
-   "bytes": 165714,
+   "hash": "e58c1b6211a1",
+   "bytes": 152626,
    "cats": {
-    "Love": 134,
+    "Love": 127,
     "Nature": 83
    },
    "langs": [
@@ -368,14 +369,14 @@
   {
    "author": "Thomas Hardy",
    "file": "thomas-hardy.json",
-   "count": 159,
-   "famous": 4,
-   "hash": "b8dcc1f59512",
-   "bytes": 282875,
+   "count": 222,
+   "famous": 5,
+   "hash": "dfab05ca71f2",
+   "bytes": 371361,
    "cats": {
-    "Philosophy": 96,
-    "Nature": 49,
-    "Love": 18
+    "Philosophy": 131,
+    "Nature": 68,
+    "Love": 30
    },
    "langs": [
     "en"
@@ -384,13 +385,14 @@
   {
    "author": "Heinrich Heine",
    "file": "heinrich-heine.json",
-   "count": 251,
+   "count": 290,
    "famous": 10,
-   "hash": "a24ff270e8c6",
-   "bytes": 257382,
+   "hash": "6428f384f226",
+   "bytes": 383905,
    "cats": {
-    "Love": 179,
-    "Nature": 129
+    "Nature": 156,
+    "Love": 183,
+    "Philosophy": 13
    },
    "langs": [
     "de"
@@ -430,13 +432,13 @@
   {
    "author": "Gerard Manley Hopkins",
    "file": "gerard-manley-hopkins.json",
-   "count": 95,
-   "famous": 8,
-   "hash": "b0e21b595ba8",
-   "bytes": 163944,
+   "count": 70,
+   "famous": 9,
+   "hash": "a532b258782a",
+   "bytes": 137926,
    "cats": {
-    "Nature": 92,
-    "Love": 7
+    "Nature": 68,
+    "Love": 5
    },
    "langs": [
     "en"
@@ -461,16 +463,31 @@
   {
    "author": "A. E. Housman",
    "file": "a-e-housman.json",
-   "count": 65,
+   "count": 63,
    "famous": 8,
-   "hash": "1cfe20ab5073",
-   "bytes": 76669,
+   "hash": "42b931b9380f",
+   "bytes": 72102,
    "cats": {
-    "Nature": 61,
+    "Nature": 59,
     "Love": 9
    },
    "langs": [
     "en"
+   ]
+  },
+  {
+   "author": "Victor Hugo",
+   "file": "victor-hugo.json",
+   "count": 4,
+   "famous": 0,
+   "hash": "ccc92037d272",
+   "bytes": 21781,
+   "cats": {
+    "Philosophy": 3,
+    "Nature": 1
+   },
+   "langs": [
+    "fr"
    ]
   },
   {
@@ -491,13 +508,13 @@
   {
    "author": "John Keats",
    "file": "john-keats.json",
-   "count": 57,
-   "famous": 23,
-   "hash": "24de880a0da9",
-   "bytes": 500879,
+   "count": 52,
+   "famous": 19,
+   "hash": "9ce179e47d88",
+   "bytes": 448265,
    "cats": {
-    "Nature": 57,
-    "Love": 2
+    "Nature": 51,
+    "Love": 4
    },
    "langs": [
     "en"
@@ -506,14 +523,14 @@
   {
    "author": "Rudyard Kipling",
    "file": "rudyard-kipling.json",
-   "count": 40,
+   "count": 92,
    "famous": 3,
-   "hash": "88cd530d49e4",
-   "bytes": 106614,
+   "hash": "47400ba6f6ba",
+   "bytes": 254435,
    "cats": {
-    "Philosophy": 33,
-    "Love": 2,
-    "Nature": 5
+    "Philosophy": 68,
+    "Love": 4,
+    "Nature": 21
    },
    "langs": [
     "en"
@@ -522,12 +539,12 @@
   {
    "author": "Laozi",
    "file": "laozi.json",
-   "count": 81,
-   "famous": 7,
-   "hash": "e26d39aa4be3",
-   "bytes": 33842,
+   "count": 1,
+   "famous": 1,
+   "hash": "33b5e066cbbb",
+   "bytes": 405,
    "cats": {
-    "Philosophy": 81
+    "Philosophy": 1
    },
    "langs": [
     "zh"
@@ -550,14 +567,14 @@
   {
    "author": "Giacomo Leopardi",
    "file": "giacomo-leopardi.json",
-   "count": 42,
-   "famous": 11,
-   "hash": "41b0d8a08815",
-   "bytes": 163912,
+   "count": 36,
+   "famous": 10,
+   "hash": "65ac046d01d2",
+   "bytes": 159725,
    "cats": {
-    "Philosophy": 18,
-    "Nature": 21,
-    "Love": 5
+    "Philosophy": 16,
+    "Love": 5,
+    "Nature": 17
    },
    "langs": [
     "it"
@@ -613,14 +630,14 @@
   {
    "author": "Friedrich Nietzsche",
    "file": "friedrich-nietzsche.json",
-   "count": 1259,
-   "famous": 8,
-   "hash": "dd1c7a8af273",
-   "bytes": 1919587,
+   "count": 1167,
+   "famous": 9,
+   "hash": "9b6178a9807e",
+   "bytes": 1909956,
    "cats": {
-    "Philosophy": 693,
-    "Nature": 524,
-    "Love": 84
+    "Nature": 479,
+    "Philosophy": 654,
+    "Love": 59
    },
    "langs": [
     "de"
@@ -629,14 +646,12 @@
   {
    "author": "Novalis",
    "file": "novalis.json",
-   "count": 4,
-   "famous": 3,
-   "hash": "6fb22aae1971",
-   "bytes": 23279,
+   "count": 1,
+   "famous": 1,
+   "hash": "e650c3eb23d9",
+   "bytes": 2706,
    "cats": {
-    "Philosophy": 2,
-    "Nature": 1,
-    "Love": 2
+    "Love": 1
    },
    "langs": [
     "de"
@@ -660,13 +675,13 @@
   {
    "author": "Plato",
    "file": "plato.json",
-   "count": 78,
+   "count": 2,
    "famous": 0,
-   "hash": "76f97f531d3b",
-   "bytes": 303606,
+   "hash": "6666cfc51a5d",
+   "bytes": 7480,
    "cats": {
-    "Philosophy": 26,
-    "Love": 52
+    "Philosophy": 1,
+    "Love": 1
    },
    "langs": [
     "grc"
@@ -691,12 +706,12 @@
   {
    "author": "Alexander Pope",
    "file": "alexander-pope.json",
-   "count": 63,
+   "count": 61,
    "famous": 4,
-   "hash": "463e23f3d603",
-   "bytes": 426997,
+   "hash": "b6e3fc2f7361",
+   "bytes": 424649,
    "cats": {
-    "Philosophy": 43,
+    "Philosophy": 41,
     "Nature": 11,
     "Love": 10
    },
@@ -707,29 +722,44 @@
   {
    "author": "Rainer Maria Rilke",
    "file": "rainer-maria-rilke.json",
-   "count": 176,
-   "famous": 7,
-   "hash": "384587cb4345",
-   "bytes": 293947,
+   "count": 136,
+   "famous": 4,
+   "hash": "96e353fbf6af",
+   "bytes": 261124,
    "cats": {
-    "Nature": 113,
-    "Philosophy": 59,
-    "Love": 7
+    "Nature": 91,
+    "Philosophy": 41,
+    "Love": 5
    },
    "langs": [
     "de"
    ]
   },
   {
+   "author": "Arthur Rimbaud",
+   "file": "arthur-rimbaud.json",
+   "count": 45,
+   "famous": 0,
+   "hash": "c22de8e21ccf",
+   "bytes": 97447,
+   "cats": {
+    "Nature": 40,
+    "Love": 10
+   },
+   "langs": [
+    "fr"
+   ]
+  },
+  {
    "author": "François de La Rochefoucauld",
    "file": "francois-de-la-rochefoucauld.json",
-   "count": 705,
-   "famous": 17,
-   "hash": "63a2ae53f838",
-   "bytes": 278026,
+   "count": 696,
+   "famous": 2,
+   "hash": "a9fecc22229f",
+   "bytes": 368197,
    "cats": {
-    "Philosophy": 661,
-    "Love": 42,
+    "Philosophy": 649,
+    "Love": 45,
     "Nature": 2
    },
    "langs": [
@@ -739,14 +769,14 @@
   {
    "author": "Christina Rossetti",
    "file": "christina-rossetti.json",
-   "count": 151,
-   "famous": 15,
-   "hash": "038bea4682b9",
-   "bytes": 339591,
+   "count": 135,
+   "famous": 124,
+   "hash": "ed1f61bba063",
+   "bytes": 318319,
    "cats": {
-    "Nature": 93,
-    "Love": 30,
-    "Philosophy": 41
+    "Nature": 80,
+    "Love": 28,
+    "Philosophy": 39
    },
    "langs": [
     "en"
@@ -757,8 +787,8 @@
    "file": "friedrich-schiller.json",
    "count": 28,
    "famous": 0,
-   "hash": "32cb0b35a760",
-   "bytes": 44940,
+   "hash": "7b5d43aa53b2",
+   "bytes": 44939,
    "cats": {
     "Nature": 15,
     "Love": 10,
@@ -785,13 +815,13 @@
   {
    "author": "Seneca",
    "file": "seneca.json",
-   "count": 17,
-   "famous": 3,
-   "hash": "551c7e6d4d6b",
-   "bytes": 44229,
+   "count": 122,
+   "famous": 6,
+   "hash": "d1a413649b4f",
+   "bytes": 390938,
    "cats": {
-    "Philosophy": 15,
-    "Nature": 1,
+    "Philosophy": 103,
+    "Nature": 18,
     "Love": 1
    },
    "langs": [
@@ -816,14 +846,14 @@
   {
    "author": "Percy Bysshe Shelley",
    "file": "percy-bysshe-shelley.json",
-   "count": 669,
-   "famous": 33,
-   "hash": "9862d1412a4e",
-   "bytes": 2907890,
+   "count": 286,
+   "famous": 15,
+   "hash": "d0057aba0b45",
+   "bytes": 1566664,
    "cats": {
-    "Nature": 350,
-    "Philosophy": 278,
-    "Love": 77
+    "Nature": 160,
+    "Philosophy": 108,
+    "Love": 35
    },
    "langs": [
     "en"
@@ -832,13 +862,13 @@
   {
    "author": "Philip Sidney",
    "file": "philip-sidney.json",
-   "count": 28,
-   "famous": 5,
-   "hash": "0f7fa92dd1b5",
-   "bytes": 103085,
+   "count": 26,
+   "famous": 3,
+   "hash": "81c270d4dff2",
+   "bytes": 101389,
    "cats": {
-    "Nature": 18,
-    "Love": 15
+    "Nature": 17,
+    "Love": 13
    },
    "langs": [
     "en"
@@ -847,13 +877,13 @@
   {
    "author": "Edmund Spenser",
    "file": "edmund-spenser.json",
-   "count": 13,
-   "famous": 5,
-   "hash": "f7bc572c9f93",
-   "bytes": 84465,
+   "count": 12,
+   "famous": 4,
+   "hash": "c08c3d3a82dc",
+   "bytes": 83634,
    "cats": {
     "Love": 8,
-    "Nature": 5
+    "Nature": 4
    },
    "langs": [
     "en"
@@ -877,13 +907,13 @@
   {
    "author": "Sara Teasdale",
    "file": "sara-teasdale.json",
-   "count": 181,
-   "famous": 9,
-   "hash": "e54061803025",
-   "bytes": 128217,
+   "count": 141,
+   "famous": 6,
+   "hash": "124012ca414d",
+   "bytes": 116279,
    "cats": {
-    "Nature": 119,
-    "Love": 90
+    "Nature": 96,
+    "Love": 69
    },
    "langs": [
     "en"
@@ -892,14 +922,14 @@
   {
    "author": "Alfred Lord Tennyson",
    "file": "alfred-lord-tennyson.json",
-   "count": 43,
-   "famous": 7,
-   "hash": "d9174ddb89a8",
-   "bytes": 563741,
+   "count": 218,
+   "famous": 139,
+   "hash": "ff458aeda816",
+   "bytes": 826567,
    "cats": {
-    "Philosophy": 20,
-    "Nature": 22,
-    "Love": 2
+    "Philosophy": 94,
+    "Nature": 99,
+    "Love": 41
    },
    "langs": [
     "en"
@@ -923,13 +953,13 @@
   {
    "author": "Georg Trakl",
    "file": "georg-trakl.json",
-   "count": 69,
+   "count": 49,
    "famous": 5,
-   "hash": "7fc0dcbfc1a0",
-   "bytes": 59786,
+   "hash": "b79104181fc2",
+   "bytes": 49297,
    "cats": {
-    "Nature": 69,
-    "Love": 3
+    "Nature": 49,
+    "Love": 1
    },
    "langs": [
     "de"
@@ -954,13 +984,13 @@
   {
    "author": "Paul Verlaine",
    "file": "paul-verlaine.json",
-   "count": 215,
+   "count": 107,
    "famous": 0,
-   "hash": "5ba131daa0af",
-   "bytes": 320664,
+   "hash": "7de3d847f581",
+   "bytes": 222355,
    "cats": {
-    "Love": 158,
-    "Nature": 63
+    "Love": 81,
+    "Nature": 31
    },
    "langs": [
     "fr"
@@ -984,14 +1014,14 @@
   {
    "author": "Walt Whitman",
    "file": "walt-whitman.json",
-   "count": 67,
-   "famous": 3,
-   "hash": "cd7818f9a05b",
-   "bytes": 360936,
+   "count": 376,
+   "famous": 13,
+   "hash": "f9918073bd69",
+   "bytes": 709831,
    "cats": {
-    "Love": 7,
-    "Philosophy": 33,
-    "Nature": 30
+    "Love": 39,
+    "Philosophy": 210,
+    "Nature": 142
    },
    "langs": [
     "en"
@@ -1015,13 +1045,13 @@
   {
    "author": "William Wordsworth",
    "file": "william-wordsworth.json",
-   "count": 155,
-   "famous": 3,
-   "hash": "a0608c6990b7",
-   "bytes": 372399,
+   "count": 118,
+   "famous": 5,
+   "hash": "2b9b90d5765b",
+   "bytes": 485124,
    "cats": {
-    "Nature": 151,
-    "Love": 6
+    "Nature": 115,
+    "Love": 8
    },
    "langs": [
     "en"
@@ -1030,14 +1060,14 @@
   {
    "author": "W. B. Yeats",
    "file": "w-b-yeats.json",
-   "count": 217,
-   "famous": 17,
-   "hash": "5a82cbc039ec",
-   "bytes": 347611,
+   "count": 189,
+   "famous": 49,
+   "hash": "a527a849b176",
+   "bytes": 293864,
    "cats": {
-    "Love": 45,
-    "Nature": 122,
-    "Philosophy": 71
+    "Nature": 99,
+    "Love": 36,
+    "Philosophy": 72
    },
    "langs": [
     "en"
