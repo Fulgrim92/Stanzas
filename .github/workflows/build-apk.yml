@@ -2,7 +2,7 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['library/**', 'tools/build_library.py', '.github/workflows/build-library.yml', 'README.md']
+    paths-ignore: ['library/**', 'sources/**', 'tools/build_library.py', 'tools/wikisource.py', '.github/workflows/build-library.yml', '.github/workflows/fetch-wikisource.yml', 'README.md']
   workflow_dispatch:
 permissions:
   contents: write
