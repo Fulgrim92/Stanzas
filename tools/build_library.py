@@ -217,6 +217,7 @@ def add(author, work, title, lines, source, lang, default_cat, kind):
     fl = re.sub(r'\W+', '', fold(first))[:48] + f'|{min(len(lines), 400) // 8}'
     seen = SEEN.setdefault(author, set())
     if fl in seen or any(x['i'] == iid for x in ITEMS[author][-50:]):
+        DROPPED.append(f'{author} | {work} | {title[:50]} | duplicate of an earlier source | {first.strip()[:60]}')
         return False
     seen.add(fl)
     ITEMS[author].append(it)
@@ -553,6 +554,8 @@ def blocks_of(text):
 
 SKIP_TITLES = re.compile(r'^(inhalt|inhaltsverzeichnis|contents|table des mati|table|indice|index|vorwort|vorrede des herausgebers|anmerkung|fußnote|fussnote|notes?\b|nachwort|einleitung|errata|druckfehler|transcriber|produced by|end of|preface|préface|prefazione|introduction|dedication|widmung|by:?$|von$|par$|di$|\*|\[|\(\d)', re.I)
 BOILER = re.compile(r'gutenberg|e-?texts?\b|small print|copyright|transcriber|produced by|proofread|www\.|https?:|isbn|all rights|printed (in|by)|verlag|druck von|imprimerie|tipografia|macmillan|publishers?\b|london:|new york:|leipzig\b', re.I)
+SECTION_WORDS = re.compile(r'^(PART|BOOK|BUCH|ERSTES|ZWEITES|DRITTES|VIERTES|FÜNFTES|TEIL|THEIL|LIVRE|PARTIE|SECTION|SERIES|SONNETS|SONGS|LIEDER|GEDICHTE|POEMS|LYRISCHES|DIE HEIMKEHR|AUS DER HARZREISE|DIE NORDSEE|HEIMKEHR|TRAUMBILDER|ROMANZEN|SONETTE|NEUE|BALLADEN|ODES?\b|ELEGIES|EPIGRAMS|LYRICS|MISCELLANEOUS|JUVENILIA|SPLEEN ET IDÉAL|TABLEAUX|LE VIN|RÉVOLTE|LA MORT|FLEURS DU MAL)', re.I)
+ORPHANS = {}
 NUMERAL = re.compile(r'^\s*([IVXLCDM]+|\d{1,4})\s*\.?\s*$')
 
 
@@ -584,6 +587,47 @@ def prose_like(lines):
 
 
 EXCLUDE = []
+
+
+DROPPED = []
+
+
+def drop_reason(section, title, body, author, work, prose):
+    if SKIP_TITLES.match(title.strip('_ ')) or SKIP_TITLES.match(section or 'x'):
+        return 'if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match'
+    verse = [l for l in body if l.strip()]
+    if not verse:
+        return 'if not verse:'
+    joined = title + ' ' + ' '.join(verse)
+    if re.search(r'gutenberg|e-?texts?\b|small print', joined, re.I):
+        return 'if re.search(rgutenberg|e-?texts?\\b|small print, joined, r'
+    if len(verse) < 12 and BOILER.search(joined):
+        return 'if len(verse) < 12 and BOILER.search(joined):'
+    if fold(title.strip(' .')) == fold(work) and len(verse) < 6:
+        return 'if fold(title.strip( .)) == fold(work) and len(verse) < 6:'
+    if fold(title.strip(' .')) in (fold(author), fold(author.split()[-1])) or (len(title) < 40 and name_ok(title, author)):
+        return 'if fold(title.strip( .)) in (fold(author), fold(author.spl'
+    if re.match(r'^(editorial|poems?$|by$|edited|the world.s classics)', fold(title.strip(' .:'))):
+        return 'if re.match(r^(editorial|poems?$|by$|edited|the world.s cla'
+    caps = sum(1 for l in verse if l.strip().isupper()) / len(verse)
+    if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25):
+        return 'if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25):'
+    if len(re.findall(r'\b(price|cloth|crown 8vo|8vo|12mo|post free|illustrated|vols?\.|net\b|\d+s\. ?\d*d\.?)', joined, re.I)) >= 2:
+        return 'if len(re.findall(r\\b(price|cloth|crown 8vo|8vo|12mo|post f'
+    if any(x and (fold(title).strip(' .') == x or (len(x) > 6 and x in fold(title))) for x in EXCLUDE):
+        return 'if any(x and (fold(title).strip( .) == x or (len(x) > 6 an'
+    if not prose:
+        if len(verse) < 3 and len(' '.join(verse)) < 80:
+            return 'if len(verse) < 3 and len( .join(verse)) < 80:'
+        avg = sum(len(l.strip()) for l in verse) / len(verse)
+        if avg > 75 or len(verse) > 900 or prose_like(verse):
+            return 'if avg > 75 or len(verse) > 900 or prose_like(verse):'
+        pages = sum(1 for l in verse if re.search(r'\s\d{1,3}\s*$', l))
+        if pages > len(verse) * 0.3:
+            return 'if pages > len(verse) * 0.3:'
+    elif len(' '.join(verse)) < 200:
+        return 'prose unit under 200 characters'
+    return ''
 
 
 def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stanzas'):
@@ -623,16 +667,24 @@ def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stan
                     continue
             if nxt and nxt2 and not is_num and heading_like(nxt) and not heading_like(nxt2):
                 nxt_num = bool(NUMERAL.match(nxt[1][0]))
-                if (nxt_num and numbered == 'poems') or (not nxt_num and first.isupper() and nxt[1][0].strip().isupper()):
+                if nxt_num and numbered == 'poems':
                     flush()
                     section = ' '.join(x.strip() for x in lines).rstrip('.')
                     title, body = None, []
                     i += 1
                     continue
+                if not nxt_num and first.isupper() and nxt[1][0].strip().isupper() and SECTION_WORDS.match(first):
+                    flush()
+                    section = ' '.join(x.strip() for x in lines).rstrip('.')
+                    title, body = nxt[1][0].strip(), []
+                    i += 2
+                    continue
             flush()
             title, body = ' '.join(x.strip() for x in lines), []
             i += 1
             continue
+        if title is None:
+            ORPHANS[work] = ORPHANS.get(work, 0) + len(lines)
         if title is not None:
             if prose:
                 body.append(' '.join(x.strip() for x in lines))
@@ -645,40 +697,11 @@ def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stan
     flush()
     kept = 0
     for section, title, body in units:
-        if SKIP_TITLES.match(title.strip('_ ')) or SKIP_TITLES.match(section or 'x'):
+        why = drop_reason(section, title, body, author, work, prose)
+        if why:
+            DROPPED.append(f'{author} | {work} | {title[:50]} | {why} | {next((l.strip() for l in body if l.strip()), "")[:60]}')
             continue
         verse = [l for l in body if l.strip()]
-        if not verse:
-            continue
-        joined = title + ' ' + ' '.join(verse)
-        if re.search(r'gutenberg|e-?texts?\b|small print', joined, re.I):
-            continue
-        if len(verse) < 12 and BOILER.search(joined):
-            continue
-        if fold(title.strip(' .')) == fold(work) and len(verse) < 6:
-            continue
-        if fold(title.strip(' .')) in (fold(author), fold(author.split()[-1])) or (len(title) < 40 and name_ok(title, author)):
-            continue
-        if re.match(r'^(editorial|poems?$|by$|edited|the world.s classics)', fold(title.strip(' .:'))):
-            continue
-        caps = sum(1 for l in verse if l.strip().isupper()) / len(verse)
-        if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25):
-            continue
-        if len(re.findall(r'\b(price|cloth|crown 8vo|8vo|12mo|post free|illustrated|vols?\.|net\b|\d+s\. ?\d*d\.?)', joined, re.I)) >= 2:
-            continue
-        if any(x and (fold(title).strip(' .') == x or (len(x) > 6 and x in fold(title))) for x in EXCLUDE):
-            continue
-        if not prose:
-            if len(verse) < 3 and len(' '.join(verse)) < 80:
-                continue
-            avg = sum(len(l.strip()) for l in verse) / len(verse)
-            if avg > 75 or len(verse) > 900 or prose_like(verse):
-                continue
-            pages = sum(1 for l in verse if re.search(r'\s\d{1,3}\s*$', l))
-            if pages > len(verse) * 0.3:
-                continue
-        elif len(' '.join(verse)) < 200:
-            continue
         t = title.strip()
         if NUMERAL.match(t):
             t = f'{section or work} {t.rstrip(".")}'
@@ -932,7 +955,8 @@ def gutenberg():
                 k = 0
             items = [x for x in ITEMS.get(author, []) if x['src'] == src]
             sample = ' || '.join(f"{x['t'][:40]}: {next((l for l in x['x'] if l.strip()), '')[:50].strip()}" for x in (items[:3] + items[len(items) // 2:len(items) // 2 + 1]))
-            log(f'  + {author} / "{title[:60]}" (#{bid}, {via}): {k} ({time.time() - t0:.0f}s)  e.g. {sample}')
+            dropped = sum(1 for d in DROPPED if d.startswith(f'{author} | {work} |'))
+            log(f'  + {author} / "{title[:60]}" (#{bid}, {via}): {k} kept, {dropped} dropped, {ORPHANS.get(work, 0)} untitled lines ({time.time() - t0:.0f}s)  e.g. {sample}')
 
 
 # ---------------------------------------------------------------- Perseus (TEI)
@@ -1089,6 +1113,8 @@ def main():
         log(f'   {x["count"]:5d}  ({x["famous"]:3d} famous)  {x["author"]}  {x["cats"]}')
     with open(os.path.join(OUT, 'build-log.txt'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(LOG) + '\n')
+    with open(os.path.join(OUT, 'dropped.txt'), 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(DROPPED) + '\n')
 
 
 if __name__ == '__main__':
