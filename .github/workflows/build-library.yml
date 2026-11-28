@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/build_library.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Commit library
         run: |
           git config user.name "stanza-library-bot"

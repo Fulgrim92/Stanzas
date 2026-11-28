@@ -29,17 +29,24 @@ def log(*a):
     LOG.append(s)
 
 
-def get(url, tries=4, as_json=False):
+TOKEN = os.environ.get('GITHUB_TOKEN', '')
+
+
+def get(url, tries=3, as_json=False, timeout=60, auth=False):
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=180) as r:
+            h = dict(UA)
+            if auth and TOKEN:
+                h['Authorization'] = 'Bearer ' + TOKEN
+                h['Accept'] = 'application/vnd.github+json'
+            req = urllib.request.Request(url, headers=h)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 data = r.read()
             return json.loads(data) if as_json else data
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(4 * (i + 1))
+            time.sleep(3 * (i + 1))
     raise RuntimeError(f'{url}: {last}')
 
 
@@ -306,10 +313,21 @@ def poetrydb():
         kept = 0
         for name in match:
             try:
-                poems = get('https://poetrydb.org/author/' + urllib.parse.quote(name), as_json=True)
+                poems = get('https://poetrydb.org/author/' + urllib.parse.quote(name), as_json=True, tries=2, timeout=90)
             except Exception as e:  # noqa: BLE001
-                log(f'  ! {display}: {e}')
-                continue
+                log(f'  ! {display}: {e}; fetching poem by poem')
+                poems = []
+                try:
+                    titles = get('https://poetrydb.org/author/' + urllib.parse.quote(name) + '/title', as_json=True)
+                    for t in titles if isinstance(titles, list) else []:
+                        try:
+                            r = get('https://poetrydb.org/author,title/' + urllib.parse.quote(name) + ';' + urllib.parse.quote(t['title']), as_json=True, tries=2, timeout=40)
+                            if isinstance(r, list):
+                                poems += [x for x in r if x.get('title') == t['title']][:1] or r[:1]
+                        except Exception:  # noqa: BLE001
+                            pass
+                except Exception as e2:  # noqa: BLE001
+                    log(f'  ! {display}: titles failed too: {e2}')
             if not isinstance(poems, list):
                 continue
             for p in poems:
@@ -322,42 +340,60 @@ def poetrydb():
 
 # ---------------------------------------------------------------- Gutenberg
 GUTENBERG = [
-    # author, search words, language, parser, default category, kind, optional id override
-    ('Dante Alighieri', 'divina commedia', 'it', 'dante', 'Philosophy', 'Canto'),
-    ('Friedrich Nietzsche', 'also sprach zarathustra', 'de', 'titled_prose', 'Philosophy', 'Rede'),
-    ('Friedrich Nietzsche', 'jenseits von gut und böse', 'de', 'aphorisms', 'Philosophy', 'Aphorismus'),
-    ('Friedrich Nietzsche', 'fröhliche wissenschaft', 'de', 'aphorisms', 'Philosophy', 'Aphorismus'),
-    ('Friedrich Nietzsche', 'menschliches allzumenschliches', 'de', 'aphorisms', 'Philosophy', 'Aphorismus'),
-    ('Friedrich Nietzsche', 'götzen-dämmerung', 'de', 'aphorisms', 'Philosophy', 'Aphorismus'),
-    ('Friedrich Nietzsche', 'morgenröte', 'de', 'aphorisms', 'Philosophy', 'Aphorismus'),
-    ('François de La Rochefoucauld', 'maximes rochefoucauld', 'fr', 'aphorisms', 'Philosophy', 'Maxime'),
-    ('Blaise Pascal', 'pensées pascal', 'fr', 'aphorisms', 'Philosophy', 'Pensée'),
-    ('Laozi', '道德經', 'zh', 'daodejing', 'Philosophy', 'Kapitel'),
-    ('Heinrich Heine', 'buch der lieder', 'de', 'poems', 'Love', 'Gedicht'),
-    ('Rainer Maria Rilke', 'rilke neue gedichte', 'de', 'poems', 'Philosophy', 'Gedicht'),
-    ('Rainer Maria Rilke', 'rilke stunden-buch', 'de', 'poems', 'Philosophy', 'Gedicht'),
-    ('Rainer Maria Rilke', 'rilke buch der bilder', 'de', 'poems', 'Philosophy', 'Gedicht'),
-    ('Rainer Maria Rilke', 'duineser elegien', 'de', 'poems', 'Philosophy', 'Elegie'),
-    ('Johann Wolfgang von Goethe', 'goethe gedichte', 'de', 'poems', 'Nature', 'Gedicht'),
-    ('Johann Wolfgang von Goethe', 'west-östlicher divan', 'de', 'poems', 'Love', 'Gedicht'),
-    ('Friedrich Hölderlin', 'hölderlin gedichte', 'de', 'poems', 'Philosophy', 'Gedicht'),
-    ('Joseph von Eichendorff', 'eichendorff gedichte', 'de', 'poems', 'Nature', 'Gedicht'),
-    ('Friedrich Schiller', 'schiller gedichte', 'de', 'poems', 'Philosophy', 'Gedicht'),
-    ('Eduard Mörike', 'mörike gedichte', 'de', 'poems', 'Nature', 'Gedicht'),
-    ('Novalis', 'hymnen an die nacht', 'de', 'poems', 'Philosophy', 'Hymne'),
-    ('Georg Trakl', 'trakl gedichte', 'de', 'poems', 'Nature', 'Gedicht'),
-    ('Charles Baudelaire', 'fleurs du mal', 'fr', 'poems', 'Love', 'Poème'),
-    ('Paul Verlaine', 'verlaine poèmes saturniens', 'fr', 'poems', 'Love', 'Poème'),
-    ('Arthur Rimbaud', 'rimbaud poésies', 'fr', 'poems', 'Nature', 'Poème'),
-    ('Giacomo Leopardi', 'leopardi canti', 'it', 'poems', 'Philosophy', 'Canto'),
-    ('Francesco Petrarca', 'petrarca canzoniere', 'it', 'poems', 'Love', 'Sonetto'),
+    # author, search words, language, parser, default category, kind, Gutenberg id (None = search)
+    ('Dante Alighieri', 'divina commedia', 'it', 'dante', 'Philosophy', 'Canto', 1012),
+    ('Friedrich Nietzsche', 'also sprach zarathustra', 'de', 'titled_prose', 'Philosophy', 'Rede', 7205),
+    ('Friedrich Nietzsche', 'jenseits von gut und bose', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', 7204),
+    ('Friedrich Nietzsche', 'gotzen dammerung', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', 7203),
+    ('Friedrich Nietzsche', 'frohliche wissenschaft', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None),
+    ('Friedrich Nietzsche', 'menschliches allzumenschliches', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None),
+    ('Friedrich Nietzsche', 'morgenrote', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None),
+    ('François de La Rochefoucauld', 'maximes rochefoucauld', 'fr', 'aphorisms', 'Philosophy', 'Maxime', 14913),
+    ('Blaise Pascal', 'pensees pascal', 'fr', 'aphorisms', 'Philosophy', 'Pensée', 29772),
+    ('Laozi', '道德經', 'zh', 'daodejing', 'Philosophy', 'Kapitel', 7337),
+    ('Heinrich Heine', 'buch der lieder', 'de', 'poems', 'Love', 'Gedicht', 3498),
+    ('Rainer Maria Rilke', 'neue gedichte rilke', 'de', 'poems', 'Philosophy', 'Gedicht', None),
+    ('Rainer Maria Rilke', 'stunden buch rilke', 'de', 'poems', 'Philosophy', 'Gedicht', None),
+    ('Rainer Maria Rilke', 'buch der bilder', 'de', 'poems', 'Philosophy', 'Gedicht', None),
+    ('Rainer Maria Rilke', 'duineser elegien', 'de', 'poems', 'Philosophy', 'Elegie', None),
+    ('Johann Wolfgang von Goethe', 'gedichte goethe', 'de', 'poems', 'Nature', 'Gedicht', None),
+    ('Johann Wolfgang von Goethe', 'west ostlicher divan', 'de', 'poems', 'Love', 'Gedicht', None),
+    ('Friedrich Hölderlin', 'gedichte holderlin', 'de', 'poems', 'Philosophy', 'Gedicht', None),
+    ('Joseph von Eichendorff', 'gedichte eichendorff', 'de', 'poems', 'Nature', 'Gedicht', None),
+    ('Friedrich Schiller', 'gedichte schiller', 'de', 'poems', 'Philosophy', 'Gedicht', None),
+    ('Eduard Mörike', 'gedichte morike', 'de', 'poems', 'Nature', 'Gedicht', None),
+    ('Novalis', 'hymnen an die nacht', 'de', 'poems', 'Philosophy', 'Hymne', None),
+    ('Georg Trakl', 'gedichte trakl', 'de', 'poems', 'Nature', 'Gedicht', None),
+    ('Charles Baudelaire', 'fleurs du mal', 'fr', 'poems', 'Love', 'Poème', None),
+    ('Paul Verlaine', 'poemes saturniens', 'fr', 'poems', 'Love', 'Poème', None),
+    ('Arthur Rimbaud', 'poesies rimbaud', 'fr', 'poems', 'Nature', 'Poème', None),
+    ('Giacomo Leopardi', 'canti leopardi', 'it', 'poems', 'Philosophy', 'Canto', None),
+    ('Francesco Petrarca', 'canzoniere petrarca', 'it', 'poems', 'Love', 'Sonetto', None),
+    ('William Wordsworth', 'lyrical ballads', 'en', 'poems', 'Nature', 'Poem', None),
+    ('William Wordsworth', 'poems in two volumes', 'en', 'poems', 'Nature', 'Poem', None),
+    ('John Keats', 'poems published in 1820', 'en', 'poems', 'Nature', 'Poem', None),
+    ('Percy Bysshe Shelley', 'complete poetical works shelley', 'en', 'poems', 'Philosophy', 'Poem', 4800),
+    ('Lord Byron', 'hebrew melodies', 'en', 'poems', 'Love', 'Poem', None),
+    ('William Blake', 'songs of innocence and of experience', 'en', 'poems', 'Philosophy', 'Poem', None),
+    ('William Blake', 'poetical sketches', 'en', 'poems', 'Philosophy', 'Poem', None),
+    ('W. B. Yeats', 'wind among the reeds', 'en', 'poems', 'Love', 'Poem', None),
+    ('W. B. Yeats', 'wild swans at coole', 'en', 'poems', 'Philosophy', 'Poem', None),
+    ('W. B. Yeats', 'poems yeats', 'en', 'poems', 'Philosophy', 'Poem', None),
+    ('A. E. Housman', 'shropshire lad', 'en', 'poems', 'Nature', 'Poem', None),
+    ('Thomas Hardy', 'wessex poems', 'en', 'poems', 'Philosophy', 'Poem', None),
+    ('Thomas Hardy', 'satires of circumstance', 'en', 'poems', 'Philosophy', 'Poem', None),
+    ('Rudyard Kipling', 'barrack room ballads', 'en', 'poems', 'Philosophy', 'Poem', None),
+    ('Sara Teasdale', 'rivers to the sea', 'en', 'poems', 'Love', 'Poem', None),
+    ('Sara Teasdale', 'love songs teasdale', 'en', 'poems', 'Love', 'Poem', None),
+    ('Gerard Manley Hopkins', 'poems of gerard manley hopkins', 'en', 'poems', 'Nature', 'Poem', None),
+    ('Christina Rossetti', 'goblin market', 'en', 'poems', 'Philosophy', 'Poem', None),
 ]
 
 
 def gutendex(search, lang):
     url = 'https://gutendex.com/books/?' + urllib.parse.urlencode({'search': search, 'languages': lang})
     try:
-        res = get(url, as_json=True).get('results', [])
+        res = get(url, as_json=True, tries=1, timeout=40).get('results', [])
     except Exception as e:  # noqa: BLE001
         log(f'  ! gutendex {search}: {e}')
         return None
@@ -588,21 +624,89 @@ def split_daodejing(text, author, work, src, lang, cat, kind):
     return sum(1 for t, b in units if add(author, '道德經 (Daodejing)', t, b, src, lang, cat, kind))
 
 
+def gitenberg_repo(gid=None, words=''):
+    q = (f'{gid} in:name' if gid else words) + ' user:GITenberg'
+    try:
+        res = get('https://api.github.com/search/repositories?' + urllib.parse.urlencode({'q': q, 'per_page': 30}), as_json=True, auth=True, tries=2, timeout=40)
+    except Exception as e:  # noqa: BLE001
+        log(f'    gitenberg search failed: {e}')
+        return None
+    finally:
+        time.sleep(2.2)
+    items = res.get('items', [])
+    if gid:
+        items = [r for r in items if r['name'].endswith('_' + str(gid))]
+        return items[0] if items else None
+    ws = [fold(w) for w in words.split() if len(w) > 2]
+    best = None
+    for r in items:
+        name = fold(r['name'].replace('-', ' '))
+        sc = sum(1 for w in ws if w in name)
+        if sc and (best is None or sc > best[0]):
+            best = (sc, r)
+    return best[1] if best and best[0] >= max(1, len(ws) - 1) else None
+
+
+def gitenberg_text(repo):
+    try:
+        files = get(f"https://api.github.com/repos/{repo['full_name']}/contents", as_json=True, auth=True, tries=2, timeout=40)
+    except Exception as e:  # noqa: BLE001
+        log(f'    gitenberg contents failed: {e}')
+        return None
+    txt = [f for f in files if f['name'].endswith('.txt') and f['type'] == 'file']
+    if not txt:
+        return None
+    txt.sort(key=lambda f: (0 if f['name'].endswith('-0.txt') else 1 if f['name'].endswith('-8.txt') else 2, -f['size']))
+    f = txt[0]
+    raw = get(f"https://raw.githubusercontent.com/{repo['full_name']}/{repo.get('default_branch', 'master')}/{urllib.parse.quote(f['name'])}", timeout=90)
+    if f['name'].endswith('-8.txt'):
+        raw = raw.decode('latin-1').encode('utf-8')
+    return raw
+
+
+def mirror_text(gid):
+    d = '/'.join(str(gid)[:-1]) if gid >= 10 else '0'
+    for base in ['https://gutenberg.pglaf.org', 'https://aleph.gutenberg.org', 'https://mirror.csclub.uwaterloo.ca/gutenberg']:
+        for name, enc in [(f'{gid}-0.txt', 'utf-8'), (f'{gid}-8.txt', 'latin-1'), (f'{gid}.txt', 'utf-8')]:
+            try:
+                raw = get(f'{base}/{d}/{gid}/{name}', tries=1, timeout=30)
+                return raw if enc == 'utf-8' else raw.decode('latin-1').encode('utf-8')
+            except Exception:  # noqa: BLE001
+                continue
+    try:
+        return get(f'https://www.gutenberg.org/cache/epub/{gid}/pg{gid}.txt', tries=1, timeout=30)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def gutenberg():
-    for author, search, lang, parser, cat, kind in GUTENBERG:
-        found = gutendex(search, lang)
-        if not found or found[0] == 0:
-            log(f'  - {author} / {search}: no matching Gutenberg book')
+    for author, search, lang, parser, cat, kind, gid in GUTENBERG:
+        t0 = time.time()
+        repo = gitenberg_repo(gid=gid) if gid else gitenberg_repo(words=search)
+        raw, title = None, ''
+        if repo:
+            gid = gid or int(re.search(r'_(\d+)$', repo['name']).group(1))
+            title = re.sub(r'_\d+$', '', repo['name']).replace('-', ' ')
+            try:
+                raw = gitenberg_text(repo)
+            except Exception as e:  # noqa: BLE001
+                log(f'    gitenberg download failed: {e}')
+        if raw is None and gid:
+            raw = mirror_text(gid)
+        if raw is None and not gid:
+            found = gutendex(search, lang)
+            if found and found[0]:
+                gid, title = found[1]['id'], found[1].get('title', '')
+                raw = mirror_text(gid)
+        if raw is None:
+            log(f'  - {author} / {search}: no text found ({time.time() - t0:.0f}s)')
             continue
-        score, r, url = found
-        work = re.sub(r'\s*\(.*?\)', '', re.split(r'[:;]', r.get('title', ''))[0]).strip()
-        gid = r.get('id')
+        text = strip_gutenberg(raw)
+        m = re.search(r'^Title:\s*(.+)$', raw.decode('utf-8', 'replace'), re.M)
+        if m:
+            title = m.group(1).strip()
+        work = re.sub(r'\s*\(.*?\)', '', re.split(r'[:;]', title)[0]).strip() or search
         src = f'Project Gutenberg #{gid}'
-        try:
-            text = strip_gutenberg(get(url))
-        except Exception as e:  # noqa: BLE001
-            log(f'  ! {author} / {search}: {e}')
-            continue
         if parser == 'poems':
             k = split_titled(text, author, work, src, lang, cat, kind, prose=False)
         elif parser == 'titled_prose':
@@ -615,8 +719,9 @@ def gutenberg():
             k = split_daodejing(text, author, work, src, lang, cat, kind)
         else:
             k = 0
-        log(f'  + {author} / "{r.get("title", "")[:70]}" (#{gid}, match {score}): {k}')
-        time.sleep(1)
+        items = [x for x in ITEMS.get(author, []) if x['src'] == src]
+        sample = ' || '.join(f"{x['t'][:40]}: {next((l for l in x['x'] if l.strip()), '')[:50]}" for x in (items[:2] + items[len(items) // 2:len(items) // 2 + 1]))
+        log(f'  + {author} / "{title[:60]}" (#{gid}): {k} ({time.time() - t0:.0f}s)  e.g. {sample}')
 
 
 # ---------------------------------------------------------------- Perseus (TEI)
@@ -740,12 +845,12 @@ def perseus():
 # ---------------------------------------------------------------- write
 def main():
     os.makedirs(OUT, exist_ok=True)
+    log('== Perseus')
+    perseus()
     log('== PoetryDB')
     poetrydb()
     log('== Project Gutenberg')
     gutenberg()
-    log('== Perseus')
-    perseus()
     shards, total = [], 0
     for f in os.listdir(OUT):
         if f.endswith('.json') and f != 'index.json':

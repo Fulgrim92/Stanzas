@@ -13,27 +13,31 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--bone);font-fami
 body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-.pill{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:transparent;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:transparent;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
 .pill.on{background:var(--bone);color:var(--ink);border-color:var(--bone)}
 .pill.brass{border-color:var(--brass);color:var(--brass);font-weight:600}
 .pill.solid{background:var(--brass);color:var(--ink);border:0;font-weight:600;justify-content:center}
 header{flex:none;height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
 .word{font-family:var(--serif);font-size:28px;font-weight:600}
+#banner{display:none;margin:0 20px 6px;padding:10px 12px 10px 16px;border-radius:16px;background:#1B1F29;border:1px solid var(--brass);align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+#banner.show{display:flex}
 .chips{flex:none;display:flex;gap:8px;padding:6px 20px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar,.feed::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none}
 main{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;display:none;flex-direction:column}
 .view.show{display:flex}
 .feed{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
-.card{position:relative;overflow:hidden;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:28px 28px 20px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.card{position:relative;overflow:hidden;height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:24px 28px 18px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .card>svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .card>div{position:relative}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .meta .cat{color:var(--brass)}.meta .kind{color:var(--mute);text-align:right}
-.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:20px 0}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:16px 0;overflow:hidden}
 .text{font-family:var(--serif);font-weight:500}
-.text div,.tr div{padding-left:18px;text-indent:-18px;min-height:.6em}
+.text div,.tr div,.rtext div{padding-left:18px;text-indent:-18px;min-height:.6em;white-space:pre-wrap}
+.text.prose div,.rtext.prose div{padding-left:0;text-indent:0}
 .text.ph{color:var(--mute);font-style:italic}
+.more{align-self:flex-start;background:none;border:0;padding:6px 0;color:var(--brass);font-size:14px;font-weight:600}
 .trbox{border-top:1px solid var(--edge);padding-top:14px}
 .trnote{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
 .tr{font-family:var(--serif);font-style:italic;font-size:17px;line-height:24px;color:#C9C4B8}
@@ -48,8 +52,9 @@ h1{margin:0 0 4px;font-family:var(--serif);font-size:32px;font-weight:600}
 .box{border:1px solid var(--edge);border-radius:20px;padding:18px;margin-top:16px;display:flex;flex-direction:column;gap:14px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
-input[type=time],select,input[type=text]{height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--ink);padding:0 12px;font-size:16px;color-scheme:dark}
-.sw{width:56px;height:44px;border:0;background:none;padding:6px 0}
+input[type=time],select,input[type=text],input[type=search]{height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--ink);padding:0 12px;font-size:16px;color-scheme:dark}
+input[type=search]{width:100%;margin:12px 0 4px}
+.sw{width:56px;height:44px;border:0;background:none;padding:6px 0;flex:none}
 .sw span{display:block;width:56px;height:32px;border-radius:16px;padding:3px;background:#6B7385}
 .sw span i{display:block;width:26px;height:26px;border-radius:13px;background:var(--ink);transition:margin .15s}
 .sw[aria-checked=true] span{background:var(--brass)}.sw[aria-checked=true] span i{margin-left:24px}
@@ -58,26 +63,38 @@ input[type=time],select,input[type=text]{height:44px;border-radius:12px;border:1
 .peek small{font-size:12px;color:var(--mute)}
 .arow{min-height:60px;padding:10px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left}
 .arow b{font-family:var(--serif);font-size:21px;font-weight:600;display:block}
-.arow small{font-size:12px;color:var(--mute)}
+.arow small{font-size:12px;color:var(--mute);display:block;margin-top:2px}
 .tag{flex:none;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);border:1px solid var(--brass);border-radius:12px;padding:4px 10px}
 .sheet{position:fixed;inset:0;background:#0A0C11;z-index:5;display:none;flex-direction:column;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
 .sheet.show{display:flex}
 .sheet h2{margin:0;font-size:16px;font-weight:600}
-.x{width:44px;height:44px;border-radius:22px;border:1px solid var(--edge);background:none;font-size:18px}
+.x{width:44px;height:44px;border-radius:22px;border:1px solid var(--edge);background:none;font-size:18px;flex:none}
+#reader .scroll{padding:4px 2px 24px}
+.rtitle{font-family:var(--serif);font-size:26px;font-weight:600;line-height:32px}
+.rtext{font-family:var(--serif);font-size:20px;line-height:30px;margin-top:18px}
+.rtext.prose{font-size:18px;line-height:28px}
+.rtext.prose div{margin-bottom:0}
 textarea{flex:1;min-height:120px;width:100%;resize:none;border-radius:14px;border:1px solid var(--edge);background:var(--ink);padding:14px;font-family:var(--serif);font-size:18px;line-height:26px}
 label{font-size:13px;line-height:18px;color:var(--mute);display:flex;flex-direction:column;gap:6px}
 #storyImg{flex:1;min-height:0;object-fit:contain;border-radius:16px;align-self:center;max-width:100%}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bone);color:var(--ink);padding:10px 16px;border-radius:20px;font-size:14px;font-weight:500;display:none;z-index:9;max-width:86%;text-align:center}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--brass);width:0}
 </style>
 </head>
 <body>
 <header><div class="word">Stanza</div><button class="pill brass" id="shuffle">Surprise me</button></header>
+<div id="banner"><span id="bannerText">A new version is ready.</span><span style="display:flex;gap:6px"><button class="pill solid" id="bannerGo" style="height:36px">Update</button><button class="x" id="bannerX" aria-label="Dismiss" style="width:36px;height:36px">×</button></span></div>
 <main>
 <section class="view show" id="v-feed"><div class="chips" id="chips"></div><div class="feed" id="feed"></div></section>
 <section class="view" id="v-daily"><div class="scroll" id="daily"></div></section>
-<section class="view" id="v-library"><div class="scroll" id="library"></div></section>
+<section class="view" id="v-library"><div class="scroll" id="library"><h1>Library of truth</h1><div class="sub" id="libStatus"></div><div class="bar" id="libBar" style="display:none"><i></i></div><input type="search" id="search" placeholder="Search titles, first lines, authors" aria-label="Search the library"><div id="libBody"></div></div></section>
 </main>
 <nav><button data-v="feed" class="on">Feed</button><button data-v="daily">Daily</button><button data-v="library">Library</button></nav>
+
+<div class="sheet" id="reader">
+<div class="row"><button class="pill" id="rSave">Save</button><span style="display:flex;gap:8px"><button class="pill" id="rShare">Share</button><button class="x" id="rClose" aria-label="Close">×</button></span></div>
+<div class="scroll" id="rBody"></div>
+</div>
 
 <div class="sheet" id="pasteSheet">
 <div class="row"><h2 id="pasteTitle">Add a passage</h2><button class="x" id="pasteClose" aria-label="Close">×</button></div>
@@ -107,7 +124,7 @@ label{font-size:13px;line-height:18px;color:var(--mute);display:flex;flex-direct
 <div id="toast"></div>
 
 <script>
-var LIB = [
+var CORE = [
 { id: 'blake-sand', category: 'Nature', kind: 'Stanza', author: 'William Blake', source: 'Auguries of Innocence (c. 1803)', lines: ['To see a World in a Grain of Sand', 'And a Heaven in a Wild Flower,', 'Hold Infinity in the palm of your hand', 'And Eternity in an hour.'] },
 { id: 'her-river', category: 'Philosophy', kind: 'Fragment', author: 'Heraclitus', source: 'Fragment B12 (Diels–Kranz)', lines: ['ποταμοῖσι τοῖσιν αὐτοῖσιν ἐμβαίνουσιν ἕτερα καὶ ἕτερα ὕδατα ἐπιρρεῖ.'], trNote: 'Plain translation', tr: ['Upon those who step into the same rivers, different and again different waters flow.'] },
 { id: 'sh-116', category: 'Love', kind: 'Sonnet', author: 'William Shakespeare', source: 'Sonnet 116 (1609), Folger text', lines: ['Let me not to the marriage of true minds', 'Admit impediments. Love is not love', 'Which alters when it alteration finds', 'Or bends with the remover to remove.', 'O, no, it is an ever-fixèd mark', 'That looks on tempests and is never shaken;', 'It is the star to every wand’ring bark,', 'Whose worth’s unknown, although his height be taken.', 'Love’s not Time’s fool, though rosy lips and cheeks', 'Within his bending sickle’s compass come;', 'Love alters not with his brief hours and weeks,', 'But bears it out even to the edge of doom.', 'If this be error, and upon me proved,', 'I never writ, nor no man ever loved.'] },
@@ -152,77 +169,147 @@ var LIB = [
 { id: 'eliot-lg', category: 'Philosophy', kind: 'Long read · add your own text', author: 'T. S. Eliot', source: 'Four Quartets: Little Gidding, part V, closing lines', needsText: true, lines: ['[Paste from your copy: the close, on exploring and arriving where we started.]'] },
 { id: 'mcg', category: 'Philosophy', kind: 'Add your own text', author: 'Iain McGilchrist', source: 'The Master and His Emissary (2009), Introduction', needsText: true, lines: ['[Paste from your copy: the parable of the master and his emissary.]'] }
 ];
+var REPO = 'Fulgrim92/Stanzas';
+var LIB_URL = 'https://raw.githubusercontent.com/' + REPO + '/main/library/';
 var PILLARS = ['William Shakespeare','Johann Wolfgang von Goethe','William Blake','William Wordsworth','Heraclitus','Friedrich Nietzsche','Henri Bergson','T. S. Eliot','Iain McGilchrist'];
-var CATS = ['All','Love','Nature','Philosophy','Saved'];
+var CATS = ['All','Best known','Love','Nature','Philosophy','Saved'];
+var BATCH = 8;
+
 function load(k, d){ try { var v = JSON.parse(localStorage.getItem('stanza-' + k)); return v == null ? d : v; } catch (e) { return d; } }
 function store(k, v){ try { localStorage.setItem('stanza-' + k, JSON.stringify(v)); } catch (e) {} }
-var S = { cat: 'All', author: null, order: null, saved: load('saved', {}), custom: load('custom', {}), added: load('added', []), tr: {},
+var S = { cat: 'All', author: null, saved: load('saved', {}), custom: load('custom', {}), added: load('added', []), tr: {},
   set: load('settings', { morningOn: true, morning: '07:00', mCat: 'Nature', eveningOn: true, evening: '22:00', eCat: 'Philosophy', limit: true }) };
 var seen = {}, nightShown = false;
 function $(id){ return document.getElementById(id); }
 function esc(t){ return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-function toast(t){ var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 2600); }
-function all(){
-  return LIB.concat(S.added).map(function (q) {
-    var c = S.custom[q.id];
-    if (q.needsText && c && c.length) return Object.assign({}, q, { lines: c, filled: true, kind: q.kind.indexOf('Long read') === 0 ? 'Long read' : 'Passage' });
-    return q;
+function toast(t){ var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 2800); }
+function plugin(n){ return window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins ? window.Capacitor.Plugins[n] : null; }
+
+/* ---------- storage for the big library (IndexedDB) ---------- */
+var idb = null;
+function dbOpen(){
+  return new Promise(function (res) {
+    try {
+      var r = indexedDB.open('stanza', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+      r.onsuccess = function () { idb = r.result; res(idb); };
+      r.onerror = function () { res(null); };
+    } catch (e) { res(null); }
   });
 }
-function byId(id){ return all().filter(function (q) { return q.id === id; })[0]; }
+function dbGet(k){ return new Promise(function (res) { if (!idb) return res(null); try { var q = idb.transaction('kv').objectStore('kv').get(k); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; } catch (e) { res(null); } }); }
+function dbPut(k, v){ return new Promise(function (res) { if (!idb) return res(false); try { var t = idb.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = function () { res(true); }; t.onerror = function () { res(false); }; } catch (e) { res(false); } }); }
+
+/* ---------- data model ---------- */
+var BIG = [];          // items from the downloaded library
+var INDEX = null;      // library index
+function coreItem(q){ return Object.assign({ cats: [q.category], fam: 1, core: 1, title: '', work: '' }, q); }
+function fromShard(x){
+  return { id: x.i, author: x.a, work: x.w || '', title: x.t || '', edition: x.src || '', lang: x.l, category: x.c[0], cats: x.c, kind: x.k, lines: x.x, fam: x.f ? 1 : 0,
+    source: [x.t, x.w].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(' · ') };
+}
+var ALL = [], BYID = {};
+function rebuild(){
+  var core = CORE.concat(S.added).map(function (q) {
+    var c = S.custom[q.id];
+    q = coreItem(q);
+    if (q.needsText && c && c.length) q = Object.assign({}, q, { lines: c, filled: true, kind: q.kind.indexOf('Long read') === 0 ? 'Long read' : 'Passage' });
+    return q;
+  });
+  ALL = core.concat(BIG); BYID = {};
+  ALL.forEach(function (q) { BYID[q.id] = q; });
+}
+function byId(id){ return BYID[id]; }
 function readable(q){ return !q.needsText || q.filled; }
+function longOf(q){ var n = q.lines.length, c = q.lines.join(' ').length; return n > 18 || c > 950; }
+function isProse(q){ var ls = q.lines.filter(function (l) { return l.trim(); }); if (!ls.length) return false; var avg = ls.reduce(function (s, l) { return s + l.length; }, 0) / ls.length; return avg > 90; }
+
+/* ---------- feed ---------- */
+var ORDER = [], shown = 0, salt = Math.random();
+function weightedOrder(list){
+  return list.map(function (q) { var w = q.core ? 6 : q.fam ? 4 : 1; return [Math.pow(Math.random(), 1 / w), q.id]; })
+    .sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
+}
+function matches(q){
+  if (S.author) return q.author === S.author;
+  if (S.cat === 'Saved') return !!S.saved[q.id];
+  if (S.cat === 'Best known') return !!q.fam && readable(q);
+  if (S.cat === 'All') return true;
+  return q.cats.indexOf(S.cat) >= 0;
+}
 function art(cat){
   if (cat === 'Nature') return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMidYMax slice"><circle cx="300" cy="120" r="34" fill="#1A1F2A"/><path d="M0 470C70 420 130 440 200 400C270 360 330 410 390 380L390 664L0 664Z" fill="#161A23"/><path d="M0 540C60 500 140 530 210 490C280 455 340 500 390 470L390 664L0 664Z" fill="#191E28"/><path d="M0 610C80 570 150 600 230 570C300 545 350 580 390 560L390 664L0 664Z" fill="#1C222D"/></svg>';
   if (cat === 'Love') return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#222836" stroke-width="1.5"><circle cx="150" cy="330" r="190" fill="#151922"/><circle cx="260" cy="330" r="190"/><circle cx="150" cy="330" r="190"/></svg>';
   var r = ''; [60,130,210,300,400,510].forEach(function (x) { r += '<circle cx="320" cy="560" r="' + x + '"/>'; });
   return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMaxYMax slice" fill="none" stroke="#212734" stroke-width="1.5">' + r + '</svg>';
 }
-function size(q, withTr){
-  var n = q.lines.length, chars = q.lines.join(' ').length;
-  var fs = n > 18 ? 15 : n > 14 ? 16 : n > 10 ? 17 : n > 5 ? 20 : chars > 100 ? 24 : 27;
+function excerpt(q){
+  if (!longOf(q)) return { lines: q.lines, cut: false };
+  if (isProse(q)) {
+    var t = q.lines.filter(function (l) { return l.trim(); })[0] || '';
+    if (t.length > 520) { t = t.slice(0, 520); t = t.slice(0, t.lastIndexOf(' ')) + ' …'; }
+    return { lines: [t], cut: true };
+  }
+  var out = [], c = 0;
+  for (var i = 0; i < q.lines.length && out.length < 14; i++) { out.push(q.lines[i]); c += q.lines[i].length; if (c > 520) break; }
+  while (out.length && !out[out.length - 1].trim()) out.pop();
+  return { lines: out, cut: true };
+}
+function size(lines, withTr){
+  var n = lines.length, chars = lines.join(' ').length;
+  var fs = n > 14 ? 16 : n > 10 ? 17 : n > 5 ? 20 : chars > 100 ? 24 : 27;
   if (chars > 420) fs = Math.min(fs, 18);
-  if (chars > 180 && n <= 5) fs = withTr ? 19 : 22;
+  if (chars > 180 && n <= 5) fs = withTr ? 19 : 21;
   if (withTr && n > 5) fs = Math.min(fs, 18);
   return fs;
 }
-function lines(a){ return a.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join(''); }
-function visible(){
-  var list = all();
-  if (S.order) { var m = {}; list.forEach(function (q) { m[q.id] = q; }); var o = S.order.map(function (id) { return m[id]; }).filter(Boolean); list.forEach(function (q) { if (S.order.indexOf(q.id) < 0) o.push(q); }); list = o; }
-  return list.filter(function (q) {
-    if (S.author) return q.author === S.author;
-    if (S.cat === 'Saved') return S.saved[q.id];
-    return S.cat === 'All' || q.category === S.cat;
-  });
+function lineHtml(a){ return a.map(function (l) { return '<div>' + (l.trim() ? esc(l) : '&nbsp;') + '</div>'; }).join(''); }
+function countLabel(q){ var n = q.lines.filter(function (l) { return l.trim(); }).length; return isProse(q) ? n + (n > 1 ? ' paragraphs' : ' paragraph') : n + ' lines'; }
+function cardHtml(q){
+  var showTr = q.tr && S.tr[q.id], ph = q.needsText && !q.filled, ex = excerpt(q), fs = ph ? 20 : size(ex.lines, showTr), prose = isProse(q);
+  return '<article class="card" data-id="' + esc(q.id) + '">' + art(q.category) +
+    '<div class="meta"><span class="cat">' + esc(q.category) + '</span><span class="kind">' + esc(q.kind || '') + '</span></div>' +
+    '<div class="body"><div class="text' + (ph ? ' ph' : '') + (prose ? ' prose' : '') + '" lang="' + esc(q.lang || '') + '" style="font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.5) + 'px">' + lineHtml(ex.lines) + '</div>' +
+    (ex.cut ? '<button class="more" data-act="read">Read all · ' + countLabel(q) + '</button>' : '') +
+    (showTr ? '<div class="trbox"><div class="trnote">' + esc(q.trNote) + '</div><div class="tr">' + lineHtml(q.tr) + '</div></div>' : '') +
+    '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div>' +
+    '<div class="acts">' +
+    (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
+    (q.tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : '') +
+    (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
+    '</div></article>';
 }
+var sentinelIO = null;
 function renderChips(){
   var h = CATS.map(function (c) { return '<button class="pill' + (!S.author && S.cat === c ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>'; }).join('');
   if (S.author) h = '<button class="pill on" data-cat="All">' + esc(S.author) + ' ×</button>' + h;
   $('chips').innerHTML = h;
 }
-function renderFeed(keep){
-  var feed = $('feed'), top = feed.scrollTop, list = visible();
-  feed.innerHTML = list.map(function (q) {
-    var showTr = q.tr && S.tr[q.id], ph = q.needsText && !q.filled, fs = ph ? 20 : size(q, showTr);
-    return '<article class="card" data-id="' + q.id + '">' + art(q.category) +
-      '<div class="meta"><span class="cat">' + esc(q.category) + '</span><span class="kind">' + esc(q.kind) + '</span></div>' +
-      '<div class="body"><div class="text' + (ph ? ' ph' : '') + '" style="font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.5) + 'px">' + lines(q.lines) + '</div>' +
-      (showTr ? '<div class="trbox"><div class="trnote">' + esc(q.trNote) + '</div><div class="tr">' + lines(q.tr) + '</div></div>' : '') +
-      '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source) + '</div></div></div>' +
-      '<div class="acts">' +
-      (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
-      (q.tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : '') +
-      (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
-      '</div></article>';
-  }).join('') || '<div class="card"><div class="body"><div class="sub">Nothing here yet. Save passages from the feed and they collect in this list.</div></div></div>';
-  feed.scrollTop = keep ? top : 0;
-  watch();
+function resetFeed(){
+  var list = ALL.filter(matches);
+  ORDER = S.author ? list.map(function (q) { return q.id; }) : weightedOrder(list);
+  shown = 0; $('feed').innerHTML = ''; $('feed').scrollTop = 0; more();
 }
-var io;
-function watch(){
+function more(){
+  var feed = $('feed'), end = Math.min(ORDER.length, shown + BATCH), html = '';
+  for (var i = shown; i < end; i++) { var q = byId(ORDER[i]); if (q) html += cardHtml(q); }
+  var old = feed.querySelector('.sentinel'); if (old) old.remove();
+  feed.insertAdjacentHTML('beforeend', html);
+  shown = end;
+  if (!ORDER.length) feed.innerHTML = '<div class="card"><div class="body"><div class="sub">' + (S.cat === 'Saved' ? 'Nothing saved yet. Tap Save on any passage and it collects here.' : 'Nothing here yet.') + '</div></div></div>';
+  if (shown < ORDER.length) { feed.insertAdjacentHTML('beforeend', '<div class="sentinel" style="height:1px"></div>'); watchSentinel(); }
+  watchCards();
+}
+function watchSentinel(){
   if (!('IntersectionObserver' in window)) return;
-  if (io) io.disconnect();
-  io = new IntersectionObserver(function (es) {
+  if (sentinelIO) sentinelIO.disconnect();
+  sentinelIO = new IntersectionObserver(function (es) { if (es[0].isIntersecting) more(); }, { root: $('feed'), rootMargin: '1200px 0px' });
+  var s = $('feed').querySelector('.sentinel'); if (s) sentinelIO.observe(s);
+}
+var cardIO = null;
+function watchCards(){
+  if (!('IntersectionObserver' in window)) return;
+  if (!cardIO) cardIO = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
       seen[e.target.dataset.id] = 1;
@@ -231,12 +318,12 @@ function watch(){
       if (S.set.limit && night && !nightShown && Object.keys(seen).length >= 20) { nightShown = true; $('nightSheet').classList.add('show'); }
     });
   }, { root: $('feed'), threshold: 0.6 });
-  Array.prototype.forEach.call(document.querySelectorAll('.card[data-id]'), function (c) { io.observe(c); });
+  Array.prototype.forEach.call(document.querySelectorAll('.card[data-id]:not([data-w])'), function (c) { c.dataset.w = 1; cardIO.observe(c); });
 }
-function shuffle(){
-  var ids = all().map(function (q) { return q.id; });
-  for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
-  S.order = ids; show('feed'); renderFeed();
+function refreshCard(id){
+  var el = document.querySelector('.card[data-id="' + CSS.escape(id) + '"]'); if (!el) return;
+  var q = byId(id); if (!q) return;
+  var tmp = document.createElement('div'); tmp.innerHTML = cardHtml(q); el.replaceWith(tmp.firstChild); watchCards();
 }
 function show(v){
   ['feed','daily','library'].forEach(function (n) { $('v-' + n).classList.toggle('show', n === v); });
@@ -244,30 +331,45 @@ function show(v){
   if (v === 'daily') renderDaily();
   if (v === 'library') renderLibrary();
 }
-function jump(id){ S.cat = 'All'; S.author = null; renderChips(); show('feed'); renderFeed(); var el = document.querySelector('.card[data-id="' + id + '"]'); if (el) el.scrollIntoView(); }
 
-/* Daily */
-function pick(cat, date, salt){
-  var pool = all().filter(function (q) { return readable(q) && (cat === 'Any' || q.category === cat); });
-  if (!pool.length) pool = all().filter(readable);
-  var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  var n = Math.floor(d.getTime() / 86400000) * 7 + salt;
-  return pool[((n % pool.length) + pool.length) % pool.length];
+/* ---------- reader ---------- */
+var readerId = null;
+function openReader(id){
+  var q = byId(id); if (!q) return; readerId = id;
+  var prose = isProse(q), showTr = q.tr && S.tr[q.id];
+  $('rBody').innerHTML = '<div class="eyebrow">' + esc(q.category) + ' · ' + esc(q.kind || '') + '</div>' +
+    '<div class="rtitle" style="margin-top:8px">' + esc(q.title || q.author) + '</div>' +
+    '<div class="sub" style="margin-top:6px">' + esc(q.author) + (q.work && q.work !== q.title ? ' · ' + esc(q.work) : '') + '</div>' +
+    '<div class="rtext' + (prose ? ' prose' : '') + '" lang="' + esc(q.lang || '') + '">' + lineHtml(q.lines) + '</div>' +
+    (showTr ? '<div class="trbox" style="margin-top:18px"><div class="trnote">' + esc(q.trNote) + '</div><div class="tr">' + lineHtml(q.tr) + '</div></div>' : '') +
+    '<div class="source" style="margin-top:24px">' + esc(q.edition || q.source || '') + '</div>';
+  $('rSave').textContent = S.saved[id] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[id]);
+  $('reader').classList.add('show'); $('rBody').scrollTop = 0;
+}
+
+/* ---------- daily ---------- */
+function pick(cat, date, k){
+  var pool = ALL.filter(function (q) { return readable(q) && q.fam && !longOf(q) && (cat === 'Any' || q.cats.indexOf(cat) >= 0); });
+  if (pool.length < 5) pool = ALL.filter(function (q) { return readable(q) && !longOf(q) && (cat === 'Any' || q.cats.indexOf(cat) >= 0); });
+  if (!pool.length) pool = ALL.filter(readable);
+  pool.sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+  var d = Math.floor(new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime() / 86400000);
+  var n = Math.abs((d * 2654435761 + k * 40503) % 2147483647);
+  return pool[n % pool.length];
 }
 function catSel(id, val){ return '<select id="' + id + '" aria-label="Category">' + ['Any','Love','Nature','Philosophy'].map(function (c) { return '<option' + (c === val ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>'; }
 function renderDaily(){
   var st = S.set, today = new Date(), m = pick(st.mCat, today, 1), e = pick(st.eCat, today, 4);
   function box(label, key, q, catId, cat){
-    return '<div class="box"><div class="row"><div><div class="eyebrow">' + label + '</div></div><button class="sw" role="switch" aria-label="' + label + ' passage" aria-checked="' + !!st[key + 'On'] + '" data-sw="' + key + 'On"><span><i></i></span></button></div>' +
+    return '<div class="box"><div class="row"><div class="eyebrow">' + label + '</div><button class="sw" role="switch" aria-label="' + label + ' passage" aria-checked="' + !!st[key + 'On'] + '" data-sw="' + key + 'On"><span><i></i></span></button></div>' +
       '<div class="row"><input type="time" aria-label="' + label + ' time" data-time="' + key + '" value="' + st[key] + '">' + catSel(catId, cat) + '</div>' +
-      '<button class="peek" data-jump="' + q.id + '"><small>' + (key === 'morning' ? 'Start the day' : 'Wind down') + '</small><div class="t">' + lines(q.lines.slice(0, 3)) + '</div><small>' + esc(q.author) + '</small></button></div>';
+      '<button class="peek" data-open="' + esc(q.id) + '"><small>' + (key === 'morning' ? 'Start the day' : 'Wind down') + '</small><div class="t">' + lineHtml(q.lines.slice(0, 4)) + '</div><small>' + esc(q.author) + (q.title ? ' · ' + esc(q.title) : '') + '</small></button></div>';
   }
-  $('daily').innerHTML = '<h1>Daily rhythm</h1><div class="sub">One passage to open the day, one to close it.</div>' +
+  $('daily').innerHTML = '<h1>Daily rhythm</h1><div class="sub">One passage to open the day, one to close it, chosen from the best-known texts.</div>' +
     box('Morning', 'morning', m, 'mCat', st.mCat) + box('Evening', 'evening', e, 'eCat', st.eCat) +
     '<div class="box"><div class="row"><div class="sub">After 20 passages at night, the feed ends on a goodnight card.</div><button class="sw" role="switch" aria-label="Evening limit" aria-checked="' + !!st.limit + '" data-sw="limit"><span><i></i></span></button></div></div>' +
-    '<div class="sub" style="margin-top:16px" id="notifNote">' + (plugin('LocalNotifications') ? 'Reminders are scheduled on this phone for the next 14 days and refresh each time you open the app.' : 'Phone reminders work in the installed Android app. Here in the browser, today’s two passages are shown above.') + '</div>';
+    '<div class="sub" style="margin-top:16px">' + (plugin('LocalNotifications') ? 'Reminders are scheduled on this phone for the next 14 days and refresh each time you open the app.' : 'Phone reminders work in the installed Android app.') + '</div>';
 }
-function plugin(n){ return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins[n] : null; }
 function schedule(){
   var LN = plugin('LocalNotifications'); if (!LN) return;
   LN.requestPermissions().then(function (p) {
@@ -281,7 +383,7 @@ function schedule(){
           var hm = S.set[k[0]].split(':'), at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, +hm[0], +hm[1], 0);
           if (at <= now) return;
           var q = pick(k[1], at, k[2]);
-          out.push({ id: d * 2 + idx + 1, title: k[3] + ' · ' + q.author, body: q.lines.slice(0, 4).join('\n'), schedule: { at: at, allowWhileIdle: true } });
+          out.push({ id: d * 2 + idx + 1, title: k[3] + ' · ' + q.author, body: q.lines.filter(function (l) { return l.trim(); }).slice(0, 4).join('\n'), schedule: { at: at, allowWhileIdle: true }, extra: { id: q.id } });
         });
       }
       if (out.length) return LN.schedule({ notifications: out });
@@ -290,20 +392,103 @@ function schedule(){
 }
 function saveSet(){ store('settings', S.set); schedule(); }
 
-/* Library */
+/* ---------- library screen ---------- */
+var libState = { text: '', pct: -1 };
+function setLibStatus(t, pct){ libState = { text: t, pct: pct }; paintStatus(); }
+function paintStatus(){
+  var authors = {}; ALL.forEach(function (q) { authors[q.author] = 1; });
+  $('libStatus').textContent = Object.keys(authors).length + ' authors · ' + ALL.length.toLocaleString() + ' passages, every text in its original words.' + (libState.text ? ' ' + libState.text : '');
+  $('libBar').style.display = libState.pct >= 0 ? 'block' : 'none';
+  $('libBar').firstChild.style.width = Math.max(0, libState.pct) + '%';
+}
 function renderLibrary(){
-  var m = {}; all().forEach(function (q) { (m[q.author] = m[q.author] || []).push(q); });
+  paintStatus();
+  var q = $('search').value.trim();
+  if (q.length >= 2) return renderSearch(q);
+  var m = {}; ALL.forEach(function (x) { var a = m[x.author] = m[x.author] || { n: 0, cats: {}, open: 0, langs: {} }; a.n++; x.cats.forEach(function (c) { a.cats[c] = 1; }); if (x.needsText && !x.filled) a.open++; if (x.lang) a.langs[x.lang] = 1; });
   var names = Object.keys(m).sort(function (a, b) { return a.split(' ').pop().localeCompare(b.split(' ').pop()); });
-  $('library').innerHTML = '<h1>Library of truth</h1><div class="sub">' + names.length + ' authors, ' + all().length + ' passages, every text in its original words.</div>' +
-    '<button class="pill brass" id="addPassage" style="margin:14px 0 6px">Add passage</button>' +
+  $('libBody').innerHTML = '<button class="pill brass" id="addPassage" style="margin:10px 0 6px">Add passage</button>' +
     names.map(function (n) {
-      var cats = {}; m[n].forEach(function (q) { cats[q.category] = 1; });
-      var open = m[n].filter(function (q) { return q.needsText && !q.filled; }).length;
-      return '<button class="arow" data-author="' + esc(n) + '"><span><b>' + esc(n) + '</b><small>' + m[n].length + (m[n].length > 1 ? ' passages · ' : ' passage · ') + Object.keys(cats).join(' · ') + (open ? ' · ' + open + ' to add' : '') + '</small></span>' + (PILLARS.indexOf(n) >= 0 ? '<span class="tag">Pillar</span>' : '') + '</button>';
+      var a = m[n];
+      return '<button class="arow" data-author="' + esc(n) + '"><span><b>' + esc(n) + '</b><small>' + a.n.toLocaleString() + (a.n > 1 ? ' passages · ' : ' passage · ') + Object.keys(a.cats).join(' · ') + (a.open ? ' · ' + a.open + ' to add' : '') + '</small></span>' + (PILLARS.indexOf(n) >= 0 ? '<span class="tag">Pillar</span>' : '') + '</button>';
     }).join('');
 }
+function fold(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function renderSearch(q){
+  var f = fold(q), out = [];
+  for (var i = 0; i < ALL.length && out.length < 60; i++) {
+    var x = ALL[i]; if (!x._h) x._h = fold(x.author + ' ' + x.title + ' ' + x.work + ' ' + (x.lines[0] || '') + ' ' + (x.lines[1] || ''));
+    if (x._h.indexOf(f) >= 0) out.push(x);
+  }
+  $('libBody').innerHTML = (out.length ? '' : '<div class="sub" style="margin-top:14px">No matches.</div>') + out.map(function (x) {
+    return '<button class="arow" data-open="' + esc(x.id) + '"><span><b style="font-size:19px">' + esc(x.title || (x.lines[0] || '').slice(0, 60)) + '</b><small>' + esc(x.author) + ' · ' + esc((x.lines.filter(function (l) { return l.trim(); })[0] || '').slice(0, 70)) + '</small></span></button>';
+  }).join('');
+}
 
-/* Paste / add */
+/* ---------- library download and updates ---------- */
+function fetchJson(u){ return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+function loadCached(){
+  return dbOpen().then(function () { return dbGet('index'); }).then(function (idx) {
+    if (!idx) return;
+    INDEX = idx;
+    return Promise.all(idx.shards.map(function (s) { return dbGet('shard:' + s.file); })).then(function (arr) {
+      var items = [];
+      arr.forEach(function (a) { if (a && a.data) a.data.forEach(function (x) { items.push(fromShard(x)); }); });
+      BIG = items; rebuild();
+    });
+  });
+}
+function syncLibrary(){
+  return fetchJson(LIB_URL + 'index.json?t=' + Date.now()).then(function (idx) {
+    if (INDEX && INDEX.version === idx.version) return false;
+    var todo = [];
+    return Promise.all(idx.shards.map(function (s) { return dbGet('shard:' + s.file).then(function (c) { if (!c || c.hash !== s.hash) todo.push(s); }); })).then(function () {
+      var done = 0, firstTime = !INDEX;
+      setLibStatus(firstTime ? 'Downloading the library…' : 'Updating the library…', 0);
+      var chain = Promise.resolve(), q = todo.slice();
+      function next(){
+        var s = q.shift(); if (!s) return Promise.resolve();
+        return fetchJson(LIB_URL + encodeURIComponent(s.file) + '?h=' + s.hash).then(function (data) {
+          return dbPut('shard:' + s.file, { hash: s.hash, data: data });
+        }).catch(function () {}).then(function () { done++; setLibStatus((firstTime ? 'Downloading the library… ' : 'Updating… ') + done + '/' + todo.length, Math.round(done * 100 / Math.max(1, todo.length))); return next(); });
+      }
+      return Promise.all([next(), next(), next()]).then(function () {
+        return dbPut('index', idx).then(function () { var before = ALL.length; return loadCached().then(function () { setLibStatus('', -1); return { before: before, after: ALL.length, first: firstTime }; }); });
+      });
+    });
+  }).then(function (r) {
+    if (!r) return;
+    if ($('v-library').classList.contains('show')) renderLibrary();
+    var added = r.after - r.before;
+    if (r.first || shown < 3) { resetFeed(); }
+    else {
+      var fresh = ALL.filter(function (q) { return matches(q) && ORDER.indexOf(q.id) < 0; });
+      weightedOrder(fresh).forEach(function (id) { ORDER.splice(shown + Math.floor(Math.random() * Math.max(1, ORDER.length - shown)), 0, id); });
+      if (shown >= ORDER.length - BATCH) more();
+    }
+    toast(r.first ? 'Library ready: ' + ALL.length.toLocaleString() + ' passages' : (added > 0 ? added.toLocaleString() + ' new passages' : 'Library updated'));
+  }).catch(function () { setLibStatus(INDEX ? '' : 'Connect to the internet once to download the full library.', -1); });
+}
+
+/* ---------- app updates ---------- */
+var apkUrl = 'https://github.com/' + REPO + '/releases/download/latest/stanza.apk';
+function checkAppUpdate(){
+  var App = plugin('App'); if (!App) return;
+  App.getInfo().then(function (info) {
+    var mine = parseInt(info.build, 10) || 0;
+    return fetchJson('https://api.github.com/repos/' + REPO + '/releases/tags/latest').then(function (rel) {
+      var m = /build:?\s*(\d+)/i.exec((rel.body || '') + ' ' + (rel.name || '')), theirs = m ? parseInt(m[1], 10) : 0;
+      var skip = load('skipBuild', 0);
+      if (theirs > mine && theirs !== skip) {
+        $('bannerText').textContent = 'New version ready (build ' + theirs + ').';
+        $('banner').dataset.build = theirs; $('banner').classList.add('show');
+      }
+    });
+  }).catch(function () {});
+}
+function openUrl(u){ var B = plugin('Browser'); if (B) B.open({ url: u }).catch(function () { window.open(u, '_blank'); }); else window.open(u, '_blank'); }
+
+/* ---------- paste / add ---------- */
 var pasteId = null;
 function openPaste(id){
   pasteId = id; var q = id ? byId(id) : null, own = !q || q.mine;
@@ -317,20 +502,25 @@ function openPaste(id){
 }
 function cleanLines(t){ var l = t.replace(/\r/g, '').split('\n').map(function (x) { return x.replace(/\s+$/, ''); }); while (l.length && !l[0].trim()) l.shift(); while (l.length && !l[l.length - 1].trim()) l.pop(); return l; }
 function savePaste(del){
-  var l = del ? [] : cleanLines($('pasteBox').value), q = pasteId ? byId(pasteId) : null;
+  var l = del ? [] : cleanLines($('pasteBox').value), q = pasteId ? byId(pasteId) : null, newId = null;
   if (q && !q.mine) { if (l.length) S.custom[q.id] = l; else delete S.custom[q.id]; store('custom', S.custom); }
   else {
     if (q) S.added = S.added.filter(function (a) { return a.id !== q.id; });
     if (l.length) {
       if (!$('pAuthor').value.trim()) { toast('Add the author first'); return; }
-      S.added.push({ id: q ? q.id : 'mine-' + Date.now(), mine: true, category: $('pCat').value, kind: l.length > 10 ? 'Long read' : 'Passage', author: $('pAuthor').value.trim(), source: $('pSource').value.trim(), lines: l });
+      newId = q ? q.id : 'mine-' + Date.now();
+      S.added.push({ id: newId, mine: true, category: $('pCat').value, kind: l.length > 10 ? 'Long read' : 'Passage', author: $('pAuthor').value.trim(), source: $('pSource').value.trim(), lines: l });
     }
     store('added', S.added);
   }
-  $('pasteSheet').classList.remove('show'); renderFeed(true); renderLibrary(); schedule();
+  $('pasteSheet').classList.remove('show'); rebuild();
+  if (newId && ORDER.indexOf(newId) < 0) ORDER.splice(shown, 0, newId);
+  if (pasteId) refreshCard(pasteId);
+  if ($('v-library').classList.contains('show')) renderLibrary();
+  schedule();
 }
 
-/* Story image */
+/* ---------- story image ---------- */
 var storyBlob = null, storyQ = null;
 function wrap(ctx, text, max){ var words = text.split(' '), out = [], cur = ''; words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > max && cur) { out.push(cur); cur = w; } else cur = t; }); out.push(cur); return out; }
 function drawStory(q){
@@ -343,10 +533,10 @@ function drawStory(q){
     x.fillStyle = '#151922'; x.beginPath(); x.arc(400, 960, 520, 0, 7); x.fill();
     x.strokeStyle = '#222836'; x.lineWidth = 4; [400, 700].forEach(function (cx) { x.beginPath(); x.arc(cx, 960, 520, 0, 7); x.stroke(); });
   } else { x.strokeStyle = '#212734'; x.lineWidth = 4; [160, 360, 580, 830, 1110, 1420].forEach(function (r) { x.beginPath(); x.arc(890, 1620, r, 0, 7); x.stroke(); }); }
-  var serif = "'Cormorant Garamond','Iowan Old Style','Noto Serif',Georgia,serif", sans = "Inter,system-ui,sans-serif", maxW = 860, fs = 76, rows, lh;
+  var ex = excerpt(q).lines, serif = "'Cormorant Garamond','Iowan Old Style','Noto Serif',Georgia,serif", sans = "Inter,system-ui,sans-serif", maxW = 860, fs = 76, rows, lh;
   do {
     x.font = '500 ' + fs + 'px ' + serif; rows = [];
-    q.lines.forEach(function (l) { if (!l.trim()) { rows.push(['', 0]); return; } wrap(x, l, maxW - 40).forEach(function (r, i) { rows.push([r, i ? 40 : 0]); }); });
+    ex.forEach(function (l) { if (!l.trim()) { rows.push(['', 0]); return; } wrap(x, l.trim(), maxW - 40).forEach(function (r, i) { rows.push([r, i ? 40 : 0]); }); });
     lh = Math.round(fs * 1.42); fs -= 3;
   } while (rows.length * lh > 1180 && fs > 24);
   x.fillStyle = '#D9B26A'; x.font = '600 30px ' + sans; x.fillText(q.category.toUpperCase().split('').join(' '), 110, 250);
@@ -354,61 +544,75 @@ function drawStory(q){
   x.fillStyle = '#ECE6D8'; x.font = '500 ' + (fs + 3) + 'px ' + serif;
   rows.forEach(function (r) { x.fillText(r[0], 110 + r[1], y); y += lh; });
   y += 30; x.font = '600 40px ' + sans; x.fillText(q.author, 110, y); y += 50;
-  x.fillStyle = '#9AA0AE'; x.font = '400 30px ' + sans; wrap(x, q.source, maxW).forEach(function (r) { x.fillText(r, 110, y); y += 42; });
+  x.fillStyle = '#9AA0AE'; x.font = '400 30px ' + sans; wrap(x, q.source || q.title || '', maxW).slice(0, 3).forEach(function (r) { x.fillText(r, 110, y); y += 42; });
   x.font = '600 48px ' + serif; x.textAlign = 'center'; x.fillText('Stanza', 540, 1800); x.textAlign = 'left';
   return c;
 }
 function openStory(id){
   storyQ = byId(id);
-  var go = function () { var c = drawStory(storyQ); $('storyImg').src = c.toDataURL('image/png'); c.toBlob(function (b) { storyBlob = b; }, 'image/png'); $('storyHint').textContent = ''; $('storySheet').classList.add('show'); };
+  var go = function () { var c = drawStory(storyQ); $('storyImg').src = c.toDataURL('image/png'); c.toBlob(function (b) { storyBlob = b; }, 'image/png'); $('storyHint').textContent = longOf(storyQ) ? 'The story shows the opening lines.' : ''; $('storySheet').classList.add('show'); };
   if (document.fonts && document.fonts.load) document.fonts.load("500 60px 'Cormorant Garamond'").then(go, go); else go();
 }
 function shareStory(){
-  var name = 'stanza-' + storyQ.id + '.png', Sh = plugin('Share'), Fs = plugin('Filesystem');
+  var name = 'stanza-' + String(storyQ.id).replace(/[^\w-]/g, '') + '.png', Sh = plugin('Share'), Fs = plugin('Filesystem');
   var fallback = function () { $('storyHint').textContent = 'Press and hold the image to save it, then add it to your story in Instagram.'; };
   if (Sh && Fs) {
     Fs.writeFile({ path: name, data: $('storyImg').src.split(',')[1], directory: 'CACHE' }).then(function (r) { return Sh.share({ title: 'Stanza', files: [r.uri], dialogTitle: 'Share to Instagram Story' }); }).catch(fallback);
     return;
   }
-  try {
-    var f = new File([storyBlob], name, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: 'Stanza' }).catch(function () {}); return; }
-  } catch (e) {}
+  try { var f = new File([storyBlob], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: 'Stanza' }).catch(function () {}); return; } } catch (e) {}
   fallback();
 }
 
-/* Events */
-$('chips').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; S.author = null; renderChips(); renderFeed(); });
+/* ---------- events ---------- */
+function toggleSave(id){ if (S.saved[id]) delete S.saved[id]; else S.saved[id] = 1; store('saved', S.saved); refreshCard(id); }
+$('chips').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; S.author = null; renderChips(); resetFeed(); });
 $('feed').addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b) return; var id = b.closest('.card').dataset.id, a = b.dataset.act;
-  if (a === 'save') { if (S.saved[id]) delete S.saved[id]; else S.saved[id] = 1; store('saved', S.saved); renderFeed(true); }
-  if (a === 'tr') { S.tr[id] = !S.tr[id]; renderFeed(true); }
+  if (a === 'save') toggleSave(id);
+  if (a === 'tr') { S.tr[id] = !S.tr[id]; refreshCard(id); }
   if (a === 'share') openStory(id);
   if (a === 'paste') openPaste(id);
+  if (a === 'read') openReader(id);
 });
-$('shuffle').addEventListener('click', shuffle);
+$('shuffle').addEventListener('click', function () { S.cat = 'All'; S.author = null; renderChips(); show('feed'); resetFeed(); });
 document.querySelector('nav').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) show(b.dataset.v); });
 $('daily').addEventListener('click', function (e) {
-  var sw = e.target.closest('[data-sw]'), j = e.target.closest('[data-jump]');
+  var sw = e.target.closest('[data-sw]'), j = e.target.closest('[data-open]');
   if (sw) { S.set[sw.dataset.sw] = !S.set[sw.dataset.sw]; saveSet(); renderDaily(); }
-  if (j) jump(j.dataset.jump);
+  if (j) openReader(j.dataset.open);
 });
 $('daily').addEventListener('change', function (e) {
   if (e.target.dataset.time) S.set[e.target.dataset.time] = e.target.value || S.set[e.target.dataset.time];
   if (e.target.id === 'mCat' || e.target.id === 'eCat') S.set[e.target.id] = e.target.value;
   saveSet(); renderDaily();
 });
-$('library').addEventListener('click', function (e) {
+$('libBody').addEventListener('click', function (e) {
   if (e.target.closest('#addPassage')) { openPaste(null); return; }
-  var r = e.target.closest('[data-author]'); if (r) { S.author = r.dataset.author; S.order = null; renderChips(); show('feed'); renderFeed(); }
+  var o = e.target.closest('[data-open]'); if (o) { openReader(o.dataset.open); return; }
+  var r = e.target.closest('[data-author]'); if (r) { S.author = r.dataset.author; renderChips(); show('feed'); resetFeed(); }
 });
+var st; $('search').addEventListener('input', function () { clearTimeout(st); st = setTimeout(renderLibrary, 180); });
+$('rClose').addEventListener('click', function () { $('reader').classList.remove('show'); });
+$('rSave').addEventListener('click', function () { toggleSave(readerId); $('rSave').textContent = S.saved[readerId] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[readerId]); });
+$('rShare').addEventListener('click', function () { openStory(readerId); });
 $('pasteClose').addEventListener('click', function () { $('pasteSheet').classList.remove('show'); });
 $('pasteSave').addEventListener('click', function () { savePaste(false); });
 $('pasteDelete').addEventListener('click', function () { savePaste(true); });
 $('storyClose').addEventListener('click', function () { $('storySheet').classList.remove('show'); });
 $('storyShare').addEventListener('click', shareStory);
 $('nightClose').addEventListener('click', function () { $('nightSheet').classList.remove('show'); });
-renderChips(); renderFeed(); schedule();
+$('bannerGo').addEventListener('click', function () { openUrl(apkUrl); toast('Open the download, then tap Update when Android asks.'); });
+$('bannerX').addEventListener('click', function () { store('skipBuild', +$('banner').dataset.build || 0); $('banner').classList.remove('show'); });
+(function () {
+  var LN = plugin('LocalNotifications');
+  if (LN && LN.addListener) LN.addListener('localNotificationActionPerformed', function (ev) { var id = ev && ev.notification && ev.notification.extra && ev.notification.extra.id; if (id && byId(id)) openReader(id); });
+  var App = plugin('App');
+  if (App && App.addListener) App.addListener('resume', function () { syncLibrary(); checkAppUpdate(); });
+})();
+
+rebuild(); renderChips(); resetFeed();
+loadCached().then(function () { if (BIG.length) resetFeed(); }).then(function () { syncLibrary(); checkAppUpdate(); schedule(); });
 </script>
 </body>
 </html>
