@@ -1309,10 +1309,17 @@ def translations():
                 continue
             head = raw[:15000].decode('utf-8', 'replace')
             tm = re.search(r'^Translator:\s*(.+)$', head, re.M)
-            if spec['translator'] and not (tm and spec['translator'] in fold(tm.group(1))):
+            if spec['translator'] and spec['translator'] not in fold(head):
                 continue
-            tname = tm.group(1).strip() if tm else ''
+            tname = tm.group(1).strip() if tm else (spec['translator'].capitalize() if spec['translator'] else '')
             ttl = re.search(r'^Title:\s*(.+)$', head, re.M)
+            try:
+                os.makedirs('library/debug-tr', exist_ok=True)
+                body = strip_gutenberg(raw)
+                mid = len(body) // 3
+                open(f'library/debug-tr/{gid}.txt', 'w', encoding='utf-8').write(head[:1500] + '\n\n=== START ===\n' + body[:5000] + '\n\n=== MIDDLE ===\n' + body[mid:mid + 3000])
+            except Exception:  # noqa: BLE001
+                pass
             spec['_title'] = ttl.group(1) if ttl else ''
             units = tr_units(spec, strip_gutenberg(raw))
             if not units:
