@@ -277,6 +277,12 @@ def crawl(author, lang, starts, cap, mode):
         fetched += 1
         p = d.get('parse') or {}
         h = p.get('text') or ''
+        if DEBUG and 'class="poem"' in h and DEBUG_SAVED[0] < DEBUG:
+            DEBUG_SAVED[0] += 1
+            os.makedirs(OUT + '/debug', exist_ok=True)
+            open(f'{OUT}/debug/{slug(author)}-{DEBUG_SAVED[0]}.html', 'w', encoding='utf-8').write(h[:60000])
+            if DEBUG_SAVED[0] >= DEBUG:
+                break
         if not h:
             continue
         ok = author_ok(h, author, parent_ok, lang)
@@ -302,12 +308,19 @@ def crawl(author, lang, starts, cap, mode):
     return items
 
 
+DEBUG = 0
+DEBUG_SAVED = [0]
+
+
 def main():
+    global DEBUG
     ap = argparse.ArgumentParser()
     ap.add_argument('--group', type=int, default=0)
     ap.add_argument('--groups', type=int, default=1)
     ap.add_argument('--only', default='')
+    ap.add_argument('--debug', type=int, default=0)
     a = ap.parse_args()
+    DEBUG = a.debug
     os.makedirs(OUT, exist_ok=True)
     todo = [x for i, x in enumerate(AUTHORS) if i % a.groups == a.group]
     if a.only:
@@ -315,6 +328,9 @@ def main():
     for author, lang, starts, cap, mode, cat, kind in todo:
         print('==', author, lang, flush=True)
         items = crawl(author, lang, starts, cap, mode)
+        if DEBUG:
+            DEBUG_SAVED[0] = 0
+            continue
         if not items:
             continue
         with open(os.path.join(OUT, slug(author) + ('-' + lang if lang != 'de' else '') + '.json'), 'w', encoding='utf-8') as fh:
