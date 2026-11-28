@@ -61,6 +61,7 @@ def slug(s):
 
 # ---------------------------------------------------------------- categories
 STEMS = {
+    'da': {'Love': ['kjærlig', 'elsk', 'hjert', 'kys'], 'Nature': ['hav', 'himmel', 'træ', 'blomst', 'sol', 'maane', 'stjern', 'skov']},
     'en': {'Love': ['love', 'lov', 'belov', 'kiss', 'lips', 'lover', 'darling', 'desire', 'passion', 'bride', 'sweetheart', 'embrace', 'adore', 'heart', 'wooe', 'woo'],
            'Nature': ['sea', 'sky', 'skies', 'tree', 'flower', 'rose', 'sun', 'moon', 'star', 'river', 'wind', 'spring', 'summer', 'autumn', 'winter', 'bird', 'field', 'mountain', 'hill', 'wood', 'forest', 'leaf', 'leaves', 'cloud', 'dawn', 'meadow', 'grass', 'snow', 'wave', 'ocean', 'garden', 'lark', 'nightingale', 'brook', 'stream', 'blossom', 'daffodil', 'thrush']},
     'de': {'Love': ['lieb', 'kuss', 'küss', 'kuß', 'geliebt', 'herz', 'braut', 'busen', 'umarm', 'zärtlich', 'mädchen', 'liebchen'],
@@ -366,6 +367,14 @@ G = [
     ('Friedrich Nietzsche', 'fröhliche wissenschaft', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Die fröhliche Wissenschaft'}),
     ('Friedrich Nietzsche', 'morgenröthe', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Morgenröthe'}),
     ('François de La Rochefoucauld', 'maximes', 'fr', 'aphorisms', 'Philosophy', 'Maxime', 14913, {'work': 'Réflexions ou sentences et maximes morales'}),
+    ('Blaise Pascal', 'pensées', 'fr', 'aphorisms', 'Philosophy', 'Pensée', None, {'work': 'Pensées'}),
+    ('Johann Wolfgang von Goethe', 'maximen', 'de', 'aphorisms', 'Philosophy', 'Maxime', None, {'work': 'Maximen und Reflexionen'}),
+    ('Georg Christoph Lichtenberg', 'aphorismen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Aphorismen'}),
+    ('Arthur Schopenhauer', 'aphorismen', 'de', 'titled_prose', 'Philosophy', 'Kapitel', None, {'work': 'Aphorismen zur Lebensweisheit'}),
+    ('Marie von Ebner-Eschenbach', 'aphorismen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Aphorismen'}),
+    ('Joseph Joubert', 'pensées', 'fr', 'aphorisms', 'Philosophy', 'Pensée', None, {}),
+    ('Michel de Montaigne', 'essais', 'fr', 'titled_prose', 'Philosophy', 'Essai', None, {'n': 1}),
+    ('Søren Kierkegaard', 'enten-eller', 'da', 'titled_prose', 'Philosophy', 'Kapitel', None, {}),
     ('Laozi', '道德經', 'zh', 'daodejing', 'Philosophy', 'Kapitel', 7337, {'work': '道德經 (Daodejing)'}),
     ('Heinrich Heine', 'buch der lieder', 'de', 'poems', 'Love', 'Gedicht', 3498, {'num': 'poems', 'work': 'Buch der Lieder'}),
     ('Heinrich Heine', 'neue gedichte', 'de', 'poems', 'Love', 'Gedicht', None, {'num': 'poems'}),
@@ -467,7 +476,7 @@ def catalog():
     return CATALOG
 
 
-LANGS = {'de': 'german', 'fr': 'french', 'it': 'italian', 'en': '', 'zh': 'chinese'}
+LANGS = {'de': 'german', 'fr': 'french', 'it': 'italian', 'en': '', 'zh': 'chinese', 'da': 'danish'}
 
 
 def catalog_ids(author, words, lang, n):
@@ -711,10 +720,19 @@ def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stan
     return kept
 
 
-def split_aphorisms(text, author, work, src, lang, cat, kind):
+def roman_int(r):
+    v = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
+    total = 0
+    for i, ch in enumerate(r):
+        x = v[ch]
+        total += -x if i + 1 < len(r) and v[r[i + 1]] > x else x
+    return total
+
+
+def split_aphorisms(text, author, work, src, lang, cat, kind, roman=False):
     lines = [clean_line(l) for l in text.split('\n')]
-    num_line = re.compile(r'^\s*(\d{1,4})\s*\.?\s*$')
-    num_start = re.compile(r'^\s*(\d{1,4})\.\s+(\S.*)$')
+    num_line = re.compile(r'^\s*(\d{1,4}|[IVXLC]{1,7})\s*\.?\s*$' if roman else r'^\s*(\d{1,4})\s*\.?\s*$')
+    num_start = re.compile(r'^\s*(\d{1,4}|[IVXLC]{1,7})\.\s+(\S.*)$' if roman else r'^\s*(\d{1,4})\.\s+(\S.*)$')
     units, cur, n_cur, last, section, pending_head = [], [], None, 0, '', ''
     for idx, l in enumerate(lines):
         m = num_line.match(l) or num_start.match(l)
@@ -722,7 +740,7 @@ def split_aphorisms(text, author, work, src, lang, cat, kind):
             pending_head = l.strip()
             continue
         if m:
-            n = int(m.group(1))
+            n = int(m.group(1)) if m.group(1).isdigit() else roman_int(m.group(1))
             if n == last + 1 or (n == 1 and last > 5):
                 if n_cur is not None:
                     units.append((section_for, n_cur, cur))
@@ -775,6 +793,7 @@ def split_aphorisms(text, author, work, src, lang, cat, kind):
             t = f'{sec} {n}' if sec else f'{label}, Teil {gi + 1}, {n}'
         w = f'{work} · {sec}' if sec else work
         if add(author, w, t, paras, src, lang, cat, kind):
+            ITEMS[author][-1]['_k'] = ('a', work, gi - main, n)
             kept += 1
     return kept
 
@@ -806,7 +825,11 @@ def split_dante(text, author, work, src, lang, cat, kind):
             cur.append(l)
     if title:
         units.append((title, cur))
-    kept = sum(1 for t, b in units if add(author, 'La Divina Commedia', t, b, src, lang, cat, kind))
+    kept = 0
+    for t, b in units:
+        if add(author, 'La Divina Commedia', t, b, src, lang, cat, kind):
+            ITEMS[author][-1]['_k'] = ('d', t)
+            kept += 1
     log(f'    dante cantos found: {len(units)}')
     return kept
 
@@ -834,7 +857,22 @@ def split_daodejing(text, author, work, src, lang, cat, kind):
         units.append((title, cur))
     if not units:
         log('    daodejing: no 第…章 headings; first lines:', ' | '.join(l for l in lines[:30] if l.strip())[:600])
-    return sum(1 for t, b in units if add(author, '道德經 (Daodejing)', t, b, src, lang, cat, kind))
+    kept = 0
+    for t, b in units:
+        if add(author, '道德經 (Daodejing)', t, b, src, lang, cat, kind):
+            ITEMS[author][-1]['_k'] = ('c', cn_int(t[1:-1]))
+            kept += 1
+    return kept
+
+
+def cn_int(s):
+    d = {'〇': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9}
+    if s == '十':
+        return 10
+    if '十' in s:
+        a, b = s.split('十')
+        return (d.get(a, 1) if a else 1) * 10 + (d.get(b, 0) if b else 0)
+    return d.get(s, 0)
 
 
 def gitenberg_repo(gid=None, words=''):
@@ -1073,8 +1111,202 @@ def perseus():
             if author == 'Epictetus':
                 t = f'Ἐγχειρίδιον {p[0]}'
             if add(author, work, t, lines, src, lang, cat, kind):
+                ITEMS[author][-1]['_k'] = ('p', work) + tuple(int(x) if str(x).isdigit() else x for x in p)
                 kept += 1
         log(f'  + {author} / {work} ({f}; structure {" > ".join(sub)}): {kept}')
+
+
+# ---------------------------------------------------------------- Wikisource (fetched by tools/wikisource.py)
+def wikisource(langs):
+    d = 'sources/wikisource'
+    if not os.path.isdir(d):
+        log('  - no Wikisource cache yet')
+        return
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.json'):
+            continue
+        data = json.load(open(os.path.join(d, f), encoding='utf-8'))
+        lang = data['lang']
+        if lang not in langs:
+            continue
+        author, cat, kind, prose = data['author'], data['cat'], data['kind'], data.get('mode') == 'prose'
+        kept = 0
+        before = len(DROPPED)
+        for it in data['items']:
+            page = it['page']
+            title = re.sub(r'[\s.*]+$', '', it['title']).strip()
+            title = re.sub(r'\s*\([^)]*\)\s*$', '', title) or title
+            work = re.sub(r'\s*\([^)]*\)\s*$', '', page.split('/')[0]) if '/' in page else ''
+            if fold(work) == fold(author):
+                work = ''
+            lines = [clean_line(l) for l in it['lines']]
+            why = drop_reason('', title, lines, author, work, prose)
+            if why:
+                DROPPED.append(f'{author} | {work} | {title[:50]} | {why} | {next((l.strip() for l in lines if l.strip()), "")[:60]}')
+                continue
+            src = f'Wikisource ({lang}): {page}'
+            if add(author, work, title, lines, src, lang, cat, kind):
+                kept += 1
+        log(f'  + {author} ({lang}, Wikisource {data.get("fetched", "")}): {kept} kept, {len(DROPPED) - before} dropped of {len(data["items"])}')
+
+
+# ---------------------------------------------------------------- aligned public-domain translations
+# author of the originals, language of the translation, how to find the book, parser, translator to check, key mapping
+TRANSLATIONS = [
+    {'author': 'Dante Alighieri', 'lang': 'en', 'words': 'divine comedy', 'by': 'dante', 'translator': 'longfellow', 'parser': 'dante', 'n': 6},
+    {'author': 'Marcus Aurelius', 'lang': 'en', 'words': 'meditations', 'by': 'aurelius', 'translator': '', 'parser': 'aph_books', 'n': 3},
+    {'author': 'Marcus Aurelius', 'lang': 'de', 'words': 'selbstbetrachtungen', 'by': 'aurelius', 'translator': '', 'parser': 'aph_books', 'n': 2},
+    {'author': 'Epictetus', 'lang': 'en', 'words': 'enchiridion', 'by': 'epictetus', 'translator': '', 'parser': 'aph', 'n': 3},
+    {'author': 'Epictetus', 'lang': 'de', 'words': 'handbüchlein', 'by': 'epiktet', 'translator': '', 'parser': 'aph', 'n': 2},
+    {'author': 'Laozi', 'lang': 'de', 'words': 'tao', 'by': 'lao', 'translator': '', 'parser': 'aph', 'n': 3},
+    {'author': 'Laozi', 'lang': 'en', 'words': 'tao', 'by': 'lao', 'translator': '', 'parser': 'aph', 'n': 3},
+    {'author': 'Friedrich Nietzsche', 'lang': 'en', 'words': 'beyond good and evil', 'by': 'nietzsche', 'translator': '', 'parser': 'aph', 'n': 2, 'work': 'Jenseits von Gut und Böse'},
+    {'author': 'Friedrich Nietzsche', 'lang': 'en', 'words': 'human', 'by': 'nietzsche', 'translator': '', 'parser': 'aph', 'n': 2, 'work': 'Menschliches, Allzumenschliches'},
+    {'author': 'Friedrich Nietzsche', 'lang': 'en', 'words': 'twilight', 'by': 'nietzsche', 'translator': '', 'parser': 'aph', 'n': 2, 'work': 'Götzen-Dämmerung'},
+    {'author': 'François de La Rochefoucauld', 'lang': 'en', 'words': 'maxims', 'by': 'rochefoucauld', 'translator': '', 'parser': 'aph', 'n': 3},
+    {'author': 'François de La Rochefoucauld', 'lang': 'de', 'words': 'maximen', 'by': 'rochefoucauld', 'translator': '', 'parser': 'aph', 'n': 2},
+    {'author': 'Blaise Pascal', 'lang': 'en', 'words': 'pensées', 'by': 'pascal', 'translator': '', 'parser': 'aph', 'n': 2},
+    {'author': 'Catullus', 'lang': 'en', 'words': 'catullus', 'by': 'catullus', 'translator': '', 'parser': 'aph', 'n': 3},
+    {'author': 'Horace', 'lang': 'en', 'words': 'odes', 'by': 'horace', 'translator': '', 'parser': 'aph_books', 'n': 3},
+    {'author': 'Virgil', 'lang': 'en', 'words': 'eclogues', 'by': 'virgil', 'translator': '', 'parser': 'aph', 'n': 3},
+    {'author': 'Seneca', 'lang': 'en', 'wikisource': 'seneca-en-tr.json', 'translator': 'gummere', 'parser': 'letters'},
+]
+
+
+def tr_units(spec, text):
+    """Parse a translation into {key: lines}."""
+    tmp = '__translation__'
+    ITEMS.pop(tmp, None)
+    SEEN.pop(tmp, None)
+    out = {}
+    if spec['parser'] == 'dante':
+        split_dante(text, tmp, '', '', 'en', 'Philosophy', 'Canto')
+        for it in ITEMS.get(tmp, []):
+            out[('d', it['t'])] = it['x']
+    else:
+        split_aphorisms(text, tmp, 'T', '', 'en', 'Philosophy', 'x', roman=True)
+        for it in ITEMS.get(tmp, []):
+            k = it.get('_k')
+            if k:
+                out[k[2:]] = it['x']          # (group offset from main, n)
+        # books: keep the group index too
+        if spec['parser'] == 'aph_books':
+            groups, gi = {}, 0
+            for it in ITEMS.get(tmp, []):
+                g, n = it['_k'][2], it['_k'][3]
+                groups.setdefault(g, {})[n] = it['x']
+            out = {}
+            order = sorted(groups)
+            for bi, g in enumerate(order):
+                for n, x in groups[g].items():
+                    out[('b', bi + 1, n)] = x
+    ITEMS.pop(tmp, None)
+    SEEN.pop(tmp, None)
+    return out
+
+
+def orig_key(spec, it):
+    k = it.get('_k')
+    if not k:
+        return None
+    p = spec['parser']
+    if p == 'dante':
+        return k
+    if p == 'aph_books':
+        if k[0] == 'p' and len(k) >= 4:              # Perseus book.chapter
+            return ('b', k[2], k[3])
+        return None
+    if p in ('aph', 'letters'):
+        if k[0] == 'a':
+            if spec.get('work') and k[1] != spec['work']:
+                return None
+            return (k[2], k[3]) if k[2] == 0 else None
+        if k[0] == 'c':
+            return (0, k[1])
+        if k[0] == 'p':
+            n = k[-1] if isinstance(k[-1], int) else None
+            return (0, n) if n else None
+    return None
+
+
+def attach(spec, units, label):
+    items = ITEMS.get(spec['author'], [])
+    pairs = []
+    for it in items:
+        k = orig_key(spec, it)
+        if k is not None and k in units:
+            pairs.append((it, units[k]))
+    want = sum(1 for it in items if orig_key(spec, it) is not None)
+    if not want or len(pairs) < max(3, 0.6 * want):
+        log(f'    {spec["author"]} [{spec["lang"]}] {label}: only {len(pairs)} of {want} matched, not used')
+        return False
+    ratios = sorted(len(' '.join(t)) / max(1, len(' '.join(it['x']))) for it, t in pairs)
+    med = ratios[len(ratios) // 2]
+    good = sum(1 for r in ratios if med / 2.2 <= r <= med * 2.2) / len(ratios)
+    if good < 0.8:
+        log(f'    {spec["author"]} [{spec["lang"]}] {label}: lengths disagree ({good:.0%} consistent), not used')
+        return False
+    for it, t in pairs:
+        it.setdefault('tr', [])
+        if not any(x['l'] == spec['lang'] for x in it['tr']):
+            it['tr'].append({'l': spec['lang'], 'n': label, 'x': t})
+    log(f'  + {spec["author"]} [{spec["lang"]}] {label}: {len(pairs)} of {want} passages get this translation ({good:.0%} consistent)')
+    return True
+
+
+def translations():
+    for spec in TRANSLATIONS:
+        if spec.get('wikisource'):
+            f = os.path.join('sources/wikisource', spec['wikisource'])
+            if not os.path.exists(f):
+                log(f'  - {spec["author"]} [{spec["lang"]}]: {spec["wikisource"]} not fetched yet')
+                continue
+            data = json.load(open(f, encoding='utf-8'))
+            units = {}
+            for it in data['items']:
+                m = re.search(r'(\d+)\s*$', it['page'])
+                if m:
+                    units[(0, int(m.group(1)))] = it['lines']
+            attach(spec, units, f'Tr. R. M. Gummere (1917–25), Wikisource')
+            continue
+        cands = catalog_ids_any(spec['by'], spec['words'], spec['lang'], spec.get('n', 2))
+        done = False
+        for gid in cands:
+            raw, via = fetch_book(gid)
+            if not raw:
+                continue
+            head = raw[:15000].decode('utf-8', 'replace')
+            tm = re.search(r'^Translator:\s*(.+)$', head, re.M)
+            if spec['translator'] and not (tm and spec['translator'] in fold(tm.group(1))):
+                continue
+            tname = tm.group(1).strip() if tm else ''
+            pub = re.search(r'^Release Date:\s*(.+)$', head, re.M)
+            label = (f'Tr. {tname}, ' if tname else '') + f'Project Gutenberg #{gid}'
+            units = tr_units(spec, strip_gutenberg(raw))
+            if units and attach(spec, units, label):
+                done = True
+                break
+        if not done and not cands:
+            log(f'  - {spec["author"]} [{spec["lang"]}]: no translation found in the catalog')
+
+
+def catalog_ids_any(by, words, lang, n):
+    cat = catalog()
+    ws = [fold(w) for w in words.split()]
+    want = LANGS.get(lang, '')
+    hits = []
+    for gid, entry, l in cat:
+        parts = entry.split(', by ')
+        if len(parts) < 2 or fold(by) not in parts[-1] + ' ' + parts[0]:
+            continue
+        if not all(w in parts[0] for w in ws):
+            continue
+        if want and want not in l:
+            continue
+        if not want and l and 'english' not in l:
+            continue
+        hits.append(gid)
+    return sorted(set(hits))[:n]
 
 
 # ---------------------------------------------------------------- write
@@ -1084,14 +1316,22 @@ def main():
     perseus()
     log('== PoetryDB')
     poetrydb()
+    log('== Wikisource (de, it, fr)')
+    wikisource({'de', 'it', 'fr'})
     log('== Project Gutenberg')
     gutenberg()
+    log('== Wikisource (en)')
+    wikisource({'en'})
+    log('== Translations')
+    translations()
     shards, total = [], 0
     for f in os.listdir(OUT):
         if f.endswith('.json') and f != 'index.json':
             os.remove(os.path.join(OUT, f))
     for author in sorted(ITEMS, key=lambda a: fold(a.split()[-1])):
         items = ITEMS[author]
+        for it in items:
+            it.pop('_k', None)
         s = slug(author)
         data = json.dumps(items, ensure_ascii=False, separators=(',', ':'))
         with open(os.path.join(OUT, s + '.json'), 'w', encoding='utf-8') as fh:

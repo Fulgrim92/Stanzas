@@ -178,7 +178,7 @@ var BATCH = 8;
 function load(k, d){ try { var v = JSON.parse(localStorage.getItem('stanza-' + k)); return v == null ? d : v; } catch (e) { return d; } }
 function store(k, v){ try { localStorage.setItem('stanza-' + k, JSON.stringify(v)); } catch (e) {} }
 var S = { cat: 'All', author: null, saved: load('saved', {}), custom: load('custom', {}), added: load('added', []), tr: {},
-  set: load('settings', { morningOn: true, morning: '07:00', mCat: 'Nature', eveningOn: true, evening: '22:00', eCat: 'Philosophy', limit: true }) };
+  set: Object.assign({ morningOn: true, morning: '07:00', mCat: 'Nature', eveningOn: true, evening: '22:00', eCat: 'Philosophy', limit: true, trLang: 'de' }, load('settings', {})) };
 var seen = {}, nightShown = false;
 function $(id){ return document.getElementById(id); }
 function esc(t){ return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -203,9 +203,41 @@ function dbPut(k, v){ return new Promise(function (res) { if (!idb) return res(f
 /* ---------- data model ---------- */
 var BIG = [];          // items from the downloaded library
 var INDEX = null;      // library index
-function coreItem(q){ return Object.assign({ cats: [q.category], fam: 1, core: 1, title: '', work: '' }, q); }
+function coreItem(q){
+  var o = Object.assign({ cats: [q.category], fam: 1, core: 1, title: '', work: '', lang: guessLang(q) }, q);
+  if (q.tr && typeof q.tr[0] === 'string') o.tr = [{ l: 'en', n: q.trNote || 'Translation', x: q.tr }];
+  return o;
+}
+function guessLang(q){
+  var t = q.lines.join(' ');
+  if (/[\u4e00-\u9fff]/.test(t)) return /[\u3040-\u30ff]/.test(t) ? 'ja' : 'zh';
+  if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(t)) return 'grc';
+  if (!q.tr) return 'en';
+  if (/[äöüß]/i.test(t) || /\b(der|die|und|ist|nicht)\b/.test(t)) return 'de';
+  if (/\b(le|la|les|que|ne)\b/.test(t)) return 'fr';
+  if (/\b(sunt|est|et|nos|omnia)\b/.test(t)) return 'la';
+  if (/\b(il|che|l')\b/i.test(t)) return 'it';
+  if (/\b(det|er|at|og|maa)\b/.test(t)) return 'da';
+  return '';
+}
+var LANGNAME = { de: 'German', en: 'English', fr: 'French', it: 'Italian', la: 'Latin', grc: 'Greek', zh: 'Chinese', ja: 'Japanese', da: 'Danish' };
+function trFor(q){
+  if (!q.tr || !q.tr.length) return null;
+  var want = S.set.trLang;
+  return q.tr.filter(function (t) { return t.l === want; })[0] || q.tr.filter(function (t) { return t.l !== q.lang; })[0] || null;
+}
+function needsTr(q){ return q.lang && q.lang !== S.set.trLang && !(S.set.trLang === 'de' && q.lang === 'en' && false); }
+function webTranslate(q){
+  var text = q.lines.join('\n'), cut = false;
+  if (text.length > 1400) { text = text.slice(0, 1400); text = text.slice(0, text.lastIndexOf('\n') > 600 ? text.lastIndexOf('\n') : text.lastIndexOf(' ')); cut = true; }
+  var deepl = ['de','en','fr','it','da','es','nl','pl','pt','ru','zh','ja'], tl = S.set.trLang, sl = q.lang === 'grc' ? 'el' : q.lang;
+  var url = deepl.indexOf(sl) >= 0 ? 'https://www.deepl.com/translator#' + sl + '/' + tl + '/' + encodeURIComponent(text)
+    : 'https://translate.google.com/?sl=' + (sl || 'auto') + '&tl=' + tl + '&op=translate&text=' + encodeURIComponent(text);
+  openUrl(url);
+  toast((cut ? 'The opening part goes to ' : 'Opening ') + (url.indexOf('deepl') > 0 ? 'DeepL' : 'Google Translate') + (cut ? '; use the reader for the rest.' : '. Machine translation, not part of the library.'));
+}
 function fromShard(x){
-  return { id: x.i, author: x.a, work: x.w || '', title: x.t || '', edition: x.src || '', lang: x.l, category: x.c[0], cats: x.c, kind: x.k, lines: x.x, fam: x.f ? 1 : 0,
+  return { tr: x.tr || null, id: x.i, author: x.a, work: x.w || '', title: x.t || '', edition: x.src || '', lang: x.l, category: x.c[0], cats: x.c, kind: x.k, lines: x.x, fam: x.f ? 1 : 0,
     source: [x.t, x.w].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(' · ') };
 }
 var ALL = [], BYID = {};
@@ -266,16 +298,17 @@ function size(lines, withTr){
 function lineHtml(a){ return a.map(function (l) { return '<div>' + (l.trim() ? esc(l) : '&nbsp;') + '</div>'; }).join(''); }
 function countLabel(q){ var n = q.lines.filter(function (l) { return l.trim(); }).length; return isProse(q) ? n + (n > 1 ? ' paragraphs' : ' paragraph') : n + ' lines'; }
 function cardHtml(q){
-  var showTr = q.tr && S.tr[q.id], ph = q.needsText && !q.filled, ex = excerpt(q), fs = ph ? 20 : size(ex.lines, showTr), prose = isProse(q);
+  var tr = trFor(q), showTr = tr && S.tr[q.id], ph = q.needsText && !q.filled, ex = excerpt(q), fs = ph ? 20 : size(ex.lines, showTr), prose = isProse(q);
+  var trEx = showTr ? (longOf(q) ? excerpt({ lines: tr.x }).lines : tr.x) : null;
   return '<article class="card" data-id="' + esc(q.id) + '">' + art(q.category) +
     '<div class="meta"><span class="cat">' + esc(q.category) + '</span><span class="kind">' + esc(q.kind || '') + '</span></div>' +
     '<div class="body"><div class="text' + (ph ? ' ph' : '') + (prose ? ' prose' : '') + '" lang="' + esc(q.lang || '') + '" style="font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.5) + 'px">' + lineHtml(ex.lines) + '</div>' +
     (ex.cut ? '<button class="more" data-act="read">Read all · ' + countLabel(q) + '</button>' : '') +
-    (showTr ? '<div class="trbox"><div class="trnote">' + esc(q.trNote) + '</div><div class="tr">' + lineHtml(q.tr) + '</div></div>' : '') +
+    (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr">' + lineHtml(trEx) + '</div></div>' : '') +
     '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div>' +
     '<div class="acts">' +
     (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
-    (q.tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : '') +
+    (tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : (!ph && needsTr(q) ? '<button class="pill" data-act="web">Translate ↗</button>' : '')) +
     (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
     '</div></article>';
 }
@@ -336,12 +369,13 @@ function show(v){
 var readerId = null;
 function openReader(id){
   var q = byId(id); if (!q) return; readerId = id;
-  var prose = isProse(q), showTr = q.tr && S.tr[q.id];
+  var prose = isProse(q), tr = trFor(q), showTr = tr && S.tr[q.id];
   $('rBody').innerHTML = '<div class="eyebrow">' + esc(q.category) + ' · ' + esc(q.kind || '') + '</div>' +
     '<div class="rtitle" style="margin-top:8px">' + esc(q.title || q.author) + '</div>' +
     '<div class="sub" style="margin-top:6px">' + esc(q.author) + (q.work && q.work !== q.title ? ' · ' + esc(q.work) : '') + '</div>' +
     '<div class="rtext' + (prose ? ' prose' : '') + '" lang="' + esc(q.lang || '') + '">' + lineHtml(q.lines) + '</div>' +
-    (showTr ? '<div class="trbox" style="margin-top:18px"><div class="trnote">' + esc(q.trNote) + '</div><div class="tr">' + lineHtml(q.tr) + '</div></div>' : '') +
+    (tr ? '<div style="margin-top:20px">' + (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose ? ' prose' : '') + '">' + lineHtml(tr.x) + '</div></div>' : '') + '<button class="pill" id="rTr" style="margin-top:12px">' + (showTr ? 'Hide translation' : 'Show translation (' + esc(LANGNAME[tr.l] || tr.l) + ')') + '</button></div>'
+      : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : '')) +
     '<div class="source" style="margin-top:24px">' + esc(q.edition || q.source || '') + '</div>';
   $('rSave').textContent = S.saved[id] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[id]);
   $('reader').classList.add('show'); $('rBody').scrollTop = 0;
@@ -368,6 +402,7 @@ function renderDaily(){
   $('daily').innerHTML = '<h1>Daily rhythm</h1><div class="sub">One passage to open the day, one to close it, chosen from the best-known texts.</div>' +
     box('Morning', 'morning', m, 'mCat', st.mCat) + box('Evening', 'evening', e, 'eCat', st.eCat) +
     '<div class="box"><div class="row"><div class="sub">After 20 passages at night, the feed ends on a goodnight card.</div><button class="sw" role="switch" aria-label="Evening limit" aria-checked="' + !!st.limit + '" data-sw="limit"><span><i></i></span></button></div></div>' +
+    '<div class="box"><div class="row"><div><div class="eyebrow">Translations</div><div class="sub" style="margin-top:4px">Published translations where they exist; otherwise Translate ↗ opens DeepL or Google.</div></div><select id="trLang" aria-label="Translation language"><option value="de"' + (st.trLang === 'de' ? ' selected' : '') + '>Deutsch</option><option value="en"' + (st.trLang === 'en' ? ' selected' : '') + '>English</option></select></div></div>' +
     '<div class="sub" style="margin-top:16px">' + (plugin('LocalNotifications') ? 'Reminders are scheduled on this phone for the next 14 days and refresh each time you open the app.' : 'Phone reminders work in the installed Android app.') + '</div>';
 }
 function schedule(){
@@ -574,6 +609,11 @@ $('feed').addEventListener('click', function (e) {
   if (a === 'share') openStory(id);
   if (a === 'paste') openPaste(id);
   if (a === 'read') openReader(id);
+  if (a === 'web') webTranslate(byId(id));
+});
+$('rBody').addEventListener('click', function (e) {
+  if (e.target.id === 'rTr') { S.tr[readerId] = !S.tr[readerId]; var top = $('rBody').scrollTop; openReader(readerId); $('rBody').scrollTop = top; refreshCard(readerId); }
+  if (e.target.id === 'rWeb') webTranslate(byId(readerId));
 });
 $('shuffle').addEventListener('click', function () { S.cat = 'All'; S.author = null; renderChips(); show('feed'); resetFeed(); });
 document.querySelector('nav').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) show(b.dataset.v); });
@@ -585,6 +625,7 @@ $('daily').addEventListener('click', function (e) {
 $('daily').addEventListener('change', function (e) {
   if (e.target.dataset.time) S.set[e.target.dataset.time] = e.target.value || S.set[e.target.dataset.time];
   if (e.target.id === 'mCat' || e.target.id === 'eCat') S.set[e.target.id] = e.target.value;
+  if (e.target.id === 'trLang') { S.set.trLang = e.target.value; store('settings', S.set); renderDaily(); return; }
   saveSet(); renderDaily();
 });
 $('libBody').addEventListener('click', function (e) {
