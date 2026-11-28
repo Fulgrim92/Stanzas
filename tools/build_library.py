@@ -152,7 +152,7 @@ FAMOUS = {
     'Giacomo Leopardi': ["l'infinito", 'a silvia', 'alla luna', 'il sabato del villaggio', 'la ginestra', 'canto notturno', 'la sera del dì di festa', 'a se stesso', 'le ricordanze', 'il passero solitario', 'la quiete dopo la tempesta'],
     'Francesco Petrarca': ['solo et pensoso', 'solo e pensoso', "erano i capei d'oro", 'chiare, fresche et dolci acque', 'chiare, fresche e dolci', 'benedetto sia', "voi ch'ascoltate", 'pace non trovo', "la vita fugge"],
     'Dante Alighieri': ['inferno, canto i', 'inferno, canto iii', 'inferno, canto v', 'inferno, canto xxvi', 'inferno, canto xxxiii', 'inferno, canto xxxiv', 'purgatorio, canto i', 'purgatorio, canto xxx', 'paradiso, canto i', 'paradiso, canto xxxiii'],
-    'Friedrich Nietzsche': ['fröhliche wissenschaft 125', 'fröhliche wissenschaft 341', 'fröhliche wissenschaft 276', 'fröhliche wissenschaft 290', 'fröhliche wissenschaft 108', 'jenseits von gut und böse 146', 'jenseits von gut und böse 68', 'von den drei verwandlungen', 'vom lesen und schreiben', 'zarathustra\'s vorrede', 'das trunkne lied', 'vom wege des schaffenden', 'von der schenkenden tugend', 'götzen-dämmerung, sprüche und pfeile 8'],
+    'Friedrich Nietzsche': ['der tolle mensch', 'das grösste schwergewicht', 'das grosste schwergewicht', 'amor fati', 'wer mit ungeheuern kämpft', 'wer mit ungeheuern kampft', 'was mich nicht umbringt', 'gott ist todt', 'gott ist tot', 'ohne musik wäre das leben', 'ohne musik ware das leben', 'fröhliche wissenschaft 125', 'fröhliche wissenschaft 341', 'fröhliche wissenschaft 276', 'fröhliche wissenschaft 290', 'fröhliche wissenschaft 108', 'jenseits von gut und böse 146', 'jenseits von gut und böse 68', 'von den drei verwandlungen', 'vom lesen und schreiben', 'zarathustra\'s vorrede', 'das trunkne lied', 'vom wege des schaffenden', 'von der schenkenden tugend', 'götzen-dämmerung, sprüche und pfeile 8'],
     'Laozi': ['第一章', '第八章', '第十一章', '第三十三章', '第六十四章', '第七十六章', '第八十一章'],
     'François de La Rochefoucauld': ['maxime 26', 'maxime 89', 'maxime 218', 'maxime 276', 'maxime 304', 'maxime 31', 'maxime 19'],
     'Blaise Pascal': ['pensée 277', 'pensée 347', 'pensée 139', 'pensée 72', 'pensée 206', 'pensée 233'],
@@ -166,9 +166,9 @@ FAMOUS = {
 }
 
 
-def is_famous(author, title, first):
+def is_famous(author, title, first, work=''):
     keys = FAMOUS.get(author, [])
-    hay = fold(title + ' | ' + first)
+    hay = fold(title + ' | ' + work + ' | ' + first[:400])
     for k in keys:
         if re.search(r'(?<![\w])' + re.escape(fold(k)) + r'(?![\w])', hay):
             return True
@@ -176,6 +176,7 @@ def is_famous(author, title, first):
 
 
 ITEMS = {}  # author -> list
+SEEN = {}   # author -> normalised first lines already kept
 
 
 def add(author, work, title, lines, source, lang, default_cat, kind):
@@ -199,11 +200,14 @@ def add(author, work, title, lines, source, lang, default_cat, kind):
     iid = slug(author)[:18] + '-' + hashlib.sha1(key.encode()).hexdigest()[:10]
     it = {'i': iid, 'a': author, 'w': work, 't': title, 'src': source, 'l': lang,
           'c': categorise(text, default_cat), 'k': kind, 'x': lines}
-    if is_famous(author, title, first):
+    if is_famous(author, title, first, work):
         it['f'] = 1
     ITEMS.setdefault(author, [])
-    if any(x['i'] == iid for x in ITEMS[author]):
+    fl = re.sub(r'[^a-z0-9]+', '', fold(first))[:48] + f'|{min(len(lines), 400) // 8}'
+    seen = SEEN.setdefault(author, set())
+    if fl in seen or any(x['i'] == iid for x in ITEMS[author][-50:]):
         return False
+    seen.add(fl)
     ITEMS[author].append(it)
     return True
 
@@ -339,56 +343,137 @@ def poetrydb():
 
 
 # ---------------------------------------------------------------- Gutenberg
-GUTENBERG = [
-    # author, search words, language, parser, default category, kind, Gutenberg id (None = search)
-    ('Dante Alighieri', 'divina commedia', 'it', 'dante', 'Philosophy', 'Canto', 1012),
-    ('Friedrich Nietzsche', 'also sprach zarathustra', 'de', 'titled_prose', 'Philosophy', 'Rede', 7205),
-    ('Friedrich Nietzsche', 'jenseits von gut und bose', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', 7204),
-    ('Friedrich Nietzsche', 'gotzen dammerung', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', 7203),
-    ('Friedrich Nietzsche', 'frohliche wissenschaft', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None),
-    ('Friedrich Nietzsche', 'menschliches allzumenschliches', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None),
-    ('Friedrich Nietzsche', 'morgenrote', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None),
-    ('François de La Rochefoucauld', 'maximes rochefoucauld', 'fr', 'aphorisms', 'Philosophy', 'Maxime', 14913),
-    ('Blaise Pascal', 'pensees pascal', 'fr', 'aphorisms', 'Philosophy', 'Pensée', 29772),
-    ('Laozi', '道德經', 'zh', 'daodejing', 'Philosophy', 'Kapitel', 7337),
-    ('Heinrich Heine', 'buch der lieder', 'de', 'poems', 'Love', 'Gedicht', 3498),
-    ('Rainer Maria Rilke', 'neue gedichte rilke', 'de', 'poems', 'Philosophy', 'Gedicht', None),
-    ('Rainer Maria Rilke', 'stunden buch rilke', 'de', 'poems', 'Philosophy', 'Gedicht', None),
-    ('Rainer Maria Rilke', 'buch der bilder', 'de', 'poems', 'Philosophy', 'Gedicht', None),
-    ('Rainer Maria Rilke', 'duineser elegien', 'de', 'poems', 'Philosophy', 'Elegie', None),
-    ('Johann Wolfgang von Goethe', 'gedichte goethe', 'de', 'poems', 'Nature', 'Gedicht', None),
-    ('Johann Wolfgang von Goethe', 'west ostlicher divan', 'de', 'poems', 'Love', 'Gedicht', None),
-    ('Friedrich Hölderlin', 'gedichte holderlin', 'de', 'poems', 'Philosophy', 'Gedicht', None),
-    ('Joseph von Eichendorff', 'gedichte eichendorff', 'de', 'poems', 'Nature', 'Gedicht', None),
-    ('Friedrich Schiller', 'gedichte schiller', 'de', 'poems', 'Philosophy', 'Gedicht', None),
-    ('Eduard Mörike', 'gedichte morike', 'de', 'poems', 'Nature', 'Gedicht', None),
-    ('Novalis', 'hymnen an die nacht', 'de', 'poems', 'Philosophy', 'Hymne', None),
-    ('Georg Trakl', 'gedichte trakl', 'de', 'poems', 'Nature', 'Gedicht', None),
-    ('Charles Baudelaire', 'fleurs du mal', 'fr', 'poems', 'Love', 'Poème', None),
-    ('Paul Verlaine', 'poemes saturniens', 'fr', 'poems', 'Love', 'Poème', None),
-    ('Arthur Rimbaud', 'poesies rimbaud', 'fr', 'poems', 'Nature', 'Poème', None),
-    ('Giacomo Leopardi', 'canti leopardi', 'it', 'poems', 'Philosophy', 'Canto', None),
-    ('Francesco Petrarca', 'canzoniere petrarca', 'it', 'poems', 'Love', 'Sonetto', None),
-    ('William Wordsworth', 'lyrical ballads', 'en', 'poems', 'Nature', 'Poem', None),
-    ('William Wordsworth', 'poems in two volumes', 'en', 'poems', 'Nature', 'Poem', None),
-    ('John Keats', 'poems published in 1820', 'en', 'poems', 'Nature', 'Poem', None),
-    ('Percy Bysshe Shelley', 'complete poetical works shelley', 'en', 'poems', 'Philosophy', 'Poem', 4800),
-    ('Lord Byron', 'hebrew melodies', 'en', 'poems', 'Love', 'Poem', None),
-    ('William Blake', 'songs of innocence and of experience', 'en', 'poems', 'Philosophy', 'Poem', None),
-    ('William Blake', 'poetical sketches', 'en', 'poems', 'Philosophy', 'Poem', None),
-    ('W. B. Yeats', 'wind among the reeds', 'en', 'poems', 'Love', 'Poem', None),
-    ('W. B. Yeats', 'wild swans at coole', 'en', 'poems', 'Philosophy', 'Poem', None),
-    ('W. B. Yeats', 'poems yeats', 'en', 'poems', 'Philosophy', 'Poem', None),
-    ('A. E. Housman', 'shropshire lad', 'en', 'poems', 'Nature', 'Poem', None),
-    ('Thomas Hardy', 'wessex poems', 'en', 'poems', 'Philosophy', 'Poem', None),
-    ('Thomas Hardy', 'satires of circumstance', 'en', 'poems', 'Philosophy', 'Poem', None),
-    ('Rudyard Kipling', 'barrack room ballads', 'en', 'poems', 'Philosophy', 'Poem', None),
-    ('Sara Teasdale', 'rivers to the sea', 'en', 'poems', 'Love', 'Poem', None),
-    ('Sara Teasdale', 'love songs teasdale', 'en', 'poems', 'Love', 'Poem', None),
-    ('Gerard Manley Hopkins', 'poems of gerard manley hopkins', 'en', 'poems', 'Nature', 'Poem', None),
-    ('Christina Rossetti', 'goblin market', 'en', 'poems', 'Philosophy', 'Poem', None),
+# author, title words (without the author's name), language, parser, default category, kind, Gutenberg id or None,
+# options: n = how many matching books to take, num = 'poems' when numerals mark separate poems, work = display title
+G = [
+    ('Dante Alighieri', 'divina commedia', 'it', 'dante', 'Philosophy', 'Canto', 1012, {'work': 'La Divina Commedia'}),
+    ('Friedrich Nietzsche', 'zarathustra', 'de', 'titled_prose', 'Philosophy', 'Rede', 7205, {'work': 'Also sprach Zarathustra'}),
+    ('Friedrich Nietzsche', 'jenseits', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', 7204, {'work': 'Jenseits von Gut und Böse'}),
+    ('Friedrich Nietzsche', 'götzen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', 7203, {'work': 'Götzen-Dämmerung'}),
+    ('Friedrich Nietzsche', 'menschliches', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', 7207, {'work': 'Menschliches, Allzumenschliches'}),
+    ('Friedrich Nietzsche', 'fröhliche wissenschaft', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Die fröhliche Wissenschaft'}),
+    ('Friedrich Nietzsche', 'morgenröthe', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Morgenröthe'}),
+    ('François de La Rochefoucauld', 'maximes', 'fr', 'aphorisms', 'Philosophy', 'Maxime', 14913, {'work': 'Réflexions ou sentences et maximes morales'}),
+    ('Laozi', '道德經', 'zh', 'daodejing', 'Philosophy', 'Kapitel', 7337, {'work': '道德經 (Daodejing)'}),
+    ('Heinrich Heine', 'buch der lieder', 'de', 'poems', 'Love', 'Gedicht', 3498, {'num': 'poems', 'work': 'Buch der Lieder'}),
+    ('Heinrich Heine', 'neue gedichte', 'de', 'poems', 'Love', 'Gedicht', None, {'num': 'poems'}),
+    ('Heinrich Heine', 'romanzero', 'de', 'poems', 'Philosophy', 'Gedicht', None, {}),
+    ('Rainer Maria Rilke', 'neue gedichte', 'de', 'poems', 'Philosophy', 'Gedicht', 33863, {'work': 'Neue Gedichte'}),
+    ('Rainer Maria Rilke', 'stunden', 'de', 'poems', 'Philosophy', 'Gedicht', 24288, {'work': 'Das Stunden-Buch'}),
+    ('Rainer Maria Rilke', 'buch der bilder', 'de', 'poems', 'Philosophy', 'Gedicht', 34521, {'work': 'Das Buch der Bilder'}),
+    ('Rainer Maria Rilke', 'duineser', 'de', 'poems', 'Philosophy', 'Elegie', None, {}),
+    ('Rainer Maria Rilke', 'sonette an orpheus', 'de', 'poems', 'Philosophy', 'Sonett', None, {'num': 'poems'}),
+    ('Rainer Maria Rilke', 'frühe gedichte', 'de', 'poems', 'Philosophy', 'Gedicht', None, {}),
+    ('Johann Wolfgang von Goethe', 'gedichte', 'de', 'poems', 'Nature', 'Gedicht', None, {'n': 3}),
+    ('Johann Wolfgang von Goethe', 'divan', 'de', 'poems', 'Love', 'Gedicht', 2319, {'work': 'West-östlicher Divan'}),
+    ('Johann Wolfgang von Goethe', 'balladen', 'de', 'poems', 'Nature', 'Ballade', None, {}),
+    ('Friedrich Hölderlin', 'gedichte', 'de', 'poems', 'Philosophy', 'Gedicht', None, {'n': 2}),
+    ('Joseph von Eichendorff', 'gedichte', 'de', 'poems', 'Nature', 'Gedicht', None, {'n': 2}),
+    ('Friedrich Schiller', 'gedichte', 'de', 'poems', 'Philosophy', 'Gedicht', None, {'n': 3}),
+    ('Eduard Mörike', 'gedichte', 'de', 'poems', 'Nature', 'Gedicht', None, {'n': 2}),
+    ('Novalis', 'hymnen an die nacht', 'de', 'poems', 'Philosophy', 'Hymne', 43821, {'work': 'Hymnen an die Nacht'}),
+    ('Georg Trakl', 'gedichte', 'de', 'poems', 'Nature', 'Gedicht', 40221, {'work': 'Gedichte'}),
+    ('Georg Trakl', 'sebastian im traum', 'de', 'poems', 'Nature', 'Gedicht', None, {}),
+    ('Charles Baudelaire', 'fleurs du mal', 'fr', 'poems', 'Love', 'Poème', 6099, {'work': 'Les Fleurs du mal'}),
+    ('Charles Baudelaire', 'petits poèmes en prose', 'fr', 'titled_prose', 'Philosophy', 'Poème en prose', None, {}),
+    ('Paul Verlaine', 'oeuvres complètes', 'fr', 'poems', 'Love', 'Poème', 15112, {}),
+    ('Arthur Rimbaud', 'poésies', 'fr', 'poems', 'Nature', 'Poème', None, {'n': 2}),
+    ('Victor Hugo', 'contemplations', 'fr', 'poems', 'Philosophy', 'Poème', None, {}),
+    ('Giacomo Leopardi', 'canti', 'it', 'poems', 'Philosophy', 'Canto', 55236, {'work': 'Canti'}),
+    ('Francesco Petrarca', 'rime', 'it', 'poems', 'Love', 'Sonetto', None, {'num': 'poems'}),
+    ('William Wordsworth', 'lyrical ballads', 'en', 'poems', 'Nature', 'Poem', None, {'n': 3}),
+    ('William Wordsworth', 'poems', 'en', 'poems', 'Nature', 'Poem', None, {'n': 3}),
+    ('John Keats', '1820', 'en', 'poems', 'Nature', 'Poem', 23684, {'work': 'Poems Published in 1820'}),
+    ('John Keats', 'poems', 'en', 'poems', 'Nature', 'Poem', None, {'n': 2}),
+    ('Percy Bysshe Shelley', 'complete poetical works', 'en', 'poems', 'Philosophy', 'Poem', 4800, {}),
+    ('Lord Byron', 'hebrew melodies', 'en', 'poems', 'Love', 'Poem', None, {}),
+    ('William Blake', 'songs of innocence', 'en', 'poems', 'Philosophy', 'Poem', 1934, {'work': 'Songs of Innocence and of Experience'}),
+    ('William Blake', 'poems', 'en', 'poems', 'Philosophy', 'Poem', None, {'n': 2}),
+    ('W. B. Yeats', 'wind among the reeds', 'en', 'poems', 'Love', 'Poem', 32233, {'work': 'The Wind Among the Reeds'}),
+    ('W. B. Yeats', 'wild swans at coole', 'en', 'poems', 'Philosophy', 'Poem', 32491, {'work': 'The Wild Swans at Coole'}),
+    ('W. B. Yeats', 'collected works', 'en', 'poems', 'Philosophy', 'Poem', 49608, {}),
+    ('W. B. Yeats', 'poems', 'en', 'poems', 'Philosophy', 'Poem', None, {'n': 2}),
+    ('A. E. Housman', 'shropshire lad', 'en', 'poems', 'Nature', 'Poem', 5720, {'num': 'poems', 'work': 'A Shropshire Lad'}),
+    ('Thomas Hardy', 'wessex poems', 'en', 'poems', 'Philosophy', 'Poem', 3167, {'work': 'Wessex Poems'}),
+    ('Thomas Hardy', 'satires of circumstance', 'en', 'poems', 'Philosophy', 'Poem', 2863, {'work': 'Satires of Circumstance'}),
+    ('Thomas Hardy', 'poems of the past', 'en', 'poems', 'Philosophy', 'Poem', None, {}),
+    ('Rudyard Kipling', 'barrack-room ballads', 'en', 'poems', 'Philosophy', 'Poem', 2819, {'work': 'Barrack-Room Ballads'}),
+    ('Rudyard Kipling', 'seven seas', 'en', 'poems', 'Philosophy', 'Poem', None, {}),
+    ('Sara Teasdale', 'rivers to the sea', 'en', 'poems', 'Love', 'Poem', 596, {'work': 'Rivers to the Sea'}),
+    ('Sara Teasdale', 'love songs', 'en', 'poems', 'Love', 'Poem', 442, {'work': 'Love Songs'}),
+    ('Gerard Manley Hopkins', 'poems', 'en', 'poems', 'Nature', 'Poem', 22403, {'work': 'Poems (1918)'}),
+    ('Christina Rossetti', 'goblin market', 'en', 'poems', 'Philosophy', 'Poem', 16950, {}),
+    ('Emily Dickinson', 'poems', 'en', 'poems', 'Philosophy', 'Poem', None, {'n': 3}),
+    ('Walt Whitman', 'leaves of grass', 'en', 'poems', 'Philosophy', 'Poem', 1322, {'work': 'Leaves of Grass'}),
+    ('John Donne', 'poems', 'en', 'poems', 'Love', 'Poem', None, {'n': 2}),
+    ('Alfred Lord Tennyson', 'poems', 'en', 'poems', 'Philosophy', 'Poem', None, {'n': 2}),
+    ('Alfred Lord Tennyson', 'in memoriam', 'en', 'poems', 'Philosophy', 'Poem', None, {'num': 'poems'}),
+    ('Robert Frost', 'north of boston', 'en', 'poems', 'Nature', 'Poem', None, {'skip': True}),
 ]
 
+
+def surname(author):
+    return fold(author.replace('Lord ', '').split()[-1])
+
+
+CATALOG = None
+
+
+def catalog():
+    global CATALOG
+    if CATALOG is not None:
+        return CATALOG
+    CATALOG = []
+    for url in ['https://gutenberg.pglaf.org/GUTINDEX.ALL', 'https://aleph.gutenberg.org/GUTINDEX.ALL', 'https://mirror.csclub.uwaterloo.ca/gutenberg/GUTINDEX.ALL', 'https://www.gutenberg.org/dirs/GUTINDEX.ALL']:
+        try:
+            raw = get(url, tries=1, timeout=90).decode('utf-8', 'replace')
+        except Exception as e:  # noqa: BLE001
+            log(f'    catalog {url}: {e}')
+            continue
+        lines = raw.split('\n')
+        for i, l in enumerate(lines):
+            m = re.match(r'^(\S.*?)\s{2,}(\d{1,6})\s*$', l)
+            if not m:
+                continue
+            entry = m.group(1)
+            j = i + 1
+            lang = ''
+            while j < len(lines) and lines[j].startswith(' ') and j < i + 6:
+                lm = re.search(r'\[Language:\s*([^\]]+)\]', lines[j])
+                if lm:
+                    lang = lm.group(1).strip().lower()
+                elif not lines[j].strip().startswith('['):
+                    entry += ' ' + lines[j].strip()
+                j += 1
+            CATALOG.append((int(m.group(2)), fold(entry), lang))
+        log(f'    catalog from {url}: {len(CATALOG)} entries')
+        break
+    return CATALOG
+
+
+LANGS = {'de': 'german', 'fr': 'french', 'it': 'italian', 'en': '', 'zh': 'chinese'}
+
+
+def catalog_ids(author, words, lang, n):
+    cat = catalog()
+    sn = surname(author)
+    ws = [fold(w) for w in words.split()]
+    want = LANGS.get(lang, '')
+    hits = []
+    for gid, entry, l in cat:
+        by = entry.split(', by ')
+        if len(by) < 2 or sn not in by[-1]:
+            continue
+        if not all(w in by[0] for w in ws):
+            continue
+        if want and want not in l:
+            continue
+        if not want and l and 'english' not in l:
+            continue
+        if re.search(r'\b(vol(ume)?|band|teil|tome)\b', by[0]) and n == 1:
+            pass
+        hits.append(gid)
+    return sorted(set(hits))[:n]
 
 def gutendex(search, lang):
     url = 'https://gutendex.com/books/?' + urllib.parse.urlencode({'search': search, 'languages': lang})
@@ -419,6 +504,12 @@ def strip_gutenberg(raw):
     m = re.search(r'\*\*\*\s*END OF (THE|THIS) PROJECT GUTENBERG', t, re.I)
     if m:
         t = t[:m.start()]
+    m = re.search(r'\*END\*?\s*THE SMALL PRINT[^\n]*\n', t, re.I)
+    if m:
+        t = t[m.end():]
+    m = re.search(r'\n\s*End of (the )?Project Gutenberg', t, re.I)
+    if m:
+        t = t[:m.start()]
     t = re.sub(r'\[Illustration[^\]]*\]', '', t)
     t = re.sub(r'\[Footnote[^\]]*\]', '', t, flags=re.S)
     return t
@@ -445,7 +536,8 @@ def blocks_of(text):
     return out
 
 
-SKIP_TITLES = re.compile(r'^(inhalt|inhaltsverzeichnis|contents|table des mati|indice|index|vorwort|vorrede des herausgebers|anmerkung|fußnote|fussnote|notes?|nachwort|einleitung des herausgebers|errata|druckfehler|transcriber|produced by|end of)', re.I)
+SKIP_TITLES = re.compile(r'^(inhalt|inhaltsverzeichnis|contents|table des mati|table|indice|index|vorwort|vorrede des herausgebers|anmerkung|fußnote|fussnote|notes?\b|nachwort|einleitung|errata|druckfehler|transcriber|produced by|end of|preface|préface|prefazione|introduction|dedication|widmung|by:?$|von$|par$|di$|\*|\[|\(\d)', re.I)
+BOILER = re.compile(r'gutenberg|e-?texts?\b|small print|copyright|transcriber|produced by|proofread|www\.|https?:|isbn|all rights|printed (in|by)|verlag|druck von|imprimerie|tipografia|macmillan|publishers?\b|london:|new york:|leipzig\b', re.I)
 NUMERAL = re.compile(r'^\s*([IVXLCDM]+|\d{1,4})\s*\.?\s*$')
 
 
@@ -459,9 +551,25 @@ def is_title_block(gap, lines, min_gap):
     return True
 
 
-def split_titled(text, author, work, src, lang, cat, kind, prose):
-    bl = blocks_of(text)
-    # decide the gap that marks titles: use 2 if common, else 3
+def heading_like(block):
+    gap, lines = block
+    if len(lines) != 1 or not is_title_block(gap, lines, 1):
+        return False
+    t = lines[0].strip()
+    return bool(NUMERAL.match(t)) or (t.isupper() and len(t) > 2)
+
+
+def prose_like(lines):
+    ls = [l.strip() for l in lines if l.strip()]
+    if len(ls) < 4:
+        return False
+    longish = sum(1 for l in ls if len(l) >= 55) / len(ls)
+    lower = sum(1 for l in ls[1:] if l[:1].islower()) / max(1, len(ls) - 1)
+    return longish > 0.6 and lower > 0.3
+
+
+def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stanzas'):
+    bl = [b for b in blocks_of(text) if not re.match(r'^\s*(\[|\(\d+\)|\*\s*\*)', b[1][0])]
     units, section, title, body = [], '', None, []
 
     def flush():
@@ -471,15 +579,30 @@ def split_titled(text, author, work, src, lang, cat, kind, prose):
     i = 0
     while i < len(bl):
         gap, lines = bl[i]
+        first = lines[0].strip()
+        is_num = len(lines) == 1 and bool(NUMERAL.match(first))
+        if is_num and numbered == 'stanzas' and title is not None:
+            if body:
+                body.append('')
+            body.append(first)
+            i += 1
+            continue
+        if is_num and numbered == 'poems' and title is not None and gap >= 1:
+            flush()
+            title, body = first, []
+            i += 1
+            continue
         if is_title_block(gap, lines, 2):
             nxt = bl[i + 1] if i + 1 < len(bl) else None
-            if nxt and is_title_block(nxt[0], nxt[1], 1) and len(nxt[1]) <= 2 and (i + 2 < len(bl)) and NUMERAL.match(nxt[1][0]) and not NUMERAL.match(lines[0]):
-                # section heading followed by a numbered poem
-                flush()
-                section = ' '.join(x.strip() for x in lines)
-                title, body = None, []
-                i += 1
-                continue
+            nxt2 = bl[i + 2] if i + 2 < len(bl) else None
+            if nxt and nxt2 and not is_num and heading_like(nxt) and not heading_like(nxt2):
+                nxt_num = bool(NUMERAL.match(nxt[1][0]))
+                if (nxt_num and numbered == 'poems') or (not nxt_num and first.isupper() and nxt[1][0].strip().isupper()):
+                    flush()
+                    section = ' '.join(x.strip() for x in lines).rstrip('.')
+                    title, body = None, []
+                    i += 1
+                    continue
             flush()
             title, body = ' '.join(x.strip() for x in lines), []
             i += 1
@@ -496,21 +619,33 @@ def split_titled(text, author, work, src, lang, cat, kind, prose):
     flush()
     kept = 0
     for section, title, body in units:
-        if SKIP_TITLES.match(title) or SKIP_TITLES.match(section or ''):
+        if SKIP_TITLES.match(title.strip('_ ')) or SKIP_TITLES.match(section or 'x'):
             continue
         verse = [l for l in body if l.strip()]
         if not verse:
             continue
+        joined = title + ' ' + ' '.join(verse)
+        if re.search(r'gutenberg|e-?texts?\b|small print', joined, re.I):
+            continue
+        if len(verse) < 12 and BOILER.search(joined):
+            continue
+        if fold(title.strip(' .')) == fold(work) and len(verse) < 6:
+            continue
         if not prose:
+            if len(verse) < 3 and len(' '.join(verse)) < 80:
+                continue
             avg = sum(len(l.strip()) for l in verse) / len(verse)
-            if avg > 75 or len(verse) > 600 or len(verse) < 2:
+            if avg > 75 or len(verse) > 900 or prose_like(verse):
                 continue
             pages = sum(1 for l in verse if re.search(r'\s\d{1,3}\s*$', l))
             if pages > len(verse) * 0.3:
                 continue
-        t = title
-        if NUMERAL.match(title) and section:
-            t = f'{section} {title.strip().rstrip(".")}'
+        elif len(' '.join(verse)) < 200:
+            continue
+        t = title.strip()
+        if NUMERAL.match(t):
+            t = f'{section or work} {t.rstrip(".")}'
+        t = t.rstrip('.').strip('_ ')
         if add(author, work, t, body, src, lang, cat, kind):
             kept += 1
     return kept
@@ -523,6 +658,9 @@ def split_aphorisms(text, author, work, src, lang, cat, kind):
     units, cur, n_cur, last, section, pending_head = [], [], None, 0, '', ''
     for idx, l in enumerate(lines):
         m = num_line.match(l) or num_start.match(l)
+        if m and num_start.match(l) and not num_line.match(l) and re.match(r'(Hauptst|Buch\b|Theil|Teil\b|Abth|Abschnitt|Capitel|Kapitel|Livre|Partie|Chapitre|Sprüche|Spruche)', num_start.match(l).group(2)):
+            pending_head = l.strip()
+            continue
         if m:
             n = int(m.group(1))
             if n == last + 1 or (n == 1 and last > 5):
@@ -537,7 +675,7 @@ def split_aphorisms(text, author, work, src, lang, cat, kind):
                 pending_head = ''
                 continue
         s = l.strip()
-        if s and len(s) < 70 and not s.endswith(('.', ',', ';', ':')) and (idx + 1 < len(lines) and not lines[idx + 1].strip()):
+        if s and len(s) < 70 and not s.endswith((',', ';', ':')) and idx > 0 and not lines[idx - 1].strip() and (idx + 1 < len(lines) and not lines[idx + 1].strip()) and not re.match(r'^\d', s):
             pending_head = s
         if n_cur is not None:
             cur.append(l)
@@ -560,8 +698,10 @@ def split_aphorisms(text, author, work, src, lang, cat, kind):
         if not paras or len(' '.join(paras)) > 12000:
             continue
         label = {'Maxime': 'Maxime', 'Pensée': 'Pensée'}.get(kind)
-        t = f'{label} {n}' if label else (f'{work}, {section} {n}' if section and section.lower() not in work.lower() else f'{work} {n}')
-        if add(author, work, t, paras, src, lang, cat, kind):
+        sec = section.strip(' .') if section and fold(section) not in fold(work) else ''
+        t = f'{label} {n}' if label and not sec else f'{work} {n}' if not sec else f'{sec} {n}' if label else f'{work} {n}'
+        w = f'{work} · {sec}' if sec else work
+        if add(author, w, t, paras, src, lang, cat, kind):
             kept += 1
     return kept
 
@@ -679,49 +819,69 @@ def mirror_text(gid):
         return None
 
 
+def fetch_book(gid):
+    repo = gitenberg_repo(gid=gid)
+    if repo:
+        try:
+            raw = gitenberg_text(repo)
+            if raw:
+                return raw, 'GITenberg'
+        except Exception as e:  # noqa: BLE001
+            log(f'    gitenberg download failed: {e}')
+    raw = mirror_text(gid)
+    return (raw, 'mirror') if raw else (None, '')
+
+
+def author_ok(raw, author):
+    head = raw[:12000].decode('utf-8', 'replace')
+    sn = surname(author)
+    m = re.search(r'^Author:\s*(.+)$', head, re.M)
+    if m:
+        return sn in fold(m.group(1))
+    return sn in fold(head)
+
+
 def gutenberg():
-    for author, search, lang, parser, cat, kind, gid in GUTENBERG:
-        t0 = time.time()
-        repo = gitenberg_repo(gid=gid) if gid else gitenberg_repo(words=search)
-        raw, title = None, ''
-        if repo:
-            gid = gid or int(re.search(r'_(\d+)$', repo['name']).group(1))
-            title = re.sub(r'_\d+$', '', repo['name']).replace('-', ' ')
-            try:
-                raw = gitenberg_text(repo)
-            except Exception as e:  # noqa: BLE001
-                log(f'    gitenberg download failed: {e}')
-        if raw is None and gid:
-            raw = mirror_text(gid)
-        if raw is None and not gid:
-            found = gutendex(search, lang)
-            if found and found[0]:
-                gid, title = found[1]['id'], found[1].get('title', '')
-                raw = mirror_text(gid)
-        if raw is None:
-            log(f'  - {author} / {search}: no text found ({time.time() - t0:.0f}s)')
+    done = set()
+    for author, words, lang, parser, cat, kind, gid, opt in G:
+        if opt.get('skip'):
             continue
-        text = strip_gutenberg(raw)
-        m = re.search(r'^Title:\s*(.+)$', raw.decode('utf-8', 'replace'), re.M)
-        if m:
-            title = m.group(1).strip()
-        work = re.sub(r'\s*\(.*?\)', '', re.split(r'[:;]', title)[0]).strip() or search
-        src = f'Project Gutenberg #{gid}'
-        if parser == 'poems':
-            k = split_titled(text, author, work, src, lang, cat, kind, prose=False)
-        elif parser == 'titled_prose':
-            k = split_titled(text, author, work, src, lang, cat, kind, prose=True)
-        elif parser == 'aphorisms':
-            k = split_aphorisms(text, author, work, src, lang, cat, kind)
-        elif parser == 'dante':
-            k = split_dante(text, author, work, src, lang, cat, kind)
-        elif parser == 'daodejing':
-            k = split_daodejing(text, author, work, src, lang, cat, kind)
-        else:
-            k = 0
-        items = [x for x in ITEMS.get(author, []) if x['src'] == src]
-        sample = ' || '.join(f"{x['t'][:40]}: {next((l for l in x['x'] if l.strip()), '')[:50]}" for x in (items[:2] + items[len(items) // 2:len(items) // 2 + 1]))
-        log(f'  + {author} / "{title[:60]}" (#{gid}): {k} ({time.time() - t0:.0f}s)  e.g. {sample}')
+        t0 = time.time()
+        ids = [gid] if gid else catalog_ids(author, words, lang, opt.get('n', 1))
+        if not ids:
+            log(f'  - {author} / {words}: not found in the catalog')
+            continue
+        for bid in ids:
+            if bid in done:
+                continue
+            done.add(bid)
+            raw, via = fetch_book(bid)
+            if raw is None:
+                log(f'  - {author} / #{bid}: could not download')
+                continue
+            if not author_ok(raw, author):
+                log(f'  - {author} / #{bid}: rejected, different author')
+                continue
+            text = strip_gutenberg(raw)
+            m = re.search(r'^Title:\s*(.+)$', raw[:12000].decode('utf-8', 'replace'), re.M)
+            title = m.group(1).strip() if m else words
+            work = opt.get('work') or re.sub(r'\s*\(.*?\)', '', re.split(r'[:;]', title)[0]).strip()
+            src = f'Project Gutenberg #{bid}'
+            if parser == 'poems':
+                k = split_titled(text, author, work, src, lang, cat, kind, prose=False, numbered=opt.get('num', 'stanzas'))
+            elif parser == 'titled_prose':
+                k = split_titled(text, author, work, src, lang, cat, kind, prose=True, numbered=opt.get('num', 'stanzas'))
+            elif parser == 'aphorisms':
+                k = split_aphorisms(text, author, work, src, lang, cat, kind)
+            elif parser == 'dante':
+                k = split_dante(text, author, work, src, lang, cat, kind)
+            elif parser == 'daodejing':
+                k = split_daodejing(text, author, work, src, lang, cat, kind)
+            else:
+                k = 0
+            items = [x for x in ITEMS.get(author, []) if x['src'] == src]
+            sample = ' || '.join(f"{x['t'][:40]}: {next((l for l in x['x'] if l.strip()), '')[:50].strip()}" for x in (items[:3] + items[len(items) // 2:len(items) // 2 + 1]))
+            log(f'  + {author} / "{title[:60]}" (#{bid}, {via}): {k} ({time.time() - t0:.0f}s)  e.g. {sample}')
 
 
 # ---------------------------------------------------------------- Perseus (TEI)
@@ -733,10 +893,10 @@ PERSEUS = [
     ('Epictetus', 'canonical-greekLit', 'data/tlg0557/tlg002', 'Ἐγχειρίδιον (Enchiridion)', 1, '{0}', 'grc', 'Philosophy', 'Chapter'),
     ('Plato', 'canonical-greekLit', 'data/tlg0059/tlg002', 'Ἀπολογία Σωκράτους (Apology)', 1, '{0}', 'grc', 'Philosophy', 'Section'),
     ('Plato', 'canonical-greekLit', 'data/tlg0059/tlg011', 'Συμπόσιον (Symposium)', 1, '{0}', 'grc', 'Love', 'Section'),
-    ('Catullus', 'canonical-latinLit', 'data/phi0472/phi001', 'Carmina', 1, 'Carmen {0}', 'la', 'Love', 'Carmen'),
+    ('Catullus', 'canonical-latinLit', 'data/phi0472/phi001', 'Carmina', 2, 'Carmen {1}', 'la', 'Love', 'Carmen'),
     ('Horace', 'canonical-latinLit', 'data/phi0893/phi001', 'Carmina (Odes)', 2, '{0}.{1}', 'la', 'Philosophy', 'Ode'),
     ('Virgil', 'canonical-latinLit', 'data/phi0690/phi001', 'Eclogae', 1, 'Ecloga {0}', 'la', 'Nature', 'Ecloga'),
-    ('Seneca', 'canonical-latinLit', 'data/phi1017/phi015', 'Epistulae morales ad Lucilium', 1, 'Epistula {0}', 'la', 'Philosophy', 'Epistula'),
+    ('Seneca', 'canonical-latinLit', 'data/phi1017/phi015', 'Epistulae morales ad Lucilium', 2, 'Epistula {1}', 'la', 'Philosophy', 'Epistula'),
 ]
 
 
