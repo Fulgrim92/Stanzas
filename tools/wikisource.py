@@ -118,8 +118,10 @@ class Extract(HTMLParser):
                 self.links.append(target)
         if tag in ('br', 'img', 'hr', 'wbr', 'input', 'meta', 'link'):
             if tag == 'br' and self.buf is not None and not self.skipping():
-                self.buf.append(self.cur)
+                if self.cur.strip() or (self.buf and self.buf[-1].strip()):
+                    self.buf.append(self.cur)
                 self.cur = ''
+                self.nl = 0
             return
         skip = pagelink or bool(SKIP_CLASS.search(cls)) or tag in ('sup', 'style', 'script') or a.get('style', '').replace(' ', '').find('display:none') >= 0
         poem = 'poem' in cls.split()
@@ -142,8 +144,10 @@ class Extract(HTMLParser):
             if t == 'p' and self.buf is not None and not self.skipping():
                 if self.cur.strip():
                     self.buf.append(self.cur)
-                self.buf.append('')
+                if self.buf and self.buf[-1].strip():
+                    self.buf.append('')
                 self.cur = ''
+                self.nl = 0
             if t == 'p' and self.para is not None and self.buf is None:
                 if self.para.strip():
                     self.events.append(('p', self.para.strip()))
@@ -160,7 +164,21 @@ class Extract(HTMLParser):
         if self.skipping():
             return
         if self.buf is not None:
-            self.cur += data.replace('\n', '')
+            parts = data.split('\n')
+            for i, part in enumerate(parts):
+                if i > 0:
+                    # a newline in the source ends the line; two in a row mark a stanza break
+                    if self.cur.strip():
+                        self.buf.append(self.cur)
+                        self.cur = ''
+                        self.nl = 1
+                    else:
+                        self.nl = getattr(self, 'nl', 0) + 1
+                        if self.nl == 2 and self.buf and self.buf[-1].strip():
+                            self.buf.append('')
+                self.cur += part
+                if part.strip():
+                    self.nl = 0
         elif self.head is not None:
             self.head += data
             if self.para is not None:
