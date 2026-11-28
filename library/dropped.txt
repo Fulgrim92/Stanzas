@@ -8,13 +8,13 @@ Percy Bysshe Shelley |  | To Harriet | duplicate of an earlier source | Ever as 
 Percy Bysshe Shelley |  | To -- | duplicate of an earlier source | When passion's trance is overpast,
 Percy Bysshe Shelley |  | Song | duplicate of an earlier source | Fierce roars the midnight storm
 Percy Bysshe Shelley |  | To -- | duplicate of an earlier source | When passion's trance is overpast,
-Percy Bysshe Shelley |  | To William Shelley | duplicate of an earlier source | (With what truth may I say--
+Percy Bysshe Shelley |  | To William Shelley | duplicate of an earlier source | (With what truth may I say—
 Percy Bysshe Shelley |  | To Mary Shelley | duplicate of an earlier source | My dearest Mary, wherefore hast thou gone,
 Percy Bysshe Shelley |  | To -- | duplicate of an earlier source | When passion's trance is overpast,
 Percy Bysshe Shelley |  | To -- | duplicate of an earlier source | When passion's trance is overpast,
 Percy Bysshe Shelley |  | Death | duplicate of an earlier source | Death is here and death is there,
 Percy Bysshe Shelley |  | Sonnet | duplicate of an earlier source | FROM THE ITALIAN OF CAVALCANTI.
-Percy Bysshe Shelley |  | To William Shelley | duplicate of an earlier source | (With what truth may I say--
+Percy Bysshe Shelley |  | To William Shelley | duplicate of an earlier source | (With what truth may I say—
 Percy Bysshe Shelley |  | Sonnet | duplicate of an earlier source | FROM THE ITALIAN OF CAVALCANTI.
 Percy Bysshe Shelley |  | Lines | duplicate of an earlier source | That time is dead for ever, child!
 Percy Bysshe Shelley |  | Prince Athanase. A Fragment. | duplicate of an earlier source | PART 1.
@@ -24,7 +24,7 @@ Percy Bysshe Shelley |  | Lines | duplicate of an earlier source | That time is 
 Percy Bysshe Shelley |  | To -- | duplicate of an earlier source | When passion's trance is overpast,
 Percy Bysshe Shelley |  | Fragment: Rain | duplicate of an earlier source | The fitful alternations of the rain,
 Percy Bysshe Shelley |  | Song | duplicate of an earlier source | Fierce roars the midnight storm
-Percy Bysshe Shelley |  | Fragment | duplicate of an earlier source | Yes! all is past--swift time has fled away,
+Percy Bysshe Shelley |  | Fragment | duplicate of an earlier source | Yes! all is past—swift time has fled away,
 Lord Byron |  | To Mr. Murray | duplicate of an earlier source | TO hook the Reader, you, John Murray,
 Lord Byron |  | Stanzas to Augusta | duplicate of an earlier source | Though the day of my Destiny's over,
 Lord Byron |  | To Thomas Moore | duplicate of an earlier source | OH you, who in all names can tickle the town,
@@ -142,16 +142,19 @@ Clemens Brentano |  | Romanze | if not verse: |
 Clemens Brentano |  | Die Meerfrau | if not verse: | 
 Clemens Brentano |  | Das Lied von der Frau Grimhild | if not verse: | 
 Clemens Brentano |  | Des Riesen Langbein und Wittich Wielands Sohn Kamp | if len(verse) < 3 and len( .join(verse)) < 80: | Mitternacht wars und man setzte
-Eduard Mörike |  | An einem Wintermorgen, vor Sonnenaufgang | if not verse: | 
-Eduard Mörike |  | Bei der Marien-Bergkirche von L | if len(verse) < 3 and len( .join(verse)) < 80: | O liebste Kirche sondergleichen,
-Eduard Mörike |  | Bauren-Schwaiger | if len(verse) < 3 and len( .join(verse)) < 80: | Niko’s Kreisel, mit dem sie den Mann fern über das Meer zieh
-Eduard Mörike |  | einen rothen Rock | if len(verse) < 3 and len( .join(verse)) < 80: | Hott, Hott, Rößle,
-Eduard Mörike |  | Der Feuerreiter | if len(verse) < 3 and len( .join(verse)) < 80: | Sehet ihr am Fensterlein
-Eduard Mörike |  | Elfenlied | if not verse: | 
-Eduard Mörike |  | Er ist’s | if not verse: | 
-Eduard Mörike |  | Gebet | if not verse: | 
-Eduard Mörike |  | Im Frühling | if len(verse) < 3 and len( .join(verse)) < 80: | Hier lieg’ ich auf dem Frühlingshügel:
-Eduard Mörike |  | Septembermorgen | if len(verse) < 3 and len( .join(verse)) < 80: | Im Nebel ruhet noch die Welt,
+Eduard Mörike |  | Scheerschleifer, wetz, wetz, wetz! | if not verse: | 
+Eduard Mörike |  | Historie von der schönen Lau | if len(verse) < 3 and len( .join(verse)) < 80: | Wer pochet, daß einem das Herz erschrickt?
+Eduard Mörike |  | Der König schickt! | if len(verse) < 3 and len( .join(verse)) < 80: | Gebt uns wahrhaftigen Bescheid,
+Eduard Mörike |  | Zeigt eure Professionen an, | if len(verse) < 3 and len( .join(verse)) < 80: | Daß wir nach Sitten stoßen an!
+Eduard Mörike |  | Ich glaub’s ihm schon, das wird man satt etc | if not verse: | 
+Eduard Mörike |  | Und gilt es wider Feindsgewalt, | if len(verse) < 3 and len( .join(verse)) < 80: | Ein Spieß und Schwert uns auch gefallt.
+Eduard Mörike |  | Ei, Bruder Leipziger, bessr’ Er sich, | if len(verse) < 3 and len( .join(verse)) < 80: | Denn, sieht Er, das ist liederlich.
+Eduard Mörike |  | Zwar führt er nicht etc | if not verse: | 
+Eduard Mörike |  | Klöster bauen kost’t halt viel Geld | if not verse: | 
+Eduard Mörike |  | Hast du das G’schrift auch bei der Hand? | if not verse: | 
+Eduard Mörike |  | War die ganz Wuch’n drüber g’sess’n | if not verse: | 
+Eduard Mörike |  | Ich dacht nur, weil sie in Latein | if not verse: | 
+Eduard Mörike |  | Wohl! daß nit jed’s Vieh stört hinein | if not verse: | 
 Francesco Petrarca | Canzoniere | Apollo, s’anchor vive il bel desio | if not verse: | 
 Francesco Petrarca | Canzoniere | Gentil mia donna, i' veggio | if not verse: | 
 Francesco Petrarca | Canzoniere | Mente mia, che presaga de’ tuoi damni, | if not verse: | 
@@ -897,119 +900,89 @@ Friedrich Schiller |  | Würde des Menschen | if not verse: |
 Friedrich Schiller |  | Würden | if not verse: | 
 Friedrich Schiller |  | Von der ästhetischen Größenschätzung | if len(verse) < 3 and len( .join(verse)) < 80: | ni faceret, maria ac terras coelumque profundum
 Friedrich Schiller |  | Zevs zu Herkules | if not verse: | 
-Georg Heym |  | Die Stadt | if not verse: | 
-Georg Heym |  | BERLIN I | if not verse: | 
-Georg Heym |  | BERLIN II | if not verse: | 
-Georg Heym |  | LAUBENFEST | if not verse: | 
-Georg Heym |  | DIE ZÜGE | if not verse: | 
-Georg Heym |  | BERLIN III | if not verse: | 
-Georg Heym |  | DER HUNGER | if not verse: | 
-Georg Heym |  | DIE GEFANGENEN I | if not verse: | 
-Georg Heym |  | DIE GEFANGENEN II | if not verse: | 
-Georg Heym |  | DER GOTT DER STADT | if not verse: | 
-Georg Heym |  | DIE VORSTADT | if not verse: | 
-Georg Heym |  | DIE DÄMONEN DER STÄDTE | if not verse: | 
-Georg Heym |  | DER BLINDE | if not verse: | 
-Georg Heym |  | DIE TOTE IM WASSER | if not verse: | 
-Georg Heym |  | DER SCHLÄFER IM WALDE | if not verse: | 
-Georg Heym |  | Bist Du nun tot? | if len(verse) < 3 and len( .join(verse)) < 80: | Bist Du nun tot? Da hebt die Brust sich noch,
-Georg Heym |  | NACH DER SCHLACHT | if not verse: | 
-Georg Heym |  | DER BAUM | if not verse: | 
-Georg Heym |  | LOUIS CAPET | if not verse: | 
-Georg Heym |  | MARENGO | if not verse: | 
-Georg Heym |  | ROBESPIERRE | if not verse: | 
-Georg Heym |  | STYX | if not verse: | 
-Georg Heym |  | WOLKEN | if not verse: | 
-Georg Heym |  | GRUFT | if not verse: | 
-Georg Heym |  | DIE HEIMAT DER TOTEN | if not verse: | 
-Georg Heym |  | DER FLIEGENDE HOLLÄNDER | if not verse: | 
-Georg Heym |  | APRIL | if not verse: | 
-Georg Heym |  | SONNWENDTAG | if not verse: | 
-Georg Heym |  | DIE RUHIGEN | if not verse: | 
-Georg Heym |  | Columbus | if len(verse) < 3 and len( .join(verse)) < 80: | COLUMBUS (12. Oktober 1492)
-Georg Heym |  | GEGEN NORDEN | if not verse: | 
-Georg Heym |  | DER WINTER | if not verse: | 
-Georg Heym |  | DER ABEND | if not verse: | 
-Georg Heym |  | HERBST | if not verse: | 
-Georg Heym |  | FRONLEICHNAMSPROZESSION | if not verse: | 
-Georg Heym |  | DER TAG | if not verse: | 
-Georg Heym |  | DER TOD DER LIEBENDEN | if not verse: | 
-Georg Heym |  | OPHELIA | if not verse: | 
-Georg Heym |  | DIE PROFESSOREN | if not verse: | 
-Georg Heym |  | DAS FIEBERSPITAL | if not verse: | 
-Georg Heym |  | DIE SCHLÄFER | if not verse: | 
-Georg Heym |  | SCHWARZE VISIONEN | if not verse: | 
-Gérard de Nerval | Aurélia | PRÉFACE DE L’ÉDITEUR | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Ma seule étoile est morte, — et mon luth constellé
-Gérard de Nerval |  | AVRIL | if len(verse) < 3 and len( .join(verse)) < 80: | Déjà les beaux jours, la poussière,
-Gérard de Nerval | Choix de poésies de Nerval | LA SÉRÉNADE | if len(verse) < 3 and len( .join(verse)) < 80: | — Oh ! quel doux chant m’éveille ?
-Gérard de Nerval | Choix de poésies de Nerval | ESPAGNE | if len(verse) < 3 and len( .join(verse)) < 80: | Mon beau pays des Espagnes,
-Gérard de Nerval | Choix de poésies de Nerval | CHANT D’AMOUR | if len(verse) < 3 and len( .join(verse)) < 80: | Ici l’on passe
-Gérard de Nerval | Choix de poésies de Nerval | CHANSON GOTHIQUE | if len(verse) < 3 and len( .join(verse)) < 80: | Belle épousée
-Gérard de Nerval | Choix de poésies de Nerval | CHANT DES FEMMES EN ILLYRIE | if len(verse) < 3 and len( .join(verse)) < 80: | Pays enchanté
-Gérard de Nerval | Choix de poésies de Nerval | CHANT MONTÉNÉGRIN | if len(verse) < 3 and len( .join(verse)) < 80: | C’est l’empereur Napoléon
-Gérard de Nerval | Choix de poésies de Nerval | CHANT SOUTERRAIN | if len(verse) < 3 and len( .join(verse)) < 80: | Au fond des ténèbres.
-Gérard de Nerval | Choix de poésies de Nerval | LA TETE ARMEE | if len(verse) < 3 and len( .join(verse)) < 80: | Napoléon mourant vit une Tête armée…
-Gérard de Nerval | Choix de poésies de Nerval | NOBLES ET VALETS | if len(verse) < 3 and len( .join(verse)) < 80: | Les nobles d’autrefois, dont parlent les romans,
-Gérard de Nerval | Choix de poésies de Nerval | LE REVEIL EN VOITURE | if len(verse) < 3 and len( .join(verse)) < 80: | Voici ce que je vis. — Les arbres sur ma route
-Gérard de Nerval | Choix de poésies de Nerval | UNE ALLÉE AU LUXEMBOURG | if len(verse) < 3 and len( .join(verse)) < 80: | Elle a passé, la jeune fille.
-Gérard de Nerval | Choix de poésies de Nerval | REVERIE DE CHARLES VI | if len(verse) < 3 and len( .join(verse)) < 80: | … Que de soins sur un front la main de Dieu rassemble
-Gérard de Nerval | Contre Sainte-Beuve | viii LA MÉTHODE DE SAINTE-BEUVE | if len(verse) < 3 and len( .join(verse)) < 80: | Je crois que la vieillesse arrive par les yeux
 Gérard de Nerval | Contre Sainte-Beuve | ix GÉRARD DE NERVAL | if fold(title.strip( .)) in (fold(author), fold(author.spl | Je suis le ténébreux…
-Gérard de Nerval | Contre Sainte-Beuve | xv RETOUR À GUERMANTES | if len(verse) < 3 and len( .join(verse)) < 80: | Quelle importune main en formant tous ces nœuds,
-Gérard de Nerval | Contre Sainte-Beuve | xvi CONCLUSION | if len(verse) < 3 and len( .join(verse)) < 80: | Ne dites pas : la vie est un joyeux festin ;
-Gérard de Nerval |  | DANS LES BOIS | if len(verse) < 3 and len( .join(verse)) < 80: | Au printemps, l’oiseau naît et chante :
-Gérard de Nerval |  | DANS LES BOIS | if len(verse) < 3 and len( .join(verse)) < 80: | Au printemps l’Oiseau naît et chante :
-Gérard de Nerval |  | Devant la porte de la Ville | if len(verse) < 3 and len( .join(verse)) < 80: | Mes bons messieurs, mes belles dames,
-Gérard de Nerval |  | Paysans sous les Tilleuls | if len(verse) < 3 and len( .join(verse)) < 80: | Les bergers, quittant leurs troupeaux,
-Gérard de Nerval |  | Cabinet d’Étude | if len(verse) < 3 and len( .join(verse)) < 80: | Malheur ! malheur !
-Gérard de Nerval |  | Une Petite Chambre bien rangée | if len(verse) < 3 and len( .join(verse)) < 80: | Autrefois un roi de Thulé,
-Gérard de Nerval |  | Les Remparts | if len(verse) < 3 and len( .join(verse)) < 80: | Incline, ô mère de douleur,
-Gérard de Nerval |  | La Nuit | if len(verse) < 3 and len( .join(verse)) < 80: | Devant la maison
-Gérard de Nerval |  | Cachot | if len(verse) < 3 and len( .join(verse)) < 80: | Ma mère, la catin,
-Gérard de Nerval | Faust | DÉDICACE | duplicate of an earlier source | Venez, illusions !… au matin de ma vie,
-Gérard de Nerval | Faust | TROISIÈME PARTIE | if len(verse) < 3 and len( .join(verse)) < 80: | C’est mon coquin de père
-Gérard de Nerval | Faust | PROLOGUE | if len(verse) < 3 and len( .join(verse)) < 80: | Quel bruissement la lumière apporte !
-Gérard de Nerval | Faust | LÉGENDE DE FAUSTE | if len(verse) < 3 and len( .join(verse)) < 80: | As-tu été, ainsi quoi ?
-Gérard de Nerval | Gérard de Nerval, sa vie et ses œuvres | V | if len(verse) < 3 and len( .join(verse)) < 80: | À Dammartin l’y a trois belles filles…
-Gérard de Nerval | Gérard de Nerval, sa vie et ses œuvres | VIII | if len(verse) < 3 and len( .join(verse)) < 80: | Souriait dans vos yeux :
+Gérard de Nerval | Contre Sainte-Beuve | Un ciel pur où se perd l’éternelle chaleur, | if not verse: | 
+Gérard de Nerval | Contre Sainte-Beuve | Et la treille où le pampre à la rose s’allie | if not verse: | 
+Gérard de Nerval |  | DANS LES BOIS | duplicate of an earlier source | Au printemps l’Oiseau naît et chante :
+Gérard de Nerval |  | Oui, je veux bien te le livrer | if len(verse) < 3 and len( .join(verse)) < 80: | Aussi long-tems qu’il aura vie,
+Gérard de Nerval |  | La Nuit | if len(verse) < 3 and len( .join(verse)) < 80: | En ces lieux quelle voix m’appelle ?
+Gérard de Nerval |  | Tu m’as évoqué puissamment | if len(verse) < 3 and len( .join(verse)) < 80: | Du sein de ma sphère éternelle ;
+Gérard de Nerval |  | Cave d’Auerbach, à Leipsig | if len(verse) < 3 and len( .join(verse)) < 80: | Le très-saint empire de Rome,
+Gérard de Nerval |  | Ce rat a bien l’amour au corps ! | if not verse: | 
+Gérard de Nerval |  | Cuisine de Sorcière | if len(verse) < 3 and len( .join(verse)) < 80: | Je n’aperçois pas, mes amis,
+Gérard de Nerval |  | Par le tuyau de la cheminée, | if len(verse) < 3 and len( .join(verse)) < 80: | Dîner sans doute hors du logis.
+Gérard de Nerval |  | Mais, sa course, d’ordinaire, | if len(verse) < 3 and len( .join(verse)) < 80: | Quel tems prend-elle ?….. vous riez ?
+Gérard de Nerval |  | Nous cuisons la soupe des bêtes | if not verse: | 
+Gérard de Nerval |  | Vous avez bien du monde ici ! | if not verse: | 
+Gérard de Nerval |  | Regarde par ce trou-là, | if len(verse) < 3 and len( .join(verse)) < 80: | Ma chère, tu pourras peut-être
+Gérard de Nerval |  | Et qu’est-ce donc que cette coupe ? | if not verse: | 
+Gérard de Nerval |  | Il ne connaît pas le pot, | if len(verse) < 3 and len( .join(verse)) < 80: | Le pot à faire la soupe…..
+Gérard de Nerval |  | Animaux malhonnêtes ! | if not verse: | 
+Gérard de Nerval |  | La vieille Baubo vient derrière ; | if len(verse) < 3 and len( .join(verse)) < 80: | Place au cochon, place à la mère !
 Gérard de Nerval |  | GÉRARD DE NERVAL | if fold(title.strip( .)) in (fold(author), fold(author.spl | En partant de Baden, j’avais d’abord songé
-Gérard de Nerval |  | LE COUCHER DU SOLEIL | if len(verse) < 3 and len( .join(verse)) < 80: | Quand le Soleil du soir parcourt les Tuileries
-Gérard de Nerval | Les Chimères | EL DESDICHADO | if len(verse) < 3 and len( .join(verse)) < 80: | Je suis le ténébreux, — le veuf, — l’inconsolé,
-Gérard de Nerval | Les Chimères | MYRTHO | if len(verse) < 3 and len( .join(verse)) < 80: | Je pense à toi, Myrtho, divine enchanteresse,
-Gérard de Nerval | Les Chimères | HORUS | if len(verse) < 3 and len( .join(verse)) < 80: | Le dieu Kneph en tremblant ébranlait l’univers :
-Gérard de Nerval | Les Chimères | ANTÉROS | if len(verse) < 3 and len( .join(verse)) < 80: | Tu demandes pourquoi j’ai tant de rage au cœur
-Gérard de Nerval | Les Chimères | ARTÉMIS | if len(verse) < 3 and len( .join(verse)) < 80: | La Treizième revient… C’est encor la première ;
+Gérard de Nerval | Le Symbolisme | … tous ceux qui se joignent à femmes | drama scene | 
+Gérard de Nerval | Le Symbolisme | Vince cupidineas pariter, Partasque saggitas | if not verse: | 
+Gérard de Nerval | Le Symbolisme | I VERLAINE | if len(verse) < 3 and len( .join(verse)) < 80: | À bas le symbolisme mythe
+Gérard de Nerval | Le Symbolisme | La Femme et juste assez, c’est le pain et le vin | if not verse: | 
+Gérard de Nerval | Le Symbolisme | Nous sommes en des temps infâmes | if len(verse) < 3 and len( .join(verse)) < 80: | Où le mariage des âmes
+Gérard de Nerval | Le Symbolisme | Aimons bien fort | if len(verse) < 3 and len( .join(verse)) < 80: | Jusqu’à la mort
+Gérard de Nerval | Le Symbolisme | La chair est sainte ! Il faut qu’on la vénère… | if len(verse) < 3 and len( .join(verse)) < 80: | Malheur à ceux qui ne l’adorent pas !
+Gérard de Nerval | Le Symbolisme | Toutes les amours de la terre… | if len(verse) < 3 and len( .join(verse)) < 80: | Les charnelles, les idéales,
+Gérard de Nerval | Le Symbolisme | L’ennui de vivre avec les gens et dans les choses | if len(verse) < 3 and len( .join(verse)) < 80: | Font souvent ma parole et mon regard moroses.
+Gérard de Nerval | Le Symbolisme | Lâchez son bras qui vous tient attendus | if len(verse) < 3 and len( .join(verse)) < 80: | Pour des Enfers que Dieu n’a pas fait naître.
+Gérard de Nerval | Le Symbolisme | O mon Dieu, vous m’avez blessé d’amour | if not verse: | 
+Gérard de Nerval | Le Symbolisme | J’ai l’extase et j’ai la terreur d’être choisi | if not verse: | 
+Gérard de Nerval | Le Symbolisme | Si ces hiers allaient manger vos beaux demains ? | if len(verse) < 3 and len( .join(verse)) < 80: | Si la vieille folie était encore en route ?
+Gérard de Nerval | Le Symbolisme | Puisse un prêtre être là, Jésus, quand je mourrai, | if not verse: | 
+Gérard de Nerval | Le Symbolisme | O mon cœur, que tu ne vives | if len(verse) < 3 and len( .join(verse)) < 80: | Qu’aux fins d’une bonne mort,
+Gérard de Nerval | Le Symbolisme | Pas la couleur, rien que la Nuance, | if not verse: | 
+Gérard de Nerval | Le Symbolisme | Tu feras bien en train d’énergie | if len(verse) < 3 and len( .join(verse)) < 80: | De rendre un peu la rime assagie
+Gérard de Nerval | Le Symbolisme | … De ma mine affreuse- | if len(verse) < 3 and len( .join(verse)) < 80: | ment peuple et sans nul galbe exquis.
+Gérard de Nerval | Le Symbolisme | — Le rare est le bon. Donc mourons | if len(verse) < 3 and len( .join(verse)) < 80: | Comme dans les Décamérons.
+Gérard de Nerval | Le Symbolisme | Dieu de grâce… l’auteur et l’ôteur du danger | if not verse: | 
+Gérard de Nerval | Le Symbolisme | A couvrir de beauté la misère du monde | if not verse: | 
+Gérard de Nerval | Le Symbolisme | Que d’accorder sa harpe à ses intimes fêtes, | if not verse: | 
+Gérard de Nerval | Le Symbolisme | Le don mystérieux d’éveiller l’Infini | if not verse: | 
+Gérard de Nerval | Le Symbolisme | C’est l’effort, c’est l’essor de la suprême sève | if len(verse) < 3 and len( .join(verse)) < 80: | Un or magique, un or mystique, un or de flamme.
+Gérard de Nerval | Le Symbolisme | A A B A | if len(verse) < 3 and len( .join(verse)) < 80: | B B C B… etc.,
+Gérard de Nerval | Le Symbolisme | … Songe en son âme infidèle et vide | if len(verse) < 3 and len( .join(verse)) < 80: | Qu’il est beau, tenant ainsi l’ostensoir.
+Gérard de Nerval | Le Symbolisme | J’entends des voix en mon sommeil | if not verse: | 
+Gérard de Nerval | Le Symbolisme | Ma mère est-ce un grand danger ?… | if len(verse) < 3 and len( .join(verse)) < 80: | Ma mère, je l’entends partout.
+Gérard de Nerval | Le Symbolisme | Je ne dors pas. Quel est mon mal ? | if len(verse) < 3 and len( .join(verse)) < 80: | Est-ce une vie antérieure
+Gérard de Nerval | Le Symbolisme | Les amis dont j’aurais besoin | if len(verse) < 3 and len( .join(verse)) < 80: | Et les étoiles sont trop loin.
+Gérard de Nerval | Le Symbolisme | La poésie est : vivre | if len(verse) < 3 and len( .join(verse)) < 80: | Paresser encore et souffrir…
+Gérard de Nerval | Le Symbolisme | Vous qui ronflez au coin d’une épouse endormie, | if len(verse) < 3 and len( .join(verse)) < 80: | Ruminants ! savez-vous ce soupir : l’insomnie ?
+Gérard de Nerval | Le Symbolisme | Pur héros de roman, il adorait la brune, | if len(verse) < 3 and len( .join(verse)) < 80: | Sans voir s’elle était blonde. Il adorait la lune.
+Gérard de Nerval | Le Symbolisme | Je sais rouler une amourette | if len(verse) < 3 and len( .join(verse)) < 80: | En cigarette,
+Gérard de Nerval | Le Symbolisme | Les Femmes avaient su, sans doute par les buses | if len(verse) < 3 and len( .join(verse)) < 80: | Qu’il vivait en concubinage avec les Muses.
+Gérard de Nerval | Le Symbolisme | J’ai vu le soleil dur contre les touffes | if len(verse) < 3 and len( .join(verse)) < 80: | Ferrailler. J’ai vu deux fers soleiller.
+Gérard de Nerval | Le Symbolisme | 8. Arthur Rimbaud | if len(verse) < 3 and len( .join(verse)) < 80: | Loin des oiseaux, des troupeaux, des villageoise…
+Gérard de Nerval | Le Symbolisme | A quatre heures du matin, l’été… | if not verse: | 
+Gérard de Nerval | Le Symbolisme | La nature paraît sculpter | if len(verse) < 3 and len( .join(verse)) < 80: | Un visage nouveau à son éternité.
+Gérard de Nerval | Le Symbolisme | Colossal navire aux voiles effarées | if len(verse) < 3 and len( .join(verse)) < 80: | Qui nous hanta toujours et n’aborda jamais,
+Gérard de Nerval | Le Symbolisme | Tu t’en vas et tu nous quittes | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | Tu nous quitt’s et tu t’en vas.
+Gérard de Nerval | Le Symbolisme | 4 vers : 12, 13, 12, 12 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | Rimes alternées : m, f, m, f.
+Gérard de Nerval | Le Symbolisme | 2 vers : 13, 12 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | Rimes plates : f, f.
+Gérard de Nerval | Le Symbolisme | 3 vers : 3, 13, 11 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | Rimes alternées, f, m, f.
+Gérard de Nerval | Le Symbolisme | 3 vers : 12, 12, 12 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | Rimes alternées f, m, f.
+Gérard de Nerval | Le Symbolisme | 7 vers : 12, 13, 11, 8, 8, 8, 8 | if len(verse) < 3 and len( .join(verse)) < 80: | 7 rimes féminines.
+Gérard de Nerval | Le Symbolisme | 3 vers : 15, 11, 16 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | 3 rimes féminines.
+Gérard de Nerval | Le Symbolisme | 7 vers : 10, 4, 6, 8, 7, 6, 8 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | Rimes entregroupées : f, f, m, f, m, m, m.
+Gérard de Nerval | Le Symbolisme | 9 vers : 10, 12, 14, 13, 16, 13, 9, 14, 10 | if len(verse) < 3 and len( .join(verse)) < 80: | Rimes alternées : m, f, f, m, m, f, m, m, f.
+Gérard de Nerval | Le Symbolisme | 9 vers : 12, 12, 12, 9, 9, 15, 12, 8, 4 | if len(verse) < 3 and len( .join(verse)) < 80: | Rimes entregroupées : f, f, m, m, m, m, f, f, m.
+Gérard de Nerval | Le Symbolisme | — Bien sûr. C’est ce que je veux | if len(verse) < 3 and len( .join(verse)) < 80: | Ah ! Je suis-t-il malhûreux
+Gérard de Nerval | Le Symbolisme | MignOnne, allons vOir si la rOse | if len(verse) < 3 and len( .join(verse)) < 80: | Dans l’orgueilleux dédain des mépris et des gloires.
+Gérard de Nerval | Le Symbolisme | Des orantes, les mains et le front desséchés | if len(verse) < 3 and len( .join(verse)) < 80: | S’agenouillent…
 Gérard de Nerval | Les Chimères | LE CHRIST AUX OLIVIERS | if len(verse) < 3 and len( .join(verse)) < 80: | Dieu est mort ! le ciel est vide…
-Gérard de Nerval | Les Chimères | I | if len(verse) < 3 and len( .join(verse)) < 80: | Quand le Seigneur, levant au ciel ses maigres bras,
-Gérard de Nerval | Les Chimères | II | if len(verse) < 3 and len( .join(verse)) < 80: | Il reprit : « Tout est mort ! J’ai parcouru les mondes ;
-Gérard de Nerval | Les Chimères | III | if len(verse) < 3 and len( .join(verse)) < 80: | « Immobile Destin, muette sentinelle,
-Gérard de Nerval | Les Chimères | V | if len(verse) < 3 and len( .join(verse)) < 80: | C’était bien lui, ce fou, cet insensé sublime…
-Gérard de Nerval | Les Chimères | VERS DORÉS | if len(verse) < 3 and len( .join(verse)) < 80: | Homme, libre penseur ! te crois-tu seul pensant
-Gérard de Nerval | Les Filles du feu | 4 LETTRE | if len(verse) < 3 and len( .join(verse)) < 80: | Celui plus je ne suis que j’ai jadis été,
-Gérard de Nerval | Les Filles du feu | 5 LETTRE | if len(verse) < 3 and len( .join(verse)) < 80: | On lui a demandé :
-Gérard de Nerval | Les Filles du feu | 10 LETTRE | if len(verse) < 3 and len( .join(verse)) < 80: | Courage ! mon ami, courage !
-Gérard de Nerval | Les Filles du feu | III. — RÉSOLUTION | if len(verse) < 3 and len( .join(verse)) < 80: | La belle était assise
-Gérard de Nerval | Les Filles du feu | XI. — RETOUR | if len(verse) < 3 and len( .join(verse)) < 80: | Anges, descendez promptement
-Gérard de Nerval | Les Illuminés | IX. CONCLUSION | if len(verse) < 3 and len( .join(verse)) < 80: | Le voilà mis dans le cavot (sic) ;
-Gérard de Nerval | Les Illuminés | II | if len(verse) < 3 and len( .join(verse)) < 80: | Pour le premier jour de mai,
-Gérard de Nerval | Les Illuminés | II. LA FÊTE DE L’ÊTRE SUPRÊME | if len(verse) < 3 and len( .join(verse)) < 80: | Qui crederam extersti cæcis caliginem ocellis.
-Gérard de Nerval | Les Illuminés | III. LES MOIS | if len(verse) < 3 and len( .join(verse)) < 80: | Cui dabit partes scelus expiandi
-Gérard de Nerval | Les Ressuscités | Jules Janin | if len(verse) < 3 and len( .join(verse)) < 80: | Nu comme le discours d’un académicien.
-Gérard de Nerval | Les Ressuscités | Lassailly | if len(verse) < 3 and len( .join(verse)) < 80: | Quel plaisir de tordre
-Gérard de Nerval | Les Ressuscités | Jean Journet | if len(verse) < 3 and len( .join(verse)) < 80: | Au pied de ce palais où son destin l’appelle,
-Gérard de Nerval |  | NOTRE-DAME DE PARIS | if len(verse) < 3 and len( .join(verse)) < 80: | Notre-Dame est bien vieille : on la verra peut-être
 Gérard de Nerval |  | I | if len(verse) < 3 and len( .join(verse)) < 80: | Einen Kuss von rosiger Lippe,
-Gérard de Nerval | Petits châteaux de Bohême | À UN AMI | if len(verse) < 3 and len( .join(verse)) < 80: | O primavera, gioventù de l’anno,
-Gérard de Nerval | Petits châteaux de Bohême | CORILLA | if len(verse) < 3 and len( .join(verse)) < 80: | Qu’il m’est doux de conserver la paix du cœur, le calme de l
-Gérard de Nerval | Petits châteaux de Bohême | LE CHRIST AUX OLIVIERS | if len(verse) < 3 and len( .join(verse)) < 80: | Dieu est mort ! le ciel est vide…
-Gérard de Nerval | Petits châteaux de Bohême | I | if len(verse) < 3 and len( .join(verse)) < 80: | Quand le Seigneur, levant au ciel ses maigres bras,
-Gérard de Nerval | Petits châteaux de Bohême | II | if len(verse) < 3 and len( .join(verse)) < 80: | Un souffle vague émeut les sphères vagabondes,
-Gérard de Nerval | Petits châteaux de Bohême | DAPHNÉ | if len(verse) < 3 and len( .join(verse)) < 80: | La connais-tu, Daphné, cette ancienne romance,
-Gérard de Nerval | Petits châteaux de Bohême | VERS DORÉS | if len(verse) < 3 and len( .join(verse)) < 80: | Homme, libre penseur ! te crois-tu seul pensant
-Gérard de Nerval | Petits châteaux de Bohême | ESPAGNE | if len(verse) < 3 and len( .join(verse)) < 80: | Mon doux pays des Espagnes
-Gérard de Nerval | Petits châteaux de Bohême | CHŒUR D’AMOUR | if len(verse) < 3 and len( .join(verse)) < 80: | Ici l’on passe
-Gérard de Nerval | Petits châteaux de Bohême | CHANSON GOTHIQUE | if len(verse) < 3 and len( .join(verse)) < 80: | Belle épousée,
-Gérard de Nerval | Petits châteaux de Bohême | LA SÉRÉNADE | if len(verse) < 3 and len( .join(verse)) < 80: | — Oh ! quel doux chant m’éveille ?
+Gérard de Nerval |  | ILA BUTTE MONTMARTRE | if len(verse) < 3 and len( .join(verse)) < 80: | Quand on n’a pas de quoi payer son terme…
+Gérard de Nerval |  | VIHÉLOÏSE | if len(verse) < 3 and len( .join(verse)) < 80: | Dis-moi, jeune fille d’Athènes,
+Gérard de Nerval | Scènes de la vie orientale | III. — le muthil | if len(verse) < 3 and len( .join(verse)) < 80: | Ya salam, Bounabarteh !
+Gérard de Nerval | Scènes de la vie orientale | SCÈNES DE LA VIE ORIENTALE | if fold(title.strip( .)) == fold(work) and len(verse) < 6: | « Istambolda ! Ah ! Yélir firman !…
+Gérard de Nerval | Scènes de la vie orientale | « Ah ! ah ! ah ! drommatina ! | if len(verse) < 3 and len( .join(verse)) < 80: | « Drommatina dieljédélim !…
+Gérard de Nerval | Voyage en Orient | V — LICHTENTHAL | if len(verse) < 3 and len( .join(verse)) < 80: | Ainsi qu’Alexandre le Grand, à son entrée à Babylone, etc.
+Gérard de Nerval | Voyage en Orient | IX — EN DESCENDANT LE RHIN | if len(verse) < 3 and len( .join(verse)) < 80: | …Pendant opera interrupta, minæque
+Gérard de Nerval | Voyage en Orient | I — L’OPÉRA DE FAUST À FRANCFORT | if len(verse) < 3 and len( .join(verse)) < 80: | Il s’en allait le long de la mer retentissante.
 Giacomo Leopardi |  | Maria Antonietta | if len(verse) < 3 and len( .join(verse)) < 80: | Gran Dio, gran Dio; qual vita!... io sorgo: tutti
 Giacomo Leopardi | Pensieri di varia filosofia e di bella letteratura | Polizzine a parte non richiamate nell'indice | if avg > 75 or len(verse) > 900 or prose_like(verse): | 2589,1. 2591,1. 2594,1. 2595,1. 2608,1. 2609,1. 2619,1. 2622
 Giacomo Leopardi | Pensieri di varia filosofia e di bella letteratura | Polizzine a parte non richiamate nell'indice | if avg > 75 or len(verse) > 900 or prose_like(verse): | 1779,2. 1818,1. 1945,2. 1970,3. 1983,2. 1993,1. 2023,1. 2070
@@ -3862,63 +3835,12 @@ Theodor Fontane | Meine Kinderjahre | Die Stadt; ihre Bewohner und ihre Honorati
 Theodor Fontane | Meine Kinderjahre | Was wir in Haus und Stadt erlebten | if len(verse) < 3 and len( .join(verse)) < 80: | Ach Gott, wie einem die Tage
 Theodor Fontane | Meine Kinderjahre | Wie wir in die Schule gingen und lernten | if len(verse) < 3 and len( .join(verse)) < 80: | Lieber Vater,
 Theodor Fontane | Meine Kinderjahre | Allerlei Gewölk | if len(verse) < 3 and len( .join(verse)) < 80: | „Heil, Heil, Heil,
-Theodor Storm |  | Abseits | if not verse: | 
-Theodor Storm |  | An Kl. Groth | if not verse: | 
-Theodor Storm |  | Bettlerliebe | if not verse: | 
-Theodor Storm |  | Ernst Storm, | if len(verse) < 3 and len( .join(verse)) < 80: | Dat is de Dot, de Allens fritt,
 Theodor Storm |  | Gertrud | if len(verse) < 3 and len( .join(verse)) < 80: | „Besser früher Tod,
-Theodor Storm |  | Engel-Ehe | if not verse: | 
-Theodor Storm |  | Gode Nacht | if not verse: | 
-Theodor Storm |  | Da stand das Kind am Wege | if len(verse) < 3 and len( .join(verse)) < 80: | Heute, nur heute
 Theodor Storm |  | Elisabeth | if len(verse) < 3 and len( .join(verse)) < 80: | Sterben, ach sterben
 Theodor Storm |  | Theodor Storm | if fold(title.strip( .)) in (fold(author), fold(author.spl | Du gehst im Sonnen-, ich im Abendlicht –
-Theodor Storm |  | Käuzlein | if len(verse) < 3 and len( .join(verse)) < 80: | Da sitzt der Kauz im Ulmenbaum,
-Theodor Storm |  | Loose | if len(verse) < 3 and len( .join(verse)) < 80: | Der einst er seine junge
-Theodor Storm |  | Nächtens | if not verse: | 
-Theodor Storm |  | Pole Poppenspäler | if len(verse) < 3 and len( .join(verse)) < 80: | „Hört ihr Herr’n und laßt euch sagen,
-Theodor Storm |  | Schleswig-Holsteinische Sagen | if len(verse) < 3 and len( .join(verse)) < 80: | Die Sage kehrt zu euch zurück,
-Theodor Storm |  | Schleswig-holsteinische Gräber | if len(verse) < 3 and len( .join(verse)) < 80: | Nicht Kreuz, noch Kranz; das Unkraut wuchert tief!
 Theodor Storm |  | Theodor Storm | if fold(title.strip( .)) in (fold(author), fold(author.spl | „Es ward ihr zum Heil,
-Theodor Storm |  | Erstes Buch | if len(verse) < 3 and len( .join(verse)) < 80: | »Sein Herz von meinem Herzen
-Theodor Storm |  | Die Niederschrift des Magisters Caspar Bokenfeld | if len(verse) < 3 and len( .join(verse)) < 80: | Auf Erden stehet nichts, es muß vorüberfliegen;
-Theodor Storm |  | Octoberlied | if len(verse) < 3 and len( .join(verse)) < 80: | Der Nebel steigt, es fällt das Laub;
-Theodor Storm |  | Abseits | if len(verse) < 3 and len( .join(verse)) < 80: | Es ist so still; die Heide liegt
-Theodor Storm |  | Weihnachtslied | if not verse: | 
-Theodor Storm |  | Von Katzen | if len(verse) < 3 and len( .join(verse)) < 80: | Vergangnen Maitag brachte meine Katze
-Theodor Storm |  | Gesegnete Mahlzeit | if not verse: | 
-Theodor Storm |  | Eine Frühlingsnacht | if len(verse) < 3 and len( .join(verse)) < 80: | Schon auf dem Herzen drückt ihn der Tod -
-Theodor Storm |  | Die Herrgottskinder.* | if len(verse) < 3 and len( .join(verse)) < 80: | Und alles Gethier in Luft und Land;
-Theodor Storm |  | Mai | if not verse: | 
-Theodor Storm |  | Dämmerstunde | if len(verse) < 3 and len( .join(verse)) < 80: | Im Nebenzimmer saßen ich und du;
-Theodor Storm |  | Abends | if not verse: | 
-Theodor Storm |  | Wohl fühl ich, wie das Leben rinnt | if len(verse) < 3 and len( .join(verse)) < 80: | Am Himmel steht der letzte Stern,
-Theodor Storm |  | Du willst es nicht in Worten sagen | if len(verse) < 3 and len( .join(verse)) < 80: | Du fühlst, wir können nicht verzichten;
-Theodor Storm |  | Die Zeit ist hin | if not verse: | 
-Theodor Storm |  | Du schläfst | if not verse: | 
-Theodor Storm |  | Mondlicht | if not verse: | 
-Theodor Storm |  | Einer Todten | if len(verse) < 3 and len( .join(verse)) < 80: | Und dann nichts mehr; - du wurdest nimmer wach,
-Theodor Storm |  | Eine Fremde | if not verse: | 
-Theodor Storm |  | Jugendliebe | if not verse: | 
-Theodor Storm |  | Damendienst.* | if not verse: | 
-Theodor Storm |  | Lehrsatz | if not verse: | 
-Theodor Storm |  | Ständchen | if len(verse) < 3 and len( .join(verse)) < 80: | Wahrlich Kind, ich hab’ zu Zeiten
-Theodor Storm |  | Die Kleine | if not verse: | 
-Theodor Storm |  | O süßes Nichtsthun | if not verse: | 
-Theodor Storm |  | Wer je gelebt in Liebesarmen | if not verse: | 
-Theodor Storm |  | Schließe mir die Augen beide | if not verse: | 
-Theodor Storm |  | Sprich, bist du stark | if not verse: | 
-Theodor Storm |  | Morgens | if not verse: | 
-Theodor Storm |  | Zur Nacht | if not verse: | 
-Theodor Storm |  | Schneewittchen | if not verse: | 
-Theodor Storm |  | Zwerg 4 | if len(verse) < 3 and len( .join(verse)) < 80: | Zwerg 5.
-Theodor Storm |  | Zwergenältester | if len(verse) < 3 and len( .join(verse)) < 80: | Zwerg 2.
-Theodor Storm |  | Zwergenältester | if len(verse) < 3 and len( .join(verse)) < 80: | Erschreckt sie nicht, geht fein bei Seit!
-Theodor Storm |  | Schneewittchen | if len(verse) < 3 and len( .join(verse)) < 80: | Sollte mich tödten auf Berges Halde,
-Theodor Storm |  | Schneewittchen | if len(verse) < 3 and len( .join(verse)) < 80: | Zwergenältester.
-Theodor Storm |  | Zwerg 4 | if len(verse) < 3 and len( .join(verse)) < 80: | Zwerg 5.
-Theodor Storm |  | Schneewittchen | if len(verse) < 3 and len( .join(verse)) < 80: | Und vor den andern Vögeln allen
-Theodor Storm |  | Zwergenältester | if len(verse) < 3 and len( .join(verse)) < 80: | Vöglein flattern und schmettern und singen,
-Theodor Storm |  | Schneewittchen | if len(verse) < 3 and len( .join(verse)) < 80: | Hefte das Glöcklein,
+Theodor Storm |  | Weihnachtslied | duplicate of an earlier source | Vom Himmel in die tiefsten Klüfte
+Theodor Storm |  | Schneewittchen | drama scene | 
 Ugo Foscolo |  | A Francesco Saverio Fabre | if len(verse) < 3 and len( .join(verse)) < 80: | Vigile è il cor sul mio sdegnoso aspetto,
 Ugo Foscolo |  | A Vincenzo Monti | if len(verse) < 3 and len( .join(verse)) < 80: | Se tra’ pochi mortali a cui negli anni
 Ugo Foscolo |  | CONSIDERAZIONI | if len(verse) < 3 and len( .join(verse)) < 80: | Operosa parvus
@@ -4244,17 +4166,17 @@ François de La Rochefoucauld | Réflexions ou sentences et maximes morales · R
 Michel de Montaigne | Essais de Montaigne | Au lecteur | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Cette version électronique reproduit dans son intégralité la
 Michel de Montaigne | Essais de Montaigne | 1907 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | * Édition se suffisant à elle-même
 Michel de Montaigne | Essais de Montaigne | TABLE GÉNÉRALE DES CHAPITRES | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | ET
-Michel de Montaigne | Essais de Montaigne | Volume | prose unit under 200 characters | AV LECTEVR.--L'auteur au lecteur                            
+Michel de Montaigne | Essais de Montaigne | Volume | prose unit under 200 characters | AV LECTEVR.—L'auteur au lecteur                             
 Michel de Montaigne | Essais de Montaigne | ANNEXE. | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | CLASSIFICATION DES CHAPITRES D'APRÈS L'ORDRE ALPHABÉTIQUE DE
-Michel de Montaigne | Essais de Montaigne | =Jalousie= (Sur la),--(III, 5), =III=. | prose unit under 200 characters | =Jeunesse= (Sur la),--(I, 57), =I=.
-Michel de Montaigne | Essais de Montaigne | =Obéissance= (De l') à ses supérieurs,--(I, 46), = | prose unit under 200 characters | =Oisiveté= (Sur l'),--(I, 8), I;--(II, 21), =II=.
-Michel de Montaigne | Essais de Montaigne | =Torture= (Sur la),--(II, 5), =I=. | prose unit under 200 characters | =Tranquillité d'âme= (Sur la) dans les circonstances graves,
+Michel de Montaigne | Essais de Montaigne | =Jalousie= (Sur la),—(III, 5), =III=. | prose unit under 200 characters | =Jeunesse= (Sur la),—(I, 57), =I=.
+Michel de Montaigne | Essais de Montaigne | =Obéissance= (De l') à ses supérieurs,—(I, 46), =I | prose unit under 200 characters | =Oisiveté= (Sur l'),—(I, 8), I;—(II, 21), =II=.
+Michel de Montaigne | Essais de Montaigne | =Torture= (Sur la),—(II, 5), =I=. | prose unit under 200 characters | =Tranquillité d'âme= (Sur la) dans les circonstances graves,
 Michel de Montaigne | Essais de Montaigne | ESSAIS | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | DE
 Michel de Montaigne | Essais de Montaigne | CHAPITRE X. | prose unit under 200 characters | Du parler prompt ou tardif.
 Michel de Montaigne | Essais de Montaigne | CHAPITRE XVII. | prose unit under 200 characters | De la peur.
 Michel de Montaigne | Essais de Montaigne | SONNETS | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | I
 Michel de Montaigne | Essais de Montaigne | Pages. | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | AVERTISSEMENT DU TRADUCTEUR.                                
-Michel de Montaigne | Essais de Montaigne | ERRATA DU PREMIER VOLUME. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Page 502, lig. 43.--Au lieu de: «esfleuée» lire: «esleuée»
+Michel de Montaigne | Essais de Montaigne | ERRATA DU PREMIER VOLUME. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Page 502, lig. 43.—Au lieu de: «esfleuée» lire: «esleuée»
 Heinrich Heine | Buch der Lieder | Buch der Lieder | if fold(title.strip( .)) == fold(work) and len(verse) < 6: | by Heinrich Heine
 Heinrich Heine | Buch der Lieder | IV | if len(verse) < 3 and len( .join(verse)) < 80: | Der arme Peter
 Heinrich Heine | Buch der Lieder | X | if re.search(rgutenberg|e-?texts?\b|small print, joined, r | Epilog
@@ -4336,7 +4258,7 @@ William Wordsworth | Lyrical Ballads, With Other Poems, 1800, Vol. I. | _The NIG
 William Wordsworth | Lyrical Ballads, With Other Poems, 1800, Vol. I. | LOVE. | if any(x and (fold(title).strip( .) == x or (len(x) > 6 an | All Thoughts, all Passions, all Delights,
 William Wordsworth | Lyrical Ballads, With Other Poems, 1800, Vol. I. | A POET'S REVERIE. | if avg > 75 or len(verse) > 900 or prose_like(verse): | ARGUMENT.
 William Wordsworth | Lyrical Ballads, With Other Poems, 1800, Vol. I. | The ANCIENT MARINER. | if any(x and (fold(title).strip( .) == x or (len(x) > 6 an | A POET'S REVERIE.
-William Wordsworth | Lyrical Ballads, With Other Poems, 1800, Vol. I. | NOTES | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | NOTE to THE THORN--This Poem ought to have been preceded by 
+William Wordsworth | Lyrical Ballads, With Other Poems, 1800, Vol. I. | NOTES | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | NOTE to THE THORN—This Poem ought to have been preceded by a
 William Wordsworth | Lyrical Ballads, With Other Poems, 1800, Vol. I. | "Awake, awake Deborah: awake, awake, utter a song: | if avg > 75 or len(verse) > 900 or prose_like(verse): | "Arise Barak, and lead thy captivity captive, thou Son of Ab
 William Wordsworth | Lyrical Ballads with Other Poems, 1800, Vol. 2 | LYRICAL BALLADS | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | WITH OTHER POEMS.
 William Wordsworth | Lyrical Ballads with Other Poems, 1800, Vol. 2 | CONTENTS | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Hart-leap Well
@@ -4356,35 +4278,35 @@ William Wordsworth | Lyrical Ballads 1798 | THE THORN | duplicate of an earlier 
 William Wordsworth | Lyrical Ballads 1798 | THE LAST OF THE FLOCK | duplicate of an earlier source | In distant countries I have been,
 William Wordsworth | Lyrical Ballads 1798 | THE DUNGEON. | if any(x and (fold(title).strip( .) == x or (len(x) > 6 an | And this place our forefathers made for man!
 William Wordsworth | Lyrical Ballads 1798 | THE MAD MOTHER | duplicate of an earlier source | Her eyes are wild, her head is bare,
-William Wordsworth | Lyrical Ballads 1798 | THE IDIOT BOY | duplicate of an earlier source | Tis eight o'clock,--a clear March night,
+William Wordsworth | Lyrical Ballads 1798 | THE IDIOT BOY | duplicate of an earlier source | Tis eight o'clock,—a clear March night,
 William Wordsworth | Lyrical Ballads 1798 | OLD MAN TRAVELLING; ANIMAL TRANQUILLITY AND DECAY, | duplicate of an earlier source | The little hedge-row birds,
 William Wordsworth | Lyrical Ballads 1798 | THE COMPLAINT OF A FORSAKEN INDIAN WOMAN | duplicate of an earlier source | Before I see another day,
 William Wordsworth | Poems In Two Volumes, Vol. 1 | POEMS | if re.match(r^(editorial|poems?$|by$|edited|the world.s cla | POEMS IN TWO VOLUMES,
 William Wordsworth | Poems In Two Volumes, Vol. 1 | CONTENTS. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | 1. Composed by the Sea-side, near Calais, August, 1802
 William Wordsworth | Poems In Two Volumes, Vol. 1 | 25. ANTICIPATION | duplicate of an earlier source | October, 1803.
-William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE I. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE I (9).--To the Daisy. This Poem, and two others to the 
-William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE II. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 35 (43); line 13.--
-William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE III. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 37 (45).--The Horn of Egremont Castle. This Story is a
-William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE IV. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 58 (64).--The Seven Sisters. The Story of this Poem is 
-William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE V. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Page 63 (71); line 6.--
-William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE VI. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 112 (120); line 8.--"Her tackling rich, and of apparel 
-William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE VII. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 150 (158); line 11.--"Oh! for a single hour of that Dun
-William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE VIII. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 152 (160); lines 13 and 14.--
+William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE I. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE I (9).—To the Daisy. This Poem, and two others to the s
+William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE II. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 35 (43); line 13.—
+William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE III. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 37 (45).—The Horn of Egremont Castle. This Story is a
+William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE IV. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 58 (64).—The Seven Sisters. The Story of this Poem is f
+William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE V. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Page 63 (71); line 6.—
+William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE VI. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 112 (120); line 8.—"Her tackling rich, and of apparel h
+William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE VII. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 150 (158); line 11.—"Oh! for a single hour of that Dund
+William Wordsworth | Poems In Two Volumes, Vol. 1 | NOTE VIII. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 152 (160); lines 13 and 14.—
 William Wordsworth | Poems In Two Volumes, Vol. 2 | E-text prepared by Project Gutenberg Distributed P | if re.search(rgutenberg|e-?texts?\b|small print, joined, r | POEMS, IN TWO VOLUMES,
 William Wordsworth | Poems In Two Volumes, Vol. 2 | ODE. | if len(verse) < 3 and len( .join(verse)) < 80: | Paulo majora canamus.
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE I. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 4 (177); line 2.--"And wondrous length and strength of 
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE II. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 11 (185).--The solitary Reaper. This Poem was suggested
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE III. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 65 (239).--THE BLIND HIGHLAND BOY. The incident upon wh
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE IV. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 106 (280); line 10.--"Seen the Seven Whistlers, &c." Bo
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE V. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 128 (302).--Song, at the Feast of Brougham Castle. Henr
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE VI. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 130 (304); line 2.--"Earth helped him with the cry of b
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE VII. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 135 (309); line 15.--
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE VIII. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 136 (310); lines 17 and 18.--
-William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE IX. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 140 (314).--
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE I. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 4 (177); line 2.—"And wondrous length and strength of a
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE II. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 11 (185).—The solitary Reaper. This Poem was suggested 
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE III. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 65 (239).—THE BLIND HIGHLAND BOY. The incident upon whi
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE IV. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 106 (280); line 10.—"Seen the Seven Whistlers, &c." Bot
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE V. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 128 (302).—Song, at the Feast of Brougham Castle. Henry
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE VI. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 130 (304); line 2.—"Earth helped him with the cry of bl
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE VII. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 135 (309); line 15.—
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE VIII. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 136 (310); lines 17 and 18.—
+William Wordsworth | Poems In Two Volumes, Vol. 2 | NOTE IX. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE 140 (314).—
 John Keats | Poems Published in 1820 | KEATS | if fold(title.strip( .)) in (fold(author), fold(author.spl | POEMS PUBLISHED IN 1820
 John Keats | Poems Published in 1820 | PREFACE. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | The text of this edition is a reprint (page for page and lin
 John Keats | Poems Published in 1820 | PAGE PREFACE                                       | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | LIFE OF KEATS                                               
-John Keats | Poems Published in 1820 | LIFE OF KEATS | if avg > 75 or len(verse) > 900 or prose_like(verse): | Of all the great poets of the early nineteenth century--Word
+John Keats | Poems Published in 1820 | LIFE OF KEATS | if avg > 75 or len(verse) > 900 or prose_like(verse): | Of all the great poets of the early nineteenth century—Words
 John Keats | Poems Published in 1820 | ADVERTISEMENT. | if len(verse) < 12 and BOILER.search(joined): | If any apology be thought necessary for the appearance of th
 John Keats | Poems Published in 1820 | PART I | duplicate of an earlier source | Upon a time, before the faery broods
 John Keats | Poems Published in 1820 | ODE TO PSYCHE | duplicate of an earlier source | O Goddess! hear these tuneless numbers, wrung
@@ -4636,15 +4558,15 @@ Rudyard Kipling | Barrack-Room Ballads | For to Admire | if len(re.findall(r\b(p
 Rudyard Kipling | The Seven Seas | CONTENTS. | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | PAGE
 Rudyard Kipling | The Seven Seas | BARRACK-ROOM BALLADS. | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | "BACK TO THE ARMY AGAIN"               145
 Rudyard Kipling | The Seven Seas | DEDICATION | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | To The City Of Bombay.
-Rudyard Kipling | The Seven Seas | The Song of the Dead. | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | _Hear now the Song of the Dead--in the North by the torn ber
+Rudyard Kipling | The Seven Seas | The Song of the Dead. | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | _Hear now the Song of the Dead—in the North by the torn berg
 Rudyard Kipling | The Seven Seas | "SOLDIER AN' SAILOR TOO." | if avg > 75 or len(verse) > 900 or prose_like(verse): | As I was spittin' into the Ditch aboard o' the Crocodile,
 Rudyard Kipling | The Seven Seas | SAPPERS | duplicate of an earlier source | When the Waters were dried an' the Earth did appear
 Rudyard Kipling | The Seven Seas | THAT DAY | duplicate of an earlier source | It got beyond all orders an' it got beyond all 'ope;
 Rudyard Kipling | The Seven Seas | "THE MEN THAT FOUGHT AT MINDEN." | duplicate of an earlier source | A SONG OF INSTRUCTION.
-Rudyard Kipling | The Seven Seas | CHOLERA CAMP | duplicate of an earlier source | We've got the cholerer in camp--it's worse than forty fights
+Rudyard Kipling | The Seven Seas | CHOLERA CAMP | duplicate of an earlier source | We've got the cholerer in camp—it's worse than forty fights;
 Rudyard Kipling | The Seven Seas | BILL 'AWKINS | duplicate of an earlier source | "'As anybody seen Bill 'Awkins?"
 Rudyard Kipling | The Seven Seas | "FOLLOW ME 'OME." | duplicate of an earlier source | There was no one like 'im, 'Orse or Foot,
-Rudyard Kipling | The Seven Seas | THE SERGEANT'S WEDDIN' | duplicate of an earlier source | 'E was warned agin' 'er--
+Rudyard Kipling | The Seven Seas | THE SERGEANT'S WEDDIN' | duplicate of an earlier source | 'E was warned agin' 'er—
 Rudyard Kipling | The Seven Seas | "MARY, PITY WOMEN!" | duplicate of an earlier source | You call yourself a man,
 Rudyard Kipling | The Seven Seas | FOR TO ADMIRE. | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | The Injian Ocean sets an' smiles
 Rudyard Kipling | The Seven Seas | L'ENVOI | if avg > 75 or len(verse) > 900 or prose_like(verse): | When Earth's last picture is painted, and the tubes are twis
@@ -4686,7 +4608,7 @@ Gerard Manley Hopkins | Poems (1918) | Poems | if re.match(r^(editorial|poems?$|
 Gerard Manley Hopkins | Poems (1918) | LONDON | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | HUMPHREY MILFORD
 Gerard Manley Hopkins | Poems (1918) | CONTENTS | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Author's Preface
 Gerard Manley Hopkins | Poems (1918) | EDITORIAL | if re.match(r^(editorial|poems?$|by$|edited|the world.s cla | Preface to Notes
-Gerard Manley Hopkins | Poems (1918) | 13 Pied Beauty | duplicate of an earlier source | GLORY be to God for dappled things--
+Gerard Manley Hopkins | Poems (1918) | 13 Pied Beauty | duplicate of an earlier source | GLORY be to God for dappled things—
 Gerard Manley Hopkins | Poems (1918) | 22 Peace | duplicate of an earlier source | WHEN will you ever, Peace, wild wooddove, shy wings shut,
 Gerard Manley Hopkins | Poems (1918) | 38 To what serves Mortal Beauty? | duplicate of an earlier source | To what serves mortal beauty | dangerous; does set danc-
 Gerard Manley Hopkins | Poems (1918) | 51 To R. B. | duplicate of an earlier source | THE fine delight that fathers thought; the strong
@@ -4713,12 +4635,11 @@ Christina Rossetti | Goblin Market, The Prince's Progress, and Other Poems | VAN
 Christina Rossetti | Goblin Market, The Prince's Progress, and Other Poems | SIT DOWN IN THE LOWEST ROOM | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | (Macmillan's Magazine, March 1864.)
 Christina Rossetti | Goblin Market, The Prince's Progress, and Other Poems | A SMILE AND A SIGH | if len(verse) < 12 and BOILER.search(joined): | (Macmillan's Magazine, May 1868.)
 Walt Whitman | Leaves of Grass | On Journeys Through the States | duplicate of an earlier source | On journeys through the States we start,
-Walt Whitman | Leaves of Grass | Savantism | if avg > 75 or len(verse) > 900 or prose_like(verse): | Thither as I look I see each result and glory retracing itse
 Walt Whitman | Leaves of Grass | The Ship Starting | duplicate of an earlier source | Lo, the unbounded sea,
 Walt Whitman | Leaves of Grass | Starting from Paumanok | duplicate of an earlier source | 1
 Walt Whitman | Leaves of Grass | Song of Myself | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | 1
 Walt Whitman | Leaves of Grass | Spontaneous Me | if avg > 75 or len(verse) > 900 or prose_like(verse): | Spontaneous me, Nature,
-Walt Whitman | Leaves of Grass | Native Moments | duplicate of an earlier source | Native moments--when you come upon me--ah you are here now,
+Walt Whitman | Leaves of Grass | Native Moments | duplicate of an earlier source | Native moments—when you come upon me—ah you are here now,
 Walt Whitman | Leaves of Grass | Recorders Ages Hence | if avg > 75 or len(verse) > 900 or prose_like(verse): | Recorders ages hence,
 Walt Whitman | Leaves of Grass | When I Heard at the Close of the Day | duplicate of an earlier source | When I heard at the close of the day how my name had been re
 Walt Whitman | Leaves of Grass | This Moment Yearning and Thoughtful | duplicate of an earlier source | This moment yearning and thoughtful sitting alone,
@@ -4738,15 +4659,15 @@ Walt Whitman | Leaves of Grass | As I Ebb'd with the Ocean of Life | duplicate o
 Walt Whitman | Leaves of Grass | On the Beach at Night Alone | duplicate of an earlier source | On the beach at night alone,
 Walt Whitman | Leaves of Grass | Song for All Seas, All Ships | duplicate of an earlier source | 1
 Walt Whitman | Leaves of Grass | A Boston Ballad | duplicate of an earlier source | To get betimes in Boston town I rose this morning early,
-Walt Whitman | Leaves of Grass | Thoughts | if avg > 75 or len(verse) > 900 or prose_like(verse): | Of ownership--as if one fit to own things could not at pleas
+Walt Whitman | Leaves of Grass | Thoughts | if avg > 75 or len(verse) > 900 or prose_like(verse): | Of ownership—as if one fit to own things could not at pleasu
 Walt Whitman | Leaves of Grass | O Me! O Life! | duplicate of an earlier source | O me! O life! of the questions of these recurring,
 Walt Whitman | Leaves of Grass | To a President | if avg > 75 or len(verse) > 900 or prose_like(verse): | All you are doing and saying is to America dangled mirages,
 Walt Whitman | Leaves of Grass | To Rich Givers | if avg > 75 or len(verse) > 900 or prose_like(verse): | What you give me I cheerfully accept,
 Walt Whitman | Leaves of Grass | Beautiful Women | duplicate of an earlier source | Women sit or move to and fro, some old, some young,
 Walt Whitman | Leaves of Grass | Mother and Babe | duplicate of an earlier source | I see the sleeping babe nestling the breast of its mother,
-Walt Whitman | Leaves of Grass | Locations and Times | duplicate of an earlier source | Locations and times--what is it in me that meets them all, w
+Walt Whitman | Leaves of Grass | Locations and Times | duplicate of an earlier source | Locations and times—what is it in me that meets them all, wh
 Walt Whitman | Leaves of Grass | To The States [To Identify the 16th, 17th, or 18th | if avg > 75 or len(verse) > 900 or prose_like(verse): | Why reclining, interrogating? why myself and all drowsing?
-Walt Whitman | Leaves of Grass | Eighteen Sixty-One | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | Arm'd year--year of the struggle,
+Walt Whitman | Leaves of Grass | Eighteen Sixty-One | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | Arm'd year—year of the struggle,
 Walt Whitman | Leaves of Grass | Song of the Banner at Daybreak | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | Poet:
 Walt Whitman | Leaves of Grass | The Wound-Dresser | duplicate of an earlier source | 1
 Walt Whitman | Leaves of Grass | Give Me the Splendid Silent Sun | duplicate of an earlier source | 1
@@ -4760,7 +4681,7 @@ Walt Whitman | Leaves of Grass | This Compost | duplicate of an earlier source |
 Walt Whitman | Leaves of Grass | Outlines for a Tomb [G. P., Buried 1870] | duplicate of an earlier source | 1
 Walt Whitman | Leaves of Grass | Out from Behind This Mask [To Confront a Portrait] | duplicate of an earlier source | 1
 Walt Whitman | Leaves of Grass | Vocalism | duplicate of an earlier source | 1
-Walt Whitman | Leaves of Grass | To a Common Prostitute | if avg > 75 or len(verse) > 900 or prose_like(verse): | Be composed--be at ease with me--I am Walt Whitman, liberal 
+Walt Whitman | Leaves of Grass | To a Common Prostitute | if avg > 75 or len(verse) > 900 or prose_like(verse): | Be composed—be at ease with me—I am Walt Whitman, liberal an
 Walt Whitman | Leaves of Grass | To a Pupil | if avg > 75 or len(verse) > 900 or prose_like(verse): | Is reform needed? is it through you?
 Walt Whitman | Leaves of Grass | Unfolded out of the Folds | if avg > 75 or len(verse) > 900 or prose_like(verse): | Unfolded out of the folds of the woman man comes unfolded, a
 Walt Whitman | Leaves of Grass | Kosmos | if avg > 75 or len(verse) > 900 or prose_like(verse): | Who includes diversity and is Nature,
@@ -4781,7 +4702,7 @@ Walt Whitman | Leaves of Grass | Excelsior | if avg > 75 or len(verse) > 900 or 
 Walt Whitman | Leaves of Grass | Weave in, My Hardy Life | duplicate of an earlier source | Weave in, weave in, my hardy life,
 Walt Whitman | Leaves of Grass | Thoughts | duplicate of an earlier source | 1
 Walt Whitman | Leaves of Grass | Pensive on Her Dead Gazing | duplicate of an earlier source | Pensive on her dead gazing I heard the Mother of All,
-Walt Whitman | Leaves of Grass | Small the Theme of My Chant | if avg > 75 or len(verse) > 900 or prose_like(verse): | Small the theme of my Chant, yet the greatest--namely, One's
+Walt Whitman | Leaves of Grass | Small the Theme of My Chant | if avg > 75 or len(verse) > 900 or prose_like(verse): | Small the theme of my Chant, yet the greatest—namely, One's-
 Walt Whitman | Leaves of Grass | A Twilight Song | if avg > 75 or len(verse) > 900 or prose_like(verse): | As I sit in twilight late alone by the flickering oak-flame,
 John Donne | The Poems of John Donne (1912), vol. I | THE POEMS OF JOHN DONNE | if fold(title.strip( .)) in (fold(author), fold(author.spl | EDITED FROM THE OLD EDITIONS AND NUMEROUS MANUSCRIPTS,
 John Donne | The Poems of John Donne (1912), vol. I | HENRY FROWDE, M.A. | if len(verse) < 12 and BOILER.search(joined): | PUBLISHER TO THE UNIVERSITY OF OXFORD
