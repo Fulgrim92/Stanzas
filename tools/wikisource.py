@@ -88,6 +88,9 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', fold(s)).strip('-')
 
 
+VOID = {'br', 'img', 'hr', 'wbr', 'input', 'meta', 'link', 'area', 'base', 'col', 'source'}
+
+
 class Extract(HTMLParser):
     """Collect poem blocks and headings in document order."""
 
@@ -125,21 +128,34 @@ class Extract(HTMLParser):
             return
         skip = pagelink or bool(SKIP_CLASS.search(cls)) or tag in ('sup', 'style', 'script') or a.get('style', '').replace(' ', '').find('display:none') >= 0
         poem = 'poem' in cls.split()
+        if re.search(r'pagenum|pagenumber', cls, re.I):
+            if self.buf is None:
+                self.events.append(('pb', None))
+            elif not any(l.strip() for l in self.buf) and not self.cur.strip():
+                self.starts_pb = True
         if poem and self.buf is None and not self.skipping():
             self.buf, self.cur = [], ''
+            self.starts_pb = False
         if tag in ('h2', 'h3', 'h4', 'h5', 'b', 'strong', 'big') and not self.skipping() and self.buf is None and self.head is None:
             self.head = ''
         if tag == 'p' and not self.skipping() and self.buf is None:
             self.para = ''
         self.stack.append((tag, skip, poem))
 
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
     def handle_endtag(self, tag):
+        if tag in VOID or not any(t == tag for t, _, _ in self.stack):
+            return
         while self.stack:
             t, skip, poem = self.stack.pop()
             if poem and self.buf is not None and not self.in_poem():
                 if self.cur.strip():
                     self.buf.append(self.cur)
-                self.events.append(('poem', self.buf))
+                self.events.append(('poem', self.buf, getattr(self, 'starts_pb', False)))
                 self.buf, self.cur = None, ''
             if t == 'p' and self.buf is not None and not self.skipping():
                 if self.cur.strip():
@@ -195,8 +211,12 @@ def poems_from(html_text, page):
     ex.feed(html_text)
     out, title, pending = [], None, None
     base = re.sub(r'\s*\([^)]*\)\s*$', '', page.split('/')[-1]).strip()
-    last_kind = None
-    for kind, val in ex.events:
+    last_kind, pb = None, False
+    for ev in ex.events:
+        kind, val = ev[0], ev[1]
+        if kind == 'pb':
+            pb = True
+            continue
         if kind == 'h':
             hv = re.sub(r'\[.*?\]', '', val).strip()
             if re.search(r'[^\W\d_]', hv) and not JUNK_HEAD.match(hv):
@@ -210,12 +230,14 @@ def poems_from(html_text, page):
                 lines.pop(0)
             if not any(l.strip() for l in lines):
                 continue
-            if out and last_kind == 'poem':
+            if out and last_kind == 'poem' and (pb or ev[2]):
                 out[-1]['lines'] += [''] + lines        # poem continues across a page break
             else:
-                out.append({'title': pending or base, 'lines': lines})
+                first = next((l.strip() for l in lines if l.strip()), '')
+                untitled = not pending and out and last_kind == 'poem'
+                out.append({'title': pending or (first.rstrip(',;:') if untitled else base), 'lines': lines})
                 pending = None
-            last_kind = 'poem'
+            last_kind, pb = 'poem', False
     return out, ex
 
 
