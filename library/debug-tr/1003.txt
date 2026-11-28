@@ -1,0 +1,270 @@
+The Project Gutenberg Etext of Dante's Paradise [Divine Comedy]
+Translanted by Henry Wadsworth Longfellow
+
+
+Copyright laws are changing all over the world, be sure to check
+the copyright laws for your country before posting these files!!
+
+Please take a look at the important information in this header.
+We encourage you to keep this file on your own disk, keeping an
+electronic path open for the next readers.  Do not remove this.
+
+
+**Welcome To The World of Free Plain Vanilla Electronic Texts**
+
+**Etexts Readable By Both Humans and By Computers, Since 1971**
+
+*These Etexts Prepared By Hundreds of Volunteers and Donations*
+
+Information on contacting Project Gutenberg to get Etexts, and
+further information is included below.  We need your donations.
+
+
+Dante's Paradise [Divine Comedy]
+
+Translanted by Henry Wadsworth Longfellow
+
+August, 1997  [Etext #1003]
+
+
+The Project Gutenberg Etext of Dante's Paradise [Divine Comedy]
+****This file should be named 1003.txtt or 1003.zip*****
+
+
+This etext was prepared by Dennis McCarthy, Atlanta, GA.
+
+
+We are now trying to release all our books one month in advance
+of the official release dates, for time for better editing.
+
+
+Please note:  neither this list nor its contents are final till
+midnight of the last day of the month of any such announcement.
+The official release date of all Project Gutenberg Etexts is at
+Midnight, Central Time, of the last day of the stated month.  A
+preliminary version may ofte
+
+=== START ===
+
+
+
+
+
+This etext was prepared by Dennis McCarthy, Atlanta, GA.
+
+
+
+
+
+THE DIVINE COMEDY
+
+OF DANTE ALIGHIERI
+(1265-1321)
+
+
+TRANSLATED BY
+HENRY WADSWORTH LONGFELLOW
+(1807-1882)
+
+
+
+
+CANTICLE III: PARADISO
+
+
+
+
+CREDITS
+
+
+The base text for this edition has been provided by Digital Dante, a
+project sponsored by Columbia University's Institute for Learning
+Technologies.  Specific thanks goes to Jennifer Hogan (Project
+Editor/Director), Tanya Larkin (Assistant to Editor), Robert W. Cole
+(Proofreader/Assistant Editor), and Jennifer Cook (Proofreader).
+
+The Digital Dante Project is a digital 'study space' for Dante studies and
+scholarship.  The project is multi-faceted and fluid by nature of the Web.
+Digital Dante attempts to organize the information most significant for
+students first engaging with Dante and scholars researching Dante.  The
+digital of Digital Dante incurs a new challenge to the student, the
+scholar, and teacher, perusing the Web: to become proficient in the new
+tools, e.g., Search, the Discussion Group, well enough to look beyond the
+technology and delve into the content.  For more information and access to
+the project, please visit its web site at:
+http://www.ilt.columbia.edu/projects/dante/
+
+For this Project Gutenberg edition the e-text was rechecked.  The editor
+greatly thanks Dian McCarthy for her assistance in proofreading the
+Paradiso.  Also deserving praise are Herbert Fann for programming the text
+editor "Desktop Tools/Edit" and the late August Dvorak for designing his
+keyboard layout.  Please refer to Project Gutenberg's e-text listings for
+other editions or translations of 'The Divine Comedy.'  Please refer to
+the end of this file for supplemental materials.
+
+Dennis McCarthy, July 1997
+imprimatur@juno.com
+
+
+
+
+CONTENTS
+
+
+Paradiso
+
+     I. The Ascent to the First Heaven.  The Sphere of Fire.
+    II. The First Heaven, the Moon: Spirits who, having taken
+        Sacred Vows, were forced to violate them.  The Lunar Spots.
+   III. Piccarda Donati and the Empress Constance.
+    IV. Questionings of the Soul and of Broken Vows.
+     V. Discourse of Beatrice on Vows and Compensations.
+        Ascent to the Second Heaven, Mercury: Spirits who for
+        the Love of Fame achieved great Deeds.
+    VI. Justinian.  The Roman Eagle.  The Empire.  Romeo.
+   VII. Beatrice's Discourse of the Crucifixion, the Incarnation,
+        the Immortality of the Soul, and the Resurrection of the Body.
+  VIII. Ascent to the Third Heaven, Venus: Lovers.  Charles Martel.
+        Discourse on diverse Natures.
+    IX. Cunizza da Romano, Folco of Marseilles, and Rahab.
+        Neglect of the Holy Land.
+     X. The Fourth Heaven, the Sun: Theologians and Fathers of
+        the Church.  The First Circle.  St. Thomas of Aquinas.
+    XI. St. Thomas recounts the Life of St. Francis.  Lament over
+        the State of the Dominican Order.
+   XII. St. Buonaventura recounts the Life of St. Dominic.  Lament
+        over the State of the Franciscan Order.  The Second Circle.
+  XIII. Of the Wisdom of Solomon.  St. Thomas reproaches
+        Dante's Judgement.
+   XIV. The Third Circle.  Discourse on the Resurrection of the Flesh.
+        The Fifth Heaven, Mars: Martyrs and Crusaders who died fighting
+        for the true Faith.  The Celestial Cross.
+    XV. Cacciaguida.  Florence in the Olden Time.
+   XVI. Dante's Noble Ancestry.  Cacciaguida's Discourse of
+        the Great Florentines.
+  XVII. Cacciaguida's Prophecy of Dante's Banishment.
+ XVIII. The Sixth Heaven, Jupiter: Righteous Kings and Rulers.
+        The Celestial Eagle.  Dante's Invectives against
+        ecclesiastical Avarice.
+   XIX. The Eagle discourses of Salvation, Faith, and Virtue.
+        Condemnation of the vile Kings of A.D. 1300.
+    XX. The Eagle praises the Righteous Kings of old.
+        Benevolence of the Divine Will.
+   XXI. The Seventh Heaven, Saturn: The Contemplative.
+        The Celestial Stairway.  St. Peter Damiano.  His Invectives
+        against the Luxury of the Prelates.
+  XXII. St. Benedict.  His Lamentation over the Corruption of Monks.
+        The Eighth Heaven, the Fixed Stars.
+ XXIII. The Triumph of Christ.  The Virgin Mary.  The Apostles.
+        Gabriel.
+  XXIV. The Radiant Wheel.  St. Peter examines Dante on Faith.
+   XXV. The Laurel Crown.  St. James examines Dante on Hope.
+        Dante's Blindness.
+  XXVI. St. John examines Dante on Charity.  Dante's Sight.  Adam.
+ XXVII. St. Peter's reproof of bad Popes.  The Ascent to
+        the Ninth Heaven, the 'Primum Mobile.'
+XXVIII. God and the Angelic Hierarchies.
+  XXIX. Beatrice's Discourse of the Creation of the Angels,
+        and of the Fall of Lucifer.  Her Reproof of Foolish and
+        Avaricious Preachers.
+   XXX. The Tenth Heaven, or Empyrean.  The River of Light.
+        The Two Courts of Heaven.  The White Rose of Paradise.
+        The great Throne.
+  XXXI. The Glory of Paradise.  Departure of Beatrice.  St. Bernard.
+ XXXII. St. Bernard points out the Saints in the White Rose.
+XXXIII. Pray
+
+=== MIDDLE ===
+e new lights
+  There came a voice, that needle to the star
+  Made me appear in turning thitherward.
+
+And it began: "The love that makes me fair
+  Draws me to speak about the other leader,
+  By whom so well is spoken here of mine.
+
+'Tis right, where one is, to bring in the other,
+  That, as they were united in their warfare,
+  Together likewise may their glory shine.
+
+The soldiery of Christ, which it had cost
+  So dear to arm again, behind the standard
+  Moved slow and doubtful and in numbers few,
+
+When the Emperor who reigneth evermore
+  Provided for the host that was in peril,
+  Through grace alone and not that it was worthy;
+
+And, as was said, he to his Bride brought succour
+  With champions twain, at whose deed, at whose word
+  The straggling people were together drawn.
+
+Within that region where the sweet west wind
+  Rises to open the new leaves, wherewith
+  Europe is seen to clothe herself afresh,
+
+Not far off from the beating of the waves,
+  Behind which in his long career the sun
+  Sometimes conceals himself from every man,
+
+Is situate the fortunate Calahorra,
+  Under protection of the mighty shield
+  In which the Lion subject is and sovereign.
+
+Therein was born the amorous paramour
+  Of Christian Faith, the athlete consecrate,
+  Kind to his own and cruel to his foes;
+
+And when it was created was his mind
+  Replete with such a living energy,
+  That in his mother her it made prophetic.
+
+As soon as the espousals were complete
+  Between him and the Faith at holy font,
+  Where they with mutual safety dowered each other,
+
+The woman, who for him had given assent,
+  Saw in a dream the admirable fruit
+  That issue would from him and from his heirs;
+
+And that he might be construed as he was,
+  A spirit from this place went forth to name him
+  With His possessive whose he wholly was.
+
+Dominic was he called; and him I speak of
+  Even as of the husbandman whom Christ
+  Elected to his garden to assist him.
+
+Envoy and servant sooth he seemed of Christ,
+  For the first love made manifest in him
+  Was the first counsel that was given by Christ.
+
+Silent and wakeful many a time was he
+  Discovered by his nurse upon the ground,
+  As if he would have said, 'For this I came.'
+
+O thou his father, Felix verily!
+  O thou his mother, verily Joanna,
+  If this, interpreted, means as is said!
+
+Not for the world which people toil for now
+  In following Ostiense and Taddeo,
+  But through his longing after the true manna,
+
+He in short time became so great a teacher,
+  That he began to go about the vineyard,
+  Which fadeth soon, if faithless be the dresser;
+
+And of the See, (that once was more benignant
+  Unto the righteous poor, not through itself,
+  But him who sits there and degenerates,)
+
+Not to dispense or two or three for six,
+  Not any fortune of first vacancy,
+  'Non decimas quae sunt pauperum Dei,'
+
+He asked for, but against the errant world
+  Permission to do battle for the seed,
+  Of which these four and twenty plants surround thee.
+
+Then with the doctrine and 

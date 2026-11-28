@@ -1,0 +1,287 @@
+The Project Gutenberg Etext of Dante's Purgatory [Divine Comedy]
+Translanted by Henry Wadsworth Longfellow
+
+
+Copyright laws are changing all over the world, be sure to check
+the copyright laws for your country before posting these files!!
+
+Please take a look at the important information in this header.
+We encourage you to keep this file on your own disk, keeping an
+electronic path open for the next readers.  Do not remove this.
+
+
+**Welcome To The World of Free Plain Vanilla Electronic Texts**
+
+**Etexts Readable By Both Humans and By Computers, Since 1971**
+
+*These Etexts Prepared By Hundreds of Volunteers and Donations*
+
+Information on contacting Project Gutenberg to get Etexts, and
+further information is included below.  We need your donations.
+
+
+Dante's Purgatory [Divine Comedy]
+
+Translanted by Henry Wadsworth Longfellow
+
+August, 1997  [Etext #1002]
+
+
+The Project Gutenberg Etext of Dante's Purgatory [Divine Comedy]
+*****This file should be named 1002.txt or 1002.zip*****
+
+
+This etext was prepared by Dennis McCarthy, Atlanta, GA.
+
+
+We are now trying to release all our books one month in advance
+of the official release dates, for time for better editing.
+
+
+Please note:  neither this list nor its contents are final till
+midnight of the last day of the month of any such announcement.
+The official release date of all Project Gutenberg Etexts is at
+Midnight, Central Time, of the last day of the stated month.  A
+preliminary version may o
+
+=== START ===
+
+
+
+
+
+This etext was prepared by Dennis McCarthy, Atlanta, GA.
+
+
+
+
+
+THE DIVINE COMEDY
+
+OF DANTE ALIGHIERI
+(1265-1321)
+
+
+TRANSLATED BY
+HENRY WADSWORTH LONGFELLOW
+(1807-1882)
+
+
+
+
+CANTICLE II: PURGATORIO
+
+
+
+
+CREDITS
+
+
+The base text for this edition has been provided by Digital Dante, a
+project sponsored by Columbia University's Institute for Learning
+Technologies.  Specific thanks goes to Jennifer Hogan (Project
+Editor/Director), Tanya Larkin (Assistant to Editor), Robert W. Cole
+(Proofreader/Assistant Editor), and Jennifer Cook (Proofreader).
+
+The Digital Dante Project is a digital 'study space' for Dante studies and
+scholarship.  The project is multi-faceted and fluid by nature of the Web.
+Digital Dante attempts to organize the information most significant for
+students first engaging with Dante and scholars researching Dante.  The
+digital of Digital Dante incurs a new challenge to the student, the
+scholar, and teacher, perusing the Web: to become proficient in the new
+tools, e.g., Search, the Discussion Group, well enough to look beyond the
+technology and delve into the content.  For more information and access to
+the project, please visit its web site at:
+http://www.ilt.columbia.edu/projects/dante/
+
+For this Project Gutenberg edition the e-text was rechecked.  The editor
+greatly thanks Dian McCarthy for her assistance in proofreading the
+Paradiso.  Also deserving praise are Herbert Fann for programming the text
+editor "Desktop Tools/Edit" and the late August Dvorak for designing his
+keyboard layout.  Please refer to Project Gutenberg's e-text listings for
+other editions or translations of 'The Divine Comedy.'  For this three part
+edition of 'The Divine Comedy' please refer to the end of the Paradiso for
+supplemental materials.
+
+Dennis McCarthy, July 1997
+imprimatur@juno.com
+
+
+
+
+CONTENTS
+
+
+Purgatorio
+
+     I. The Shores of Purgatory.  The Four Stars.  Cato of Utica.
+        The Rush.
+    II. The Celestial Pilot.  Casella.  The Departure.
+   III. Discourse on the Limits of Reason.  The Foot of the Mountain.
+        Those who died in Contumacy of Holy Church.  Manfredi.
+    IV. Farther Ascent.  Nature of the Mountain.  The Negligent,
+        who postponed Repentance till the last Hour.  Belacqua.
+     V. Those who died by Violence, but repentant.
+        Buonconte di Monfeltro.  La Pia.
+    VI. Dante's Inquiry on Prayers for the Dead.  Sordello.  Italy.
+   VII. The Valley of Flowers.  Negligent Princes.
+  VIII. The Guardian Angels and the Serpent.  Nino di Gallura.
+        The Three Stars.  Currado Malaspina.
+    IX. Dante's Dream of the Eagle.  The Gate of Purgatory and
+        the Angel.  Seven P's.  The Keys.
+     X. The Needle's Eye.  The First Circle: The Proud.
+        The Sculptures on the Wall.
+    XI. The Humble Prayer.  Omberto di Santafiore.
+        Oderisi d' Agobbio.  Provenzan Salvani.
+   XII. The Sculptures on the Pavement.  Ascent to the Second Circle.
+  XIII. The Second Circle: The Envious.  Sapia of Siena.
+   XIV. Guido del Duca and Renier da Calboli.  Cities of
+        the Arno Valley.  Denunciation of Stubbornness.
+    XV. The Third Circle: The Irascible.  Dante's Visions.  The Smoke.
+   XVI. Marco Lombardo.  Lament over the State of the World.
+  XVII. Dante's Dream of Anger.  The Fourth Circle: The Slothful.
+        Virgil's Discourse of Love.
+ XVIII. Virgil further discourses of Love and Free Will.
+        The Abbot of San Zeno.
+   XIX. Dante's Dream of the Siren.  The Fifth Circle:
+        The Avaricious and Prodigal.  Pope Adrian V.
+    XX. Hugh Capet.  Corruption of the French Crown.
+        Prophecy of the Abduction of Pope Boniface VIII and
+        the Sacrilege of Philip the Fair.  The Earthquake.
+   XXI. The Poet Statius.  Praise of Virgil.
+  XXII. Statius' Denunciation of Avarice.  The Sixth Circle:
+        The Gluttonous.  The Mystic Tree.
+ XXIII. Forese.  Reproof of immodest Florentine Women.
+  XXIV. Buonagiunta da Lucca.  Pope Martin IV, and others.
+        Inquiry into the State of Poetry.
+   XXV. Discourse of Statius on Generation.  The Seventh Circle:
+        The Wanton.
+  XXVI. Sodomites.  Guido Guinicelli and Arnaldo Daniello.
+ XXVII. The Wall of Fire and the Angel of God.  Dante's Sleep
+        upon the Stairway, and his Dream of Leah and Rachel.
+        Arrival at the Terrestrial Paradise.
+XXVIII. The River Lethe.  Matilda.  The Nature of
+        the Terrestrial Paradise.
+  XXIX. The Triumph of the Church.
+   XXX. Virgil's Departure.  Beatrice.  Dante's Shame.
+  XXXI. Reproaches of Beatrice and Confession of Dante.
+        The Passage of Lethe.  The Seven Virtues.  The Griffon.
+ XXXII. The Tree of Knowledge.  Allegory of the Chariot.
+XXXIII. Lament over the State of the Church.  Final Reproaches
+        of Beatrice.  The River Eunoe.
+
+
+
+
+The Divine Comedy
+translated by Henry Wadsworth Longfellow
+(e-text courtesy ILT's Digital Dante Project)
+
+PURGATORIO
+
+
+
+Purgatorio: Canto I
+
+
+To run o'er better waters hoists its sail
+  The little vessel of my genius now,
+  That leaves be
+
+=== MIDDLE ===
+utation is the colour of grass
+  Which comes and goes, and that discolours it
+  By which it issues green from out the earth."
+
+And I: "Thy true speech fills my heart with good
+  Humility, and great tumour thou assuagest;
+  But who is he, of whom just now thou spakest?"
+
+"That," he replied, "is Provenzan Salvani,
+  And he is here because he had presumed
+  To bring Siena all into his hands.
+
+He has gone thus, and goeth without rest
+  E'er since he died; such money renders back
+  In payment he who is on earth too daring."
+
+And I: "If every spirit who awaits
+  The verge of life before that he repent,
+  Remains below there and ascends not hither,
+
+(Unless good orison shall him bestead,)
+  Until as much time as he lived be passed,
+  How was the coming granted him in largess?"
+
+"When he in greatest splendour lived," said he,
+  "Freely upon the Campo of Siena,
+  All shame being laid aside, he placed himself;
+
+And there to draw his friend from the duress
+  Which in the prison-house of Charles he suffered,
+  He brought himself to tremble in each vein.
+
+I say no more, and know that I speak darkly;
+  Yet little time shall pass before thy neighbours
+  Will so demean themselves that thou canst gloss it.
+
+This action has released him from those confines."
+
+
+
+Purgatorio: Canto XII
+
+
+Abreast, like oxen going in a yoke,
+  I with that heavy-laden soul went on,
+  As long as the sweet pedagogue permitted;
+
+But when he said, "Leave him, and onward pass,
+  For here 'tis good that with the sail and oars,
+  As much as may be, each push on his barque;"
+
+Upright, as walking wills it, I redressed
+  My person, notwithstanding that my thoughts
+  Remained within me downcast and abashed.
+
+I had moved on, and followed willingly
+  The footsteps of my Master, and we both
+  Already showed how light of foot we were,
+
+When unto me he said: "Cast down thine eyes;
+  'Twere well for thee, to alleviate the way,
+  To look upon the bed beneath thy feet."
+
+As, that some memory may exist of them,
+  Above the buried dead their tombs in earth
+  Bear sculptured on them what they were before;
+
+Whence often there we weep for them afresh,
+  From pricking of remembrance, which alone
+  To the compassionate doth set its spur;
+
+So saw I there, but of a better semblance
+  In point of artifice, with figures covered
+  Whate'er as pathway from the mount projects.
+
+I saw that one who was created noble
+  More than all other creatures, down from heaven
+  Flaming with lightnings fall upon one side.
+
+I saw Briareus smitten by the dart
+  Celestial, lying on the other side,
+  Heavy upon the earth by mortal frost.
+
+I saw Thymbraeus, Pallas saw, and Mars,
+  Still clad in armour round about their father,
+  Gaze at the scattered members of the giants.
+
+I saw, at foot of his great labour, Nimrod,
+  As if bewildered, looking at the people
+  Who had been proud with him in Sennaar.
+
+O Niobe! with what afflicted eyes
+  Thee I beheld upon the pathway traced,
+  Between thy seven and seven children slain!
+
+O Saul! how falle

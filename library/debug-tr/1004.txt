@@ -1,0 +1,261 @@
+***The Project Gutenberg Etext of The Divine Comedy of Dante***
+Translanted by Henry Wadsworth Longfellow
+
+
+Copyright laws are changing all over the world, be sure to check
+the copyright laws for your country before posting these files!!
+
+Please take a look at the important information in this header.
+We encourage you to keep this file on your own disk, keeping an
+electronic path open for the next readers.  Do not remove this.
+
+
+**Welcome To The World of Free Plain Vanilla Electronic Texts**
+
+**Etexts Readable By Both Humans and By Computers, Since 1971**
+
+*These Etexts Prepared By Hundreds of Volunteers and Donations*
+
+Information on contacting Project Gutenberg to get Etexts, and
+further information is included below.  We need your donations.
+
+
+The Divine Comedy of Dante by H. W. Longfellow
+
+August, 1997  [Etext #1004]
+
+
+***The Project Gutenberg Etext of The Divine Comedy of Dante***
+****This file should be named 1004.txt or 1004.zip*****
+
+This etext was prepared by Dennis McCarthy, Atlanta, GA.
+
+
+We are now trying to release all our books one month in advance
+of the official release dates, for time for better editing.
+
+
+Please note:  neither this list nor its contents are final till
+midnight of the last day of the month of any such announcement.
+The official release date of all Project Gutenberg Etexts is at
+Midnight, Central Time, of the last day of the stated month.  A
+preliminary version may often be posted for suggestion, commen
+
+=== START ===
+
+
+
+
+
+This etext was prepared by Dennis McCarthy, Atlanta, GA.
+
+
+
+
+
+THE DIVINE COMEDY
+
+OF DANTE ALIGHIERI
+(1265-1321)
+
+
+TRANSLATED BY
+HENRY WADSWORTH LONGFELLOW
+(1807-1882)
+
+
+
+
+CREDITS
+
+
+The base text for this edition has been provided by Digital Dante,
+a project sponsored by Columbia University's Institute for Learning
+Technologies.  Specific thanks goes to Jennifer Hogan (Project
+Editor/Director), Tanya Larkin (Assistant to Editor), Robert W. Cole
+(Proofreader/Assistant Editor), and Jennifer Cook (Proofreader).
+
+The Digital Dante Project is a digital 'study space' for Dante studies and
+scholarship.  The project is multi-faceted and fluid by nature of the Web.
+Digital Dante attempts to organize the information most significant for
+students first engaging with Dante and scholars researching Dante.  The
+digital of Digital Dante incurs a new challenge to the student, the
+scholar, and teacher, perusing the Web: to become proficient in the new
+tools, e.g., Search, the Discussion Group, well enough to look beyond the
+technology and delve into the content.  For more information and access to
+the project, please visit its web site at:
+http://www.ilt.columbia.edu/projects/dante/
+
+For this Project Gutenberg edition the e-text was rechecked.  The editor
+greatly thanks Dian McCarthy for her assistance in proofreading the
+Paradiso.  Also deserving praise are Herbert Fann for programming the text
+editor "Desktop Tools/Edit" and the late August Dvorak for designing his
+keyboard layout.  Please refer to Project Gutenberg's e-text listings for
+other editions or translations of 'The Divine Comedy.'  Please refer to
+the end of this file for supplemental materials.
+
+Dennis McCarthy, July 1997
+imprimatur@juno.com
+
+
+
+
+CONTENTS
+
+
+Inferno
+
+     I. The Dark Forest.  The Hill of Difficulty.  The Panther,
+        the Lion, and the Wolf.  Virgil.
+    II. The Descent.  Dante's Protest and Virgil's Appeal.
+        The Intercession of the Three Ladies Benedight.
+   III. The Gate of Hell.  The Inefficient or Indifferent.
+        Pope Celestine V.  The Shores of Acheron.  Charon.
+        The Earthquake and the Swoon.
+    IV. The First Circle, Limbo: Virtuous Pagans and the Unbaptized.
+        The Four Poets, Homer, Horace, Ovid, and Lucan.  The Noble
+        Castle of Philosophy.
+     V. The Second Circle: The Wanton.  Minos.  The Infernal Hurricane.
+        Francesca da Rimini.
+    VI. The Third Circle: The Gluttonous.  Cerberus.  The Eternal Rain.
+        Ciacco.  Florence.
+   VII. The Fourth Circle: The Avaricious and the Prodigal.
+        Plutus.  Fortune and her Wheel.  The Fifth Circle:
+        The Irascible and the Sullen.  Styx.
+  VIII. Phlegyas.  Philippo Argenti.  The Gate of the City of Dis.
+    IX. The Furies and Medusa.  The Angel.  The City of Dis.
+        The Sixth Circle: Heresiarchs.
+     X. Farinata and Cavalcante de' Cavalcanti.  Discourse on the
+        Knowledge of the Damned.
+    XI. The Broken Rocks.  Pope Anastasius.  General Description of
+        the Inferno and its Divisions.
+   XII. The Minotaur.  The Seventh Circle: The Violent.
+        The River Phlegethon.  The Violent against their Neighbours.
+        The Centaurs.  Tyrants.
+  XIII. The Wood of Thorns.  The Harpies.  The Violent
+        against themselves.  Suicides.  Pier della Vigna.
+        Lano and Jacopo da Sant' Andrea.
+   XIV. The Sand Waste and the Rain of Fire.  The Violent against God.
+        Capaneus.  The Statue of Time, and the Four Infernal Rivers.
+    XV. The Violent against Nature.  Brunetto Latini.
+   XVI. Guidoguerra, Aldobrandi, and Rusticucci.  Cataract of
+        the River of Blood.
+  XVII. Geryon.  The Violent against Art.  Usurers.  Descent into
+        the Abyss of Malebolge.
+ XVIII. The Eighth Circle, Malebolge: The Fraudulent and
+        the Malicious.  The First Bolgia: Seducers and Panders.
+        Venedico Caccianimico.  Jason.  The Second Bolgia:
+        Flatterers.  Allessio Interminelli.  Thais.
+   XIX. The Third Bolgia: Simoniacs.  Pope Nicholas III.
+        Dante's Reproof of corrupt Prelates.
+    XX. The Fourth Bolgia: Soothsayers.  Amphiaraus, Tiresias, Aruns,
+        Manto, Eryphylus, Michael Scott, Guido Bonatti, and Asdente.
+        Virgil reproaches Dante's Pity.  Mantua's Foundation.
+   XXI. The Fifth Bolgia: Peculators.  The Elder of Santa Zita.
+        Malacoda and other Devils.
+  XXII. Ciampolo, Friar Gomita, and Michael Zanche.
+        The Malabranche quarrel.
+ XXIII. Escape from the Malabranche.  The Sixth Bolgia: Hypocrites.
+        Catalano and Loderingo.  Caiaphas.
+  XXIV. The Seventh Bolgia: Thieves.  Vanni Fucci.  Serpents.
+   XXV. Vanni Fucci's Punishment.  Agnello Brunelleschi,
+        Buoso degli Abati, Puccio Sciancato, Cianfa de' Donati,
+        and Guercio Cavalcanti.
+  XXVI. The Eighth Bolgia: Evil Counsellors.  Ulysses and Diomed.
+        Ulysses' Last Voyage.
+ XXVII. Guido da Montefeltro.  His deception by Pope Boniface VIII.
+XXVIII. The Ninth Bolgia: Schismatics.  Mahomet and Ali.
+        Pier da 
+
+=== MIDDLE ===
+d together at the crest;
+
+And the right-hand one seemed 'twixt white and yellow;
+  The left was such to look upon as those
+  Who come from where the Nile falls valley-ward.
+
+Underneath each came forth two mighty wings,
+  Such as befitting were so great a bird;
+  Sails of the sea I never saw so large.
+
+ No feathers had they, but as of a bat
+  Their fashion was; and he was waving them,
+  So that three winds proceeded forth therefrom.
+
+Thereby Cocytus wholly was congealed.
+  With six eyes did he weep, and down three chins
+  Trickled the tear-drops and the bloody drivel.
+
+At every mouth he with his teeth was crunching
+  A sinner, in the manner of a brake,
+  So that he three of them tormented thus.
+
+To him in front the biting was as naught
+  Unto the clawing, for sometimes the spine
+  Utterly stripped of all the skin remained.
+
+"That soul up there which has the greatest pain,"
+  The Master said, "is Judas Iscariot;
+  With head inside, he plies his legs without.
+
+Of the two others, who head downward are,
+  The one who hangs from the black jowl is Brutus;
+  See how he writhes himself, and speaks no word.
+
+And the other, who so stalwart seems, is Cassius.
+  But night is reascending, and 'tis time
+  That we depart, for we have seen the whole."
+
+As seemed him good, I clasped him round the neck,
+  And he the vantage seized of time and place,
+  And when the wings were opened wide apart,
+
+He laid fast hold upon the shaggy sides;
+  From fell to fell descended downward then
+  Between the thick hair and the frozen crust.
+
+When we were come to where the thigh revolves
+  Exactly on the thickness of the haunch,
+  The Guide, with labour and with hard-drawn breath,
+
+Turned round his head where he had had his legs,
+  And grappled to the hair, as one who mounts,
+  So that to Hell I thought we were returning.
+
+"Keep fast thy hold, for by such stairs as these,"
+  The Master said, panting as one fatigued,
+  "Must we perforce depart from so much evil."
+
+Then through the opening of a rock he issued,
+  And down upon the margin seated me;
+  Then tow'rds me he outstretched his wary step.
+
+I lifted up mine eyes and thought to see
+  Lucifer in the same way I had left him;
+  And I beheld him upward hold his legs.
+
+And if I then became disquieted,
+  Let stolid people think who do not see
+  What the point is beyond which I had passed.
+
+"Rise up," the Master said, "upon thy feet;
+  The way is long, and difficult the road,
+  And now the sun to middle-tierce returns."
+
+It was not any palace corridor
+  There where we were, but dungeon natural,
+  With floor uneven and unease of light.
+
+"Ere from the abyss I tear myself away,
+  My Master," said I when I had arisen,
+  "To draw me from an error speak a little;
+
+Where is the ice? and how is this one fixed
+  Thus upside down? and how in such short time
+  From eve to morn has the sun made his transit?"
+
+And he to me: "Thou still imaginest
+  Thou art beyond the centre, where I grasped
+  The hair of the fell worm, who mines the world.
+
+That sid
