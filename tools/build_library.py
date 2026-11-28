@@ -909,7 +909,7 @@ def gutenberg():
             if raw is None:
                 log(f'  - {author} / #{bid}: could not download')
                 continue
-            if not author_ok(raw, author):
+            if not gid and not author_ok(raw, author):
                 log(f'  - {author} / #{bid}: rejected, different author')
                 continue
             text = strip_gutenberg(raw)
