@@ -11,7 +11,7 @@ The text comes from the rendered page (action=parse), so poems that are
 transcluded from scanned pages are included. Footnotes, page numbers, line
 numbers and edit links are removed; nothing else is changed.
 """
-import argparse, html, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
+import argparse, html, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from html.parser import HTMLParser
 
 OUT = 'sources/wikisource'
@@ -62,7 +62,7 @@ AUTHORS = [
 SKIP_CLASS = re.compile(r'(pagenum|pagenumber|page-?num|seitenzahl|reference|noprint|editsection|ws-noexport|linenum|zeilennummer|verszahl|lineno|mw-cite|sisitem|ws-summary|navbox|metadata|textdaten|header|footer|toc)', re.I)
 
 
-def get_json(api, params, tries=3):
+def get_json(api, params, tries=5):
     url = api + '?' + urllib.parse.urlencode(dict(params, format='json', formatversion=2, maxlag=5))
     last = None
     for i in range(tries):
@@ -73,6 +73,9 @@ def get_json(api, params, tries=3):
                 time.sleep(5)
                 continue
             return d
+        except urllib.error.HTTPError as e:
+            last = e
+            time.sleep((30 if e.code == 429 else 3) * (i + 1))
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(3 * (i + 1))
@@ -360,7 +363,7 @@ def crawl(author, lang, starts, cap, mode):
             if depth < 2 and lang != 'de' and not (mode == 'poems' and poems_found(ex)):
                 others = [l for l in links if not l.startswith(page + '/')][:250]
                 queue += [(l, depth + 1, False) for l in others]
-        time.sleep(0.15)
+        time.sleep(0.5)
     print(f'  {author}: {fetched} pages read, {len(items)} texts in {time.time() - t0:.0f}s', flush=True)
     return items
 
