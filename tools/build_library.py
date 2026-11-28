@@ -735,16 +735,23 @@ def split_aphorisms(text, author, work, src, lang, cat, kind, roman=False):
     num_start = re.compile(r'^\s*(\d{1,4}|[IVXLC]{1,7})\.(?:\s+|\s*—\s*)(\S.*)$' if roman else r'^\s*(\d{1,4})\.\s+(\S.*)$')
     if roman:
         # translations: drop the translator's bracketed notes
-        out, depth = [], 0
+        out, held = [], None
         for l in lines:
             st = l.strip()
-            if depth == 0 and st.startswith('['):
-                depth = 1
-            if depth == 0:
-                out.append(l)
-            if depth and st.endswith(']'):
-                depth = 0
-                out.append('')
+            if held is None and st.startswith('['):
+                held = []
+            if held is not None:
+                held.append(l)
+                if st.endswith(']'):
+                    held = None
+                    out.append('')
+                elif len(held) > 12:        # not a note after all
+                    out += held
+                    held = None
+                continue
+            out.append(l)
+        if held:
+            out += held
         lines = out
     units, cur, n_cur, last, section, pending_head = [], [], None, 0, '', ''
     for idx, l in enumerate(lines):
@@ -1164,7 +1171,7 @@ def wikisource(langs):
         for it in data['items']:
             page = it['page']
             sn = fold(author.split()[-1])
-            works_only = lang != 'de' or re.search(r'\([^)]*' + re.escape(sn), fold(page)) or COLLECTION.match(page.split('/')[0])
+            works_only = lang != 'de' or it.get('cat') or re.search(r'\([^)]*' + re.escape(sn), fold(page)) or COLLECTION.match(page.split('/')[0])
             if not works_only or NOT_WORKS.search(page):
                 DROPPED.append(f'{author} | {page} | {it["title"][:50]} | not a page of the author\'s own works | ')
                 continue

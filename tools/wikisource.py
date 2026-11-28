@@ -279,6 +279,9 @@ def poems_found(ex):
     return any(ev[0] == 'poem' for ev in ex.events)
 
 
+FROM_CAT = set()
+
+
 def crawl(author, lang, starts, cap, mode):
     api = f'https://{lang.split("-")[0]}.wikisource.org/w/api.php'
     seen, queue, items = set(), [], []
@@ -301,6 +304,7 @@ def crawl(author, lang, starts, cap, mode):
                         cats.append(m['title'])
                     elif m['ns'] == 0:
                         queue.append((m['title'], 1, False))
+                        FROM_CAT.add(m['title'])
                 cont = d.get('continue') or {}
                 if not cont:
                     break
@@ -350,7 +354,7 @@ def crawl(author, lang, starts, cap, mode):
             poems, ex = poems_from(h, page)
             if ok:
                 for po in poems:
-                    items.append({'page': page, 'revid': p.get('revid'), 'title': po['title'], 'lines': po['lines']})
+                    items.append({'page': page, 'revid': p.get('revid'), 'title': po['title'], 'lines': po['lines'], 'cat': page in FROM_CAT or parent_ok})
         else:
             paras, ex = prose_from(h, page)
             if ok and len(paras) >= 1 and '/' in page:
