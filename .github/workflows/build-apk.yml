@@ -2,9 +2,13 @@ name: Build APK
 on:
   push:
     branches: [main]
+    paths-ignore: ['library/**', 'tools/build_library.py', '.github/workflows/build-library.yml', 'README.md']
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: apk
+  cancel-in-progress: true
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -19,6 +23,10 @@ jobs:
           java-version: 21
       - run: npm install
       - run: npx cap add android
+      - name: Fixed signing key and version ${{ github.run_number }}
+        run: |
+          python3 tools/patch_android.py ${{ github.run_number }}
+          mkdir -p ~/.android && cp signing/debug.keystore ~/.android/debug.keystore
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: android
@@ -33,4 +41,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest stanza.apk --title "Stanza APK" --notes "Built from ${{ github.sha }}"
+          gh release create latest stanza.apk --title "Stanza build ${{ github.run_number }}" --notes "build: ${{ github.run_number }}"

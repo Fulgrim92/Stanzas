@@ -1,0 +1,30 @@
+name: Build library
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/**']
+permissions:
+  contents: write
+concurrency:
+  group: library
+  cancel-in-progress: false
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/build_library.py
+      - name: Commit library
+        run: |
+          git config user.name "stanza-library-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add library
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update library ($(jq -r .total library/index.json) passages)"
+          git pull --rebase origin main
+          git push origin HEAD:main
