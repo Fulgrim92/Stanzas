@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12151C">
+<title>Stanza</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12151C;--bone:#ECE6D8;--mute:#9AA0AE;--brass:#D9B26A;--line:#232833;--edge:#343B49;--serif:'Cormorant Garamond','Iowan Old Style','Noto Serif',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--bone);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.pill{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:transparent;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill.on{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.pill.brass{border-color:var(--brass);color:var(--brass);font-weight:600}
+.pill.solid{background:var(--brass);color:var(--ink);border:0;font-weight:600;justify-content:center}
+header{flex:none;height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.word{font-family:var(--serif);font-size:28px;font-weight:600}
+.chips{flex:none;display:flex;gap:8px;padding:6px 20px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar,.feed::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.show{display:flex}
+.feed{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.card{position:relative;overflow:hidden;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:28px 28px 20px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.card>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.card>div{position:relative}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.meta .cat{color:var(--brass)}.meta .kind{color:var(--mute);text-align:right}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:20px 0}
+.text{font-family:var(--serif);font-weight:500}
+.text div,.tr div{padding-left:18px;text-indent:-18px;min-height:.6em}
+.text.ph{color:var(--mute);font-style:italic}
+.trbox{border-top:1px solid var(--edge);padding-top:14px}
+.trnote{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.tr{font-family:var(--serif);font-style:italic;font-size:17px;line-height:24px;color:#C9C4B8}
+.author{font-size:15px;font-weight:600}.source{font-size:13px;line-height:18px;color:var(--mute);margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+nav{flex:none;height:64px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav button{background:none;border:0;font-size:13px;font-weight:600;color:var(--mute)}
+nav button.on{color:var(--brass)}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:20px;scrollbar-width:none}
+h1{margin:0 0 4px;font-family:var(--serif);font-size:32px;font-weight:600}
+.sub{font-size:14px;line-height:20px;color:var(--mute)}
+.box{border:1px solid var(--edge);border-radius:20px;padding:18px;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+input[type=time],select,input[type=text]{height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--ink);padding:0 12px;font-size:16px;color-scheme:dark}
+.sw{width:56px;height:44px;border:0;background:none;padding:6px 0}
+.sw span{display:block;width:56px;height:32px;border-radius:16px;padding:3px;background:#6B7385}
+.sw span i{display:block;width:26px;height:26px;border-radius:13px;background:var(--ink);transition:margin .15s}
+.sw[aria-checked=true] span{background:var(--brass)}.sw[aria-checked=true] span i{margin-left:24px}
+.peek{background:#1B1F29;border-radius:14px;padding:14px;border:0;text-align:left;width:100%}
+.peek .t{font-family:var(--serif);font-size:20px;line-height:28px;margin:6px 0}
+.peek small{font-size:12px;color:var(--mute)}
+.arow{min-height:60px;padding:10px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.arow b{font-family:var(--serif);font-size:21px;font-weight:600;display:block}
+.arow small{font-size:12px;color:var(--mute)}
+.tag{flex:none;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);border:1px solid var(--brass);border-radius:12px;padding:4px 10px}
+.sheet{position:fixed;inset:0;background:#0A0C11;z-index:5;display:none;flex-direction:column;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.sheet.show{display:flex}
+.sheet h2{margin:0;font-size:16px;font-weight:600}
+.x{width:44px;height:44px;border-radius:22px;border:1px solid var(--edge);background:none;font-size:18px}
+textarea{flex:1;min-height:120px;width:100%;resize:none;border-radius:14px;border:1px solid var(--edge);background:var(--ink);padding:14px;font-family:var(--serif);font-size:18px;line-height:26px}
+label{font-size:13px;line-height:18px;color:var(--mute);display:flex;flex-direction:column;gap:6px}
+#storyImg{flex:1;min-height:0;object-fit:contain;border-radius:16px;align-self:center;max-width:100%}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bone);color:var(--ink);padding:10px 16px;border-radius:20px;font-size:14px;font-weight:500;display:none;z-index:9;max-width:86%;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="word">Stanza</div><button class="pill brass" id="shuffle">Surprise me</button></header>
+<main>
+<section class="view show" id="v-feed"><div class="chips" id="chips"></div><div class="feed" id="feed"></div></section>
+<section class="view" id="v-daily"><div class="scroll" id="daily"></div></section>
+<section class="view" id="v-library"><div class="scroll" id="library"></div></section>
+</main>
+<nav><button data-v="feed" class="on">Feed</button><button data-v="daily">Daily</button><button data-v="library">Library</button></nav>
+
+<div class="sheet" id="pasteSheet">
+<div class="row"><h2 id="pasteTitle">Add a passage</h2><button class="x" id="pasteClose" aria-label="Close">×</button></div>
+<div id="pasteFields" style="display:flex;flex-direction:column;gap:10px">
+<label>Author<input type="text" id="pAuthor"></label>
+<label>Work, section, year<input type="text" id="pSource"></label>
+<label>Category<select id="pCat"><option>Love</option><option>Nature</option><option>Philosophy</option></select></label>
+</div>
+<div id="pasteInfo" class="sub"></div>
+<label for="pasteBox">Type or paste the text from your own copy. Line breaks are kept as written. Stored only on this device.</label>
+<textarea id="pasteBox"></textarea>
+<div class="row"><button class="pill" id="pasteDelete">Remove</button><button class="pill solid" id="pasteSave" style="flex:1">Save passage</button></div>
+</div>
+
+<div class="sheet" id="storySheet">
+<div class="row"><h2>Share as story</h2><button class="x" id="storyClose" aria-label="Close">×</button></div>
+<img id="storyImg" alt="Story image preview">
+<button class="pill solid" id="storyShare">Share to Instagram Story</button>
+<div class="sub" id="storyHint" style="text-align:center"></div>
+</div>
+
+<div class="sheet" id="nightSheet" style="align-items:center;justify-content:center;text-align:center">
+<div class="word">Good night</div>
+<div class="sub" style="max-width:260px">That was twenty passages this evening. The library will still be here in the morning.</div>
+<button class="pill" id="nightClose">Keep reading</button>
+</div>
+<div id="toast"></div>
+
+<script>
+var LIB = [
+{ id: 'blake-sand', category: 'Nature', kind: 'Stanza', author: 'William Blake', source: 'Auguries of Innocence (c. 1803)', lines: ['To see a World in a Grain of Sand', 'And a Heaven in a Wild Flower,', 'Hold Infinity in the palm of your hand', 'And Eternity in an hour.'] },
+{ id: 'her-river', category: 'Philosophy', kind: 'Fragment', author: 'Heraclitus', source: 'Fragment B12 (Diels–Kranz)', lines: ['ποταμοῖσι τοῖσιν αὐτοῖσιν ἐμβαίνουσιν ἕτερα καὶ ἕτερα ὕδατα ἐπιρρεῖ.'], trNote: 'Plain translation', tr: ['Upon those who step into the same rivers, different and again different waters flow.'] },
+{ id: 'sh-116', category: 'Love', kind: 'Sonnet', author: 'William Shakespeare', source: 'Sonnet 116 (1609), Folger text', lines: ['Let me not to the marriage of true minds', 'Admit impediments. Love is not love', 'Which alters when it alteration finds', 'Or bends with the remover to remove.', 'O, no, it is an ever-fixèd mark', 'That looks on tempests and is never shaken;', 'It is the star to every wand’ring bark,', 'Whose worth’s unknown, although his height be taken.', 'Love’s not Time’s fool, though rosy lips and cheeks', 'Within his bending sickle’s compass come;', 'Love alters not with his brief hours and weeks,', 'But bears it out even to the edge of doom.', 'If this be error, and upon me proved,', 'I never writ, nor no man ever loved.'] },
+{ id: 'goe-nacht', category: 'Nature', kind: 'Gedicht', author: 'Johann Wolfgang von Goethe', source: 'Ein Gleiches (Wandrers Nachtlied II), 1780', lines: ['Über allen Gipfeln', 'Ist Ruh,', 'In allen Wipfeln', 'Spürest du', 'Kaum einen Hauch;', 'Die Vögelein schweigen im Walde.', 'Warte nur, balde', 'Ruhest du auch.'], trNote: 'Plain translation', tr: ['Over all the hilltops', 'is rest,', 'in all the treetops', 'you feel', 'hardly a breath;', 'the little birds are silent in the wood.', 'Only wait, soon', 'you too will rest.'] },
+{ id: 'nie-stern', category: 'Philosophy', kind: 'Zitat', author: 'Friedrich Nietzsche', source: 'Also sprach Zarathustra, Vorrede 5 (1883)', lines: ['Ich sage euch: man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können.'], trNote: 'Plain translation', tr: ['I say to you: one must still have chaos in oneself to be able to give birth to a dancing star.'] },
+{ id: 'blake-joy', category: 'Love', kind: 'Stanza', author: 'William Blake', source: 'Eternity (Notebook, c. 1793)', lines: ['He who binds to himself a joy', 'Does the winged life destroy;', 'But he who kisses the joy as it flies', 'Lives in eternity’s sun rise.'] },
+{ id: 'ww-heart', category: 'Nature', kind: 'Poem', author: 'William Wordsworth', source: 'My Heart Leaps Up (1802)', lines: ['My heart leaps up when I behold', 'A rainbow in the sky:', 'So was it when my life began;', 'So is it now I am a man;', 'So be it when I shall grow old,', 'Or let me die!', 'The Child is father of the Man;', 'And I could wish my days to be', 'Bound each to each by natural piety.'] },
+{ id: 'berg-change', category: 'Philosophy', kind: 'Quote', author: 'Henri Bergson', source: 'L’Évolution créatrice (1907)', lines: ['Pour un être conscient, exister consiste à changer, changer à se mûrir, se mûrir à se créer indéfiniment soi-même.'], trNote: 'Tr. Arthur Mitchell (1911)', tr: ['For a conscious being, to exist is to change, to change is to mature, to mature is to go on creating oneself endlessly.'] },
+{ id: 'goe-liebt', category: 'Love', kind: 'Zitat', author: 'Johann Wolfgang von Goethe', source: 'Egmont, Dritter Aufzug (1788)', lines: ['Glücklich allein', 'Ist die Seele, die liebt.'], trNote: 'Plain translation', tr: ['Happy alone', 'is the soul that loves.'] },
+{ id: 'sh-hamlet', category: 'Philosophy', kind: 'Lines', author: 'William Shakespeare', source: 'Hamlet, Act 1, Scene 5', lines: ['There are more things in heaven and earth, Horatio,', 'Than are dreamt of in your philosophy.'] },
+{ id: 'keats-urn', category: 'Philosophy', kind: 'Lines', author: 'John Keats', source: 'Ode on a Grecian Urn (1819)', lines: ['“Beauty is truth, truth beauty,”—that is all', 'Ye know on earth, and all ye need to know.'] },
+{ id: 'keats-end', category: 'Nature', kind: 'Lines', author: 'John Keats', source: 'Endymion, Book I (1818)', lines: ['A thing of beauty is a joy for ever:', 'Its loveliness increases; it will never', 'Pass into nothingness;'] },
+{ id: 'shelley-lp', category: 'Love', kind: 'Stanza', author: 'Percy Bysshe Shelley', source: 'Love’s Philosophy (1819)', lines: ['The fountains mingle with the river', 'And the rivers with the ocean,', 'The winds of heaven mix for ever', 'With a sweet emotion;', 'Nothing in the world is single;', 'All things by a law divine', 'In one spirit meet and mingle.', 'Why not I with thine?—'] },
+{ id: 'dickinson-hope', category: 'Philosophy', kind: 'Stanza', author: 'Emily Dickinson', source: '“Hope” is the thing with feathers (c. 1861)', lines: ['“Hope” is the thing with feathers –', 'That perches in the soul –', 'And sings the tune without the words –', 'And never stops – at all –'] },
+{ id: 'rilke-panther', category: 'Philosophy', kind: 'Strophe', author: 'Rainer Maria Rilke', source: 'Der Panther (1902/03; Neue Gedichte, 1907)', lines: ['Sein Blick ist vom Vorübergehn der Stäbe', 'so müd geworden, daß er nichts mehr hält.', 'Ihm ist, als ob es tausend Stäbe gäbe', 'und hinter tausend Stäben keine Welt.'], trNote: 'Plain translation', tr: ['His gaze, from the passing of the bars,', 'has grown so tired that it holds nothing more.', 'To him it is as if there were a thousand bars', 'and behind a thousand bars no world.'] },
+{ id: 'hoelderlin-patmos', category: 'Philosophy', kind: 'Verse', author: 'Friedrich Hölderlin', source: 'Patmos (1803)', lines: ['Wo aber Gefahr ist, wächst', 'Das Rettende auch.'], trNote: 'Plain translation', tr: ['But where danger is, there grows', 'also that which saves.'] },
+{ id: 'pascal-coeur', category: 'Love', kind: 'Pensée', author: 'Blaise Pascal', source: 'Pensées (1670)', lines: ['Le cœur a ses raisons que la raison ne connaît point.'], trNote: 'Plain translation', tr: ['The heart has its reasons, which reason does not know.'] },
+{ id: 'plato-apology', category: 'Philosophy', kind: 'Saying', author: 'Plato', source: 'Apology 38a, spoken by Socrates', lines: ['ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ.'], trNote: 'Plain translation', tr: ['The unexamined life is not worth living for a human being.'] },
+{ id: 'virgil-amor', category: 'Love', kind: 'Verse', author: 'Virgil', source: 'Eclogue X, line 69', lines: ['Omnia vincit Amor: et nos cedamus Amori.'], trNote: 'Plain translation', tr: ['Love conquers all: let us, too, yield to Love.'] },
+{ id: 'dante-amor', category: 'Love', kind: 'Verse', author: 'Dante Alighieri', source: 'Paradiso XXXIII, final line', lines: ['l’amor che move il sole e l’altre stelle.'], trNote: 'Plain translation', tr: ['the love that moves the sun and the other stars.'] },
+{ id: 'kant-himmel', category: 'Philosophy', kind: 'Zitat', author: 'Immanuel Kant', source: 'Kritik der praktischen Vernunft, Beschluß (1788)', lines: ['Zwei Dinge erfüllen das Gemüth mit immer neuer und zunehmender Bewunderung und Ehrfurcht, je öfter und anhaltender sich das Nachdenken damit beschäftigt: der bestirnte Himmel über mir und das moralische Gesetz in mir.'], trNote: 'Plain translation', tr: ['Two things fill the mind with ever new and increasing admiration and awe, the more often and steadily reflection occupies itself with them: the starry heaven above me and the moral law within me.'] },
+{ id: 'spinoza-rara', category: 'Philosophy', kind: 'Sentence', author: 'Baruch Spinoza', source: 'Ethica, final sentence (1677)', lines: ['Sed omnia praeclara tam difficilia, quam rara sunt.'], trNote: 'Plain translation', tr: ['But all excellent things are as difficult as they are rare.'] },
+{ id: 'wittgenstein-7', category: 'Philosophy', kind: 'Satz', author: 'Ludwig Wittgenstein', source: 'Tractatus Logico-Philosophicus, 7 (1921)', lines: ['Wovon man nicht sprechen kann, darüber muß man schweigen.'], trNote: 'Plain translation', tr: ['Whereof one cannot speak, thereof one must be silent.'] },
+{ id: 'thoreau-woods', category: 'Nature', kind: 'Prose', author: 'Henry David Thoreau', source: 'Walden (1854)', lines: ['I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.'] },
+{ id: 'whitman-myself', category: 'Philosophy', kind: 'Lines', author: 'Walt Whitman', source: 'Song of Myself (1855; text of 1881)', lines: ['I celebrate myself, and sing myself,', 'And what I assume you shall assume,', 'For every atom belonging to me as good belongs to you.'] },
+{ id: 'byron-beauty', category: 'Love', kind: 'Lines', author: 'Lord Byron', source: 'She Walks in Beauty (1814)', lines: ['She walks in beauty, like the night', 'Of cloudless climes and starry skies;', 'And all that’s best of dark and bright', 'Meet in her aspect and her eyes:'] },
+{ id: 'ebb-43', category: 'Love', kind: 'Sonnet opening', author: 'Elizabeth Barrett Browning', source: 'Sonnets from the Portuguese, 43 (1850)', lines: ['How do I love thee? Let me count the ways.', 'I love thee to the depth and breadth and height', 'My soul can reach, when feeling out of sight', 'For the ends of Being and ideal Grace.'] },
+{ id: 'hopkins-grandeur', category: 'Nature', kind: 'Lines', author: 'Gerard Manley Hopkins', source: 'God’s Grandeur (written 1877, published 1918)', lines: ['The world is charged with the grandeur of God.', 'It will flame out, like shining from shook foil;'] },
+{ id: 'basho-frog', category: 'Nature', kind: 'Haiku', author: 'Matsuo Bashō', source: 'Hokku (1686)', lines: ['古池や', '蛙飛びこむ', '水の音'], trNote: 'Plain translation', tr: ['An old pond —', 'a frog leaps in,', 'the sound of water.'] },
+{ id: 'laozi-dao', category: 'Philosophy', kind: 'Opening', author: 'Laozi', source: 'Daodejing, chapter 1', lines: ['道可道，非常道。', '名可名，非常名。'], trNote: 'Plain translation', tr: ['The way that can be spoken is not the constant way.', 'The name that can be named is not the constant name.'] },
+{ id: 'heine-mai', category: 'Love', kind: 'Strophe', author: 'Heinrich Heine', source: 'Lyrisches Intermezzo I (1823)', lines: ['Im wunderschönen Monat Mai,', 'Als alle Knospen sprangen,', 'Da ist in meinem Herzen', 'Die Liebe aufgegangen.'], trNote: 'Plain translation', tr: ['In the wondrous month of May,', 'when all the buds were bursting,', 'then in my heart', 'love rose up.'] },
+{ id: 'eichendorff-mond', category: 'Nature', kind: 'Strophe', author: 'Joseph von Eichendorff', source: 'Mondnacht (1837)', lines: ['Es war, als hätt’ der Himmel', 'Die Erde still geküßt,', 'Daß sie im Blütenschimmer', 'Von ihm nun träumen müßt’.'], trNote: 'Plain translation', tr: ['It was as if the sky', 'had quietly kissed the earth,', 'so that in the shimmer of blossom', 'she must now dream of him.'] },
+{ id: 'yeats-dreams', category: 'Love', kind: 'Lines', author: 'W. B. Yeats', source: 'Aedh Wishes for the Cloths of Heaven (1899)', lines: ['I have spread my dreams under your feet;', 'Tread softly because you tread on my dreams.'] },
+{ id: 'donne-island', category: 'Philosophy', kind: 'Prose', author: 'John Donne', source: 'Devotions upon Emergent Occasions, XVII (1624), modern spelling', lines: ['No man is an island, entire of itself; every man is a piece of the continent, a part of the main; …'] },
+{ id: 'tennyson-loved', category: 'Love', kind: 'Lines', author: 'Alfred, Lord Tennyson', source: 'In Memoriam A. H. H., XXVII (1850)', lines: ['’Tis better to have loved and lost', 'Than never to have loved at all.'] },
+{ id: 'whitehead-plato', category: 'Philosophy', kind: 'Quote', author: 'Alfred North Whitehead', source: 'Process and Reality (1929)', lines: ['The safest general characterization of the European philosophical tradition is that it consists of a series of footnotes to Plato.'] },
+{ id: 'kierkegaard-liv', category: 'Philosophy', kind: 'Journal', author: 'Søren Kierkegaard', source: 'Journalen JJ:167 (1843)', lines: ['Det er ganske sandt, hvad Philosophien siger, at Livet maa forstaaes baglænds. Men derover glemmer man den anden Sætning, at det maa leves forlænds.'], trNote: 'Plain translation', tr: ['It is quite true what philosophy says, that life must be understood backwards. But in this one forgets the other proposition, that it must be lived forwards.'] },
+{ id: 'scheler', category: 'Love', kind: 'Satz', author: 'Max Scheler', source: 'Ordo Amoris (written 1914–16), Gesammelte Werke 10, p. 356', lines: ['Der Mensch ist, ehe er ein ens cogitans ist oder ein ens volens, ein ens amans.'], trNote: 'Plain translation', tr: ['Man is, before he is a thinking being or a willing being, a loving being.'] },
+{ id: 'schroedinger-life', category: 'Nature', kind: 'Add your own text', author: 'Erwin Schrödinger', source: 'What Is Life? (1944), Epilogue: On Determinism and Free Will', needsText: true, lines: ['[Paste from your copy: the closing reflection on the self and consciousness.]'] },
+{ id: 'schroedinger-mind', category: 'Philosophy', kind: 'Add your own text', author: 'Erwin Schrödinger', source: 'Mind and Matter (1958), ch. 4: The Arithmetical Paradox: The Oneness of Mind', needsText: true, lines: ['[Paste from your copy: the passage on the oneness of mind.]'] },
+{ id: 'eliot-bn', category: 'Philosophy', kind: 'Long read · add your own text', author: 'T. S. Eliot', source: 'Four Quartets: Burnt Norton, part I, opening lines', needsText: true, lines: ['[Paste from your copy: the opening meditation on time present and time past.]'] },
+{ id: 'eliot-lg', category: 'Philosophy', kind: 'Long read · add your own text', author: 'T. S. Eliot', source: 'Four Quartets: Little Gidding, part V, closing lines', needsText: true, lines: ['[Paste from your copy: the close, on exploring and arriving where we started.]'] },
+{ id: 'mcg', category: 'Philosophy', kind: 'Add your own text', author: 'Iain McGilchrist', source: 'The Master and His Emissary (2009), Introduction', needsText: true, lines: ['[Paste from your copy: the parable of the master and his emissary.]'] }
+];
+var PILLARS = ['William Shakespeare','Johann Wolfgang von Goethe','William Blake','William Wordsworth','Heraclitus','Friedrich Nietzsche','Henri Bergson','T. S. Eliot','Iain McGilchrist'];
+var CATS = ['All','Love','Nature','Philosophy','Saved'];
+function load(k, d){ try { var v = JSON.parse(localStorage.getItem('stanza-' + k)); return v == null ? d : v; } catch (e) { return d; } }
+function store(k, v){ try { localStorage.setItem('stanza-' + k, JSON.stringify(v)); } catch (e) {} }
+var S = { cat: 'All', author: null, order: null, saved: load('saved', {}), custom: load('custom', {}), added: load('added', []), tr: {},
+  set: load('settings', { morningOn: true, morning: '07:00', mCat: 'Nature', eveningOn: true, evening: '22:00', eCat: 'Philosophy', limit: true }) };
+var seen = {}, nightShown = false;
+function $(id){ return document.getElementById(id); }
+function esc(t){ return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function toast(t){ var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 2600); }
+function all(){
+  return LIB.concat(S.added).map(function (q) {
+    var c = S.custom[q.id];
+    if (q.needsText && c && c.length) return Object.assign({}, q, { lines: c, filled: true, kind: q.kind.indexOf('Long read') === 0 ? 'Long read' : 'Passage' });
+    return q;
+  });
+}
+function byId(id){ return all().filter(function (q) { return q.id === id; })[0]; }
+function readable(q){ return !q.needsText || q.filled; }
+function art(cat){
+  if (cat === 'Nature') return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMidYMax slice"><circle cx="300" cy="120" r="34" fill="#1A1F2A"/><path d="M0 470C70 420 130 440 200 400C270 360 330 410 390 380L390 664L0 664Z" fill="#161A23"/><path d="M0 540C60 500 140 530 210 490C280 455 340 500 390 470L390 664L0 664Z" fill="#191E28"/><path d="M0 610C80 570 150 600 230 570C300 545 350 580 390 560L390 664L0 664Z" fill="#1C222D"/></svg>';
+  if (cat === 'Love') return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#222836" stroke-width="1.5"><circle cx="150" cy="330" r="190" fill="#151922"/><circle cx="260" cy="330" r="190"/><circle cx="150" cy="330" r="190"/></svg>';
+  var r = ''; [60,130,210,300,400,510].forEach(function (x) { r += '<circle cx="320" cy="560" r="' + x + '"/>'; });
+  return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMaxYMax slice" fill="none" stroke="#212734" stroke-width="1.5">' + r + '</svg>';
+}
+function size(q, withTr){
+  var n = q.lines.length, chars = q.lines.join(' ').length;
+  var fs = n > 18 ? 15 : n > 14 ? 16 : n > 10 ? 17 : n > 5 ? 20 : chars > 100 ? 24 : 27;
+  if (chars > 420) fs = Math.min(fs, 18);
+  if (chars > 180 && n <= 5) fs = withTr ? 19 : 22;
+  if (withTr && n > 5) fs = Math.min(fs, 18);
+  return fs;
+}
+function lines(a){ return a.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join(''); }
+function visible(){
+  var list = all();
+  if (S.order) { var m = {}; list.forEach(function (q) { m[q.id] = q; }); var o = S.order.map(function (id) { return m[id]; }).filter(Boolean); list.forEach(function (q) { if (S.order.indexOf(q.id) < 0) o.push(q); }); list = o; }
+  return list.filter(function (q) {
+    if (S.author) return q.author === S.author;
+    if (S.cat === 'Saved') return S.saved[q.id];
+    return S.cat === 'All' || q.category === S.cat;
+  });
+}
+function renderChips(){
+  var h = CATS.map(function (c) { return '<button class="pill' + (!S.author && S.cat === c ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>'; }).join('');
+  if (S.author) h = '<button class="pill on" data-cat="All">' + esc(S.author) + ' ×</button>' + h;
+  $('chips').innerHTML = h;
+}
+function renderFeed(keep){
+  var feed = $('feed'), top = feed.scrollTop, list = visible();
+  feed.innerHTML = list.map(function (q) {
+    var showTr = q.tr && S.tr[q.id], ph = q.needsText && !q.filled, fs = ph ? 20 : size(q, showTr);
+    return '<article class="card" data-id="' + q.id + '">' + art(q.category) +
+      '<div class="meta"><span class="cat">' + esc(q.category) + '</span><span class="kind">' + esc(q.kind) + '</span></div>' +
+      '<div class="body"><div class="text' + (ph ? ' ph' : '') + '" style="font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.5) + 'px">' + lines(q.lines) + '</div>' +
+      (showTr ? '<div class="trbox"><div class="trnote">' + esc(q.trNote) + '</div><div class="tr">' + lines(q.tr) + '</div></div>' : '') +
+      '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source) + '</div></div></div>' +
+      '<div class="acts">' +
+      (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
+      (q.tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : '') +
+      (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
+      '</div></article>';
+  }).join('') || '<div class="card"><div class="body"><div class="sub">Nothing here yet. Save passages from the feed and they collect in this list.</div></div></div>';
+  feed.scrollTop = keep ? top : 0;
+  watch();
+}
+var io;
+function watch(){
+  if (!('IntersectionObserver' in window)) return;
+  if (io) io.disconnect();
+  io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      seen[e.target.dataset.id] = 1;
+      var now = new Date(), hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+      var night = hm >= S.set.evening || now.getHours() < 4;
+      if (S.set.limit && night && !nightShown && Object.keys(seen).length >= 20) { nightShown = true; $('nightSheet').classList.add('show'); }
+    });
+  }, { root: $('feed'), threshold: 0.6 });
+  Array.prototype.forEach.call(document.querySelectorAll('.card[data-id]'), function (c) { io.observe(c); });
+}
+function shuffle(){
+  var ids = all().map(function (q) { return q.id; });
+  for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+  S.order = ids; show('feed'); renderFeed();
+}
+function show(v){
+  ['feed','daily','library'].forEach(function (n) { $('v-' + n).classList.toggle('show', n === v); });
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
+  if (v === 'daily') renderDaily();
+  if (v === 'library') renderLibrary();
+}
+function jump(id){ S.cat = 'All'; S.author = null; renderChips(); show('feed'); renderFeed(); var el = document.querySelector('.card[data-id="' + id + '"]'); if (el) el.scrollIntoView(); }
+
+/* Daily */
+function pick(cat, date, salt){
+  var pool = all().filter(function (q) { return readable(q) && (cat === 'Any' || q.category === cat); });
+  if (!pool.length) pool = all().filter(readable);
+  var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  var n = Math.floor(d.getTime() / 86400000) * 7 + salt;
+  return pool[((n % pool.length) + pool.length) % pool.length];
+}
+function catSel(id, val){ return '<select id="' + id + '" aria-label="Category">' + ['Any','Love','Nature','Philosophy'].map(function (c) { return '<option' + (c === val ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>'; }
+function renderDaily(){
+  var st = S.set, today = new Date(), m = pick(st.mCat, today, 1), e = pick(st.eCat, today, 4);
+  function box(label, key, q, catId, cat){
+    return '<div class="box"><div class="row"><div><div class="eyebrow">' + label + '</div></div><button class="sw" role="switch" aria-label="' + label + ' passage" aria-checked="' + !!st[key + 'On'] + '" data-sw="' + key + 'On"><span><i></i></span></button></div>' +
+      '<div class="row"><input type="time" aria-label="' + label + ' time" data-time="' + key + '" value="' + st[key] + '">' + catSel(catId, cat) + '</div>' +
+      '<button class="peek" data-jump="' + q.id + '"><small>' + (key === 'morning' ? 'Start the day' : 'Wind down') + '</small><div class="t">' + lines(q.lines.slice(0, 3)) + '</div><small>' + esc(q.author) + '</small></button></div>';
+  }
+  $('daily').innerHTML = '<h1>Daily rhythm</h1><div class="sub">One passage to open the day, one to close it.</div>' +
+    box('Morning', 'morning', m, 'mCat', st.mCat) + box('Evening', 'evening', e, 'eCat', st.eCat) +
+    '<div class="box"><div class="row"><div class="sub">After 20 passages at night, the feed ends on a goodnight card.</div><button class="sw" role="switch" aria-label="Evening limit" aria-checked="' + !!st.limit + '" data-sw="limit"><span><i></i></span></button></div></div>' +
+    '<div class="sub" style="margin-top:16px" id="notifNote">' + (plugin('LocalNotifications') ? 'Reminders are scheduled on this phone for the next 14 days and refresh each time you open the app.' : 'Phone reminders work in the installed Android app. Here in the browser, today’s two passages are shown above.') + '</div>';
+}
+function plugin(n){ return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins[n] : null; }
+function schedule(){
+  var LN = plugin('LocalNotifications'); if (!LN) return;
+  LN.requestPermissions().then(function (p) {
+    if (p.display !== 'granted') return;
+    var ids = []; for (var i = 1; i <= 28; i++) ids.push({ id: i });
+    return LN.cancel({ notifications: ids }).catch(function () {}).then(function () {
+      var out = [], now = new Date();
+      for (var d = 0; d < 14; d++) {
+        [['morning', S.set.mCat, 1, 'Start the day'], ['evening', S.set.eCat, 4, 'Wind down']].forEach(function (k, idx) {
+          if (!S.set[k[0] + 'On']) return;
+          var hm = S.set[k[0]].split(':'), at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, +hm[0], +hm[1], 0);
+          if (at <= now) return;
+          var q = pick(k[1], at, k[2]);
+          out.push({ id: d * 2 + idx + 1, title: k[3] + ' · ' + q.author, body: q.lines.slice(0, 4).join('\n'), schedule: { at: at, allowWhileIdle: true } });
+        });
+      }
+      if (out.length) return LN.schedule({ notifications: out });
+    });
+  }).catch(function () {});
+}
+function saveSet(){ store('settings', S.set); schedule(); }
+
+/* Library */
+function renderLibrary(){
+  var m = {}; all().forEach(function (q) { (m[q.author] = m[q.author] || []).push(q); });
+  var names = Object.keys(m).sort(function (a, b) { return a.split(' ').pop().localeCompare(b.split(' ').pop()); });
+  $('library').innerHTML = '<h1>Library of truth</h1><div class="sub">' + names.length + ' authors, ' + all().length + ' passages, every text in its original words.</div>' +
+    '<button class="pill brass" id="addPassage" style="margin:14px 0 6px">Add passage</button>' +
+    names.map(function (n) {
+      var cats = {}; m[n].forEach(function (q) { cats[q.category] = 1; });
+      var open = m[n].filter(function (q) { return q.needsText && !q.filled; }).length;
+      return '<button class="arow" data-author="' + esc(n) + '"><span><b>' + esc(n) + '</b><small>' + m[n].length + (m[n].length > 1 ? ' passages · ' : ' passage · ') + Object.keys(cats).join(' · ') + (open ? ' · ' + open + ' to add' : '') + '</small></span>' + (PILLARS.indexOf(n) >= 0 ? '<span class="tag">Pillar</span>' : '') + '</button>';
+    }).join('');
+}
+
+/* Paste / add */
+var pasteId = null;
+function openPaste(id){
+  pasteId = id; var q = id ? byId(id) : null, own = !q || q.mine;
+  $('pasteFields').style.display = own ? 'flex' : 'none';
+  $('pasteTitle').textContent = q ? 'Add the passage' : 'Add a passage';
+  $('pasteInfo').textContent = own ? '' : q.author + ' · ' + q.source;
+  $('pAuthor').value = q && q.mine ? q.author : ''; $('pSource').value = q && q.mine ? q.source : ''; $('pCat').value = q && q.mine ? q.category : 'Philosophy';
+  $('pasteBox').value = q && (q.filled || q.mine) ? q.lines.join('\n') : '';
+  $('pasteDelete').style.display = q && (q.filled || q.mine) ? '' : 'none';
+  $('pasteSheet').classList.add('show');
+}
+function cleanLines(t){ var l = t.replace(/\r/g, '').split('\n').map(function (x) { return x.replace(/\s+$/, ''); }); while (l.length && !l[0].trim()) l.shift(); while (l.length && !l[l.length - 1].trim()) l.pop(); return l; }
+function savePaste(del){
+  var l = del ? [] : cleanLines($('pasteBox').value), q = pasteId ? byId(pasteId) : null;
+  if (q && !q.mine) { if (l.length) S.custom[q.id] = l; else delete S.custom[q.id]; store('custom', S.custom); }
+  else {
+    if (q) S.added = S.added.filter(function (a) { return a.id !== q.id; });
+    if (l.length) {
+      if (!$('pAuthor').value.trim()) { toast('Add the author first'); return; }
+      S.added.push({ id: q ? q.id : 'mine-' + Date.now(), mine: true, category: $('pCat').value, kind: l.length > 10 ? 'Long read' : 'Passage', author: $('pAuthor').value.trim(), source: $('pSource').value.trim(), lines: l });
+    }
+    store('added', S.added);
+  }
+  $('pasteSheet').classList.remove('show'); renderFeed(true); renderLibrary(); schedule();
+}
+
+/* Story image */
+var storyBlob = null, storyQ = null;
+function wrap(ctx, text, max){ var words = text.split(' '), out = [], cur = ''; words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > max && cur) { out.push(cur); cur = w; } else cur = t; }); out.push(cur); return out; }
+function drawStory(q){
+  var c = document.createElement('canvas'); c.width = 1080; c.height = 1920; var x = c.getContext('2d');
+  x.fillStyle = '#12151C'; x.fillRect(0, 0, 1080, 1920);
+  if (q.category === 'Nature') {
+    x.fillStyle = '#1A1F2A'; x.beginPath(); x.arc(830, 360, 96, 0, 7); x.fill();
+    [[1340, '#161A23'], [1540, '#191E28'], [1740, '#1C222D']].forEach(function (h, i) { x.fillStyle = h[1]; x.beginPath(); x.moveTo(0, h[0]); x.bezierCurveTo(300, h[0] - 180 + i * 30, 620, h[0] + 40, 1080, h[0] - 150); x.lineTo(1080, 1920); x.lineTo(0, 1920); x.fill(); });
+  } else if (q.category === 'Love') {
+    x.fillStyle = '#151922'; x.beginPath(); x.arc(400, 960, 520, 0, 7); x.fill();
+    x.strokeStyle = '#222836'; x.lineWidth = 4; [400, 700].forEach(function (cx) { x.beginPath(); x.arc(cx, 960, 520, 0, 7); x.stroke(); });
+  } else { x.strokeStyle = '#212734'; x.lineWidth = 4; [160, 360, 580, 830, 1110, 1420].forEach(function (r) { x.beginPath(); x.arc(890, 1620, r, 0, 7); x.stroke(); }); }
+  var serif = "'Cormorant Garamond','Iowan Old Style','Noto Serif',Georgia,serif", sans = "Inter,system-ui,sans-serif", maxW = 860, fs = 76, rows, lh;
+  do {
+    x.font = '500 ' + fs + 'px ' + serif; rows = [];
+    q.lines.forEach(function (l) { if (!l.trim()) { rows.push(['', 0]); return; } wrap(x, l, maxW - 40).forEach(function (r, i) { rows.push([r, i ? 40 : 0]); }); });
+    lh = Math.round(fs * 1.42); fs -= 3;
+  } while (rows.length * lh > 1180 && fs > 24);
+  x.fillStyle = '#D9B26A'; x.font = '600 30px ' + sans; x.fillText(q.category.toUpperCase().split('').join(' '), 110, 250);
+  var y = 300 + (1180 - rows.length * lh) / 2 + lh;
+  x.fillStyle = '#ECE6D8'; x.font = '500 ' + (fs + 3) + 'px ' + serif;
+  rows.forEach(function (r) { x.fillText(r[0], 110 + r[1], y); y += lh; });
+  y += 30; x.font = '600 40px ' + sans; x.fillText(q.author, 110, y); y += 50;
+  x.fillStyle = '#9AA0AE'; x.font = '400 30px ' + sans; wrap(x, q.source, maxW).forEach(function (r) { x.fillText(r, 110, y); y += 42; });
+  x.font = '600 48px ' + serif; x.textAlign = 'center'; x.fillText('Stanza', 540, 1800); x.textAlign = 'left';
+  return c;
+}
+function openStory(id){
+  storyQ = byId(id);
+  var go = function () { var c = drawStory(storyQ); $('storyImg').src = c.toDataURL('image/png'); c.toBlob(function (b) { storyBlob = b; }, 'image/png'); $('storyHint').textContent = ''; $('storySheet').classList.add('show'); };
+  if (document.fonts && document.fonts.load) document.fonts.load("500 60px 'Cormorant Garamond'").then(go, go); else go();
+}
+function shareStory(){
+  var name = 'stanza-' + storyQ.id + '.png', Sh = plugin('Share'), Fs = plugin('Filesystem');
+  var fallback = function () { $('storyHint').textContent = 'Press and hold the image to save it, then add it to your story in Instagram.'; };
+  if (Sh && Fs) {
+    Fs.writeFile({ path: name, data: $('storyImg').src.split(',')[1], directory: 'CACHE' }).then(function (r) { return Sh.share({ title: 'Stanza', files: [r.uri], dialogTitle: 'Share to Instagram Story' }); }).catch(fallback);
+    return;
+  }
+  try {
+    var f = new File([storyBlob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: 'Stanza' }).catch(function () {}); return; }
+  } catch (e) {}
+  fallback();
+}
+
+/* Events */
+$('chips').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; S.author = null; renderChips(); renderFeed(); });
+$('feed').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-act]'); if (!b) return; var id = b.closest('.card').dataset.id, a = b.dataset.act;
+  if (a === 'save') { if (S.saved[id]) delete S.saved[id]; else S.saved[id] = 1; store('saved', S.saved); renderFeed(true); }
+  if (a === 'tr') { S.tr[id] = !S.tr[id]; renderFeed(true); }
+  if (a === 'share') openStory(id);
+  if (a === 'paste') openPaste(id);
+});
+$('shuffle').addEventListener('click', shuffle);
+document.querySelector('nav').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) show(b.dataset.v); });
+$('daily').addEventListener('click', function (e) {
+  var sw = e.target.closest('[data-sw]'), j = e.target.closest('[data-jump]');
+  if (sw) { S.set[sw.dataset.sw] = !S.set[sw.dataset.sw]; saveSet(); renderDaily(); }
+  if (j) jump(j.dataset.jump);
+});
+$('daily').addEventListener('change', function (e) {
+  if (e.target.dataset.time) S.set[e.target.dataset.time] = e.target.value || S.set[e.target.dataset.time];
+  if (e.target.id === 'mCat' || e.target.id === 'eCat') S.set[e.target.id] = e.target.value;
+  saveSet(); renderDaily();
+});
+$('library').addEventListener('click', function (e) {
+  if (e.target.closest('#addPassage')) { openPaste(null); return; }
+  var r = e.target.closest('[data-author]'); if (r) { S.author = r.dataset.author; S.order = null; renderChips(); show('feed'); renderFeed(); }
+});
+$('pasteClose').addEventListener('click', function () { $('pasteSheet').classList.remove('show'); });
+$('pasteSave').addEventListener('click', function () { savePaste(false); });
+$('pasteDelete').addEventListener('click', function () { savePaste(true); });
+$('storyClose').addEventListener('click', function () { $('storySheet').classList.remove('show'); });
+$('storyShare').addEventListener('click', shareStory);
+$('nightClose').addEventListener('click', function () { $('nightSheet').classList.remove('show'); });
+renderChips(); renderFeed(); schedule();
+</script>
+</body>
+</html>

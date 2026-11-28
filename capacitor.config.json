@@ -1,0 +1,11 @@
+{
+  "appId": "app.stanza.reader",
+  "appName": "Stanza",
+  "webDir": "www",
+  "backgroundColor": "#12151C",
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#D9B26A"
+    }
+  }
+}
