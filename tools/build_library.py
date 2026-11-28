@@ -370,7 +370,6 @@ G = [
     ('Blaise Pascal', 'pensées', 'fr', 'aphorisms', 'Philosophy', 'Pensée', None, {'work': 'Pensées'}),
     ('Johann Wolfgang von Goethe', 'maximen', 'de', 'aphorisms', 'Philosophy', 'Maxime', None, {'work': 'Maximen und Reflexionen'}),
     ('Georg Christoph Lichtenberg', 'aphorismen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Aphorismen'}),
-    ('Arthur Schopenhauer', 'aphorismen', 'de', 'titled_prose', 'Philosophy', 'Kapitel', None, {'work': 'Aphorismen zur Lebensweisheit'}),
     ('Marie von Ebner-Eschenbach', 'aphorismen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Aphorismen'}),
     ('Joseph Joubert', 'pensées', 'fr', 'aphorisms', 'Philosophy', 'Pensée', None, {}),
     ('Michel de Montaigne', 'essais', 'fr', 'titled_prose', 'Philosophy', 'Essai', None, {'n': 1}),
@@ -1193,8 +1192,13 @@ def tr_units(spec, text):
     out = {}
     if spec['parser'] == 'dante':
         split_dante(text, tmp, '', '', 'en', 'Philosophy', 'Canto')
+        book = fold(spec.get('_title', ''))
+        cantica = next((c.capitalize() for c in ('inferno', 'purgatorio', 'paradiso') if c in book), '')
         for it in ITEMS.get(tmp, []):
-            out[('d', it['t'])] = it['x']
+            t = it['t']
+            if t.startswith('Canto') and cantica:
+                t = f'{cantica}, {t}'
+            out[('d', t)] = it['x']
     else:
         split_aphorisms(text, tmp, 'T', '', 'en', 'Philosophy', 'x', roman=True)
         for it in ITEMS.get(tmp, []):
@@ -1203,15 +1207,28 @@ def tr_units(spec, text):
                 out[k[2:]] = it['x']          # (group offset from main, n)
         # books: keep the group index too
         if spec['parser'] == 'aph_books':
-            groups, gi = {}, 0
+            groups = {}
             for it in ITEMS.get(tmp, []):
                 g, n = it['_k'][2], it['_k'][3]
                 groups.setdefault(g, {})[n] = it['x']
+            order = [groups[g] for g in sorted(groups)]
+            # line the translation's numbered runs up with the original's books by size
+            want = {}
+            for it in ITEMS.get(spec['author'], []):
+                k = it.get('_k')
+                if k and k[0] == 'p' and len(k) >= 4 and isinstance(k[2], int):
+                    want[k[2]] = want.get(k[2], 0) + 1
+            nb = len(want)
+            best, off = -1, 0
+            for o in range(0, max(1, len(order) - nb + 1)):
+                sc = sum(1 for b in range(1, nb + 1) if o + b - 1 < len(order) and abs(len(order[o + b - 1]) - want.get(b, 0)) <= max(2, want.get(b, 0) // 10))
+                if sc > best:
+                    best, off = sc, o
             out = {}
-            order = sorted(groups)
-            for bi, g in enumerate(order):
-                for n, x in groups[g].items():
-                    out[('b', bi + 1, n)] = x
+            for b in range(1, nb + 1):
+                if off + b - 1 < len(order):
+                    for n, x in order[off + b - 1].items():
+                        out[('b', b, n)] = x
     ITEMS.pop(tmp, None)
     SEEN.pop(tmp, None)
     return out
@@ -1249,13 +1266,13 @@ def attach(spec, units, label):
         if k is not None and k in units:
             pairs.append((it, units[k]))
     want = sum(1 for it in items if orig_key(spec, it) is not None)
-    if not want or len(pairs) < max(3, 0.6 * want):
+    if not want or len(pairs) < max(15 if want > 30 else 3, 0.15 * want):
         log(f'    {spec["author"]} [{spec["lang"]}] {label}: only {len(pairs)} of {want} matched, not used')
         return False
     ratios = sorted(len(' '.join(t)) / max(1, len(' '.join(it['x']))) for it, t in pairs)
     med = ratios[len(ratios) // 2]
     good = sum(1 for r in ratios if med / 2.2 <= r <= med * 2.2) / len(ratios)
-    if good < 0.8:
+    if good < 0.82:
         log(f'    {spec["author"]} [{spec["lang"]}] {label}: lengths disagree ({good:.0%} consistent), not used')
         return False
     for it, t in pairs:
@@ -1282,7 +1299,10 @@ def translations():
             attach(spec, units, f'Tr. R. M. Gummere (1917–25), Wikisource')
             continue
         cands = catalog_ids_any(spec['by'], spec['words'], spec['lang'], spec.get('n', 2))
-        done = False
+        if not cands:
+            log(f'  - {spec["author"]} [{spec["lang"]}]: no translation found in the catalog')
+            continue
+        merged, labels = {}, []
         for gid in cands:
             raw, via = fetch_book(gid)
             if not raw:
@@ -1292,14 +1312,20 @@ def translations():
             if spec['translator'] and not (tm and spec['translator'] in fold(tm.group(1))):
                 continue
             tname = tm.group(1).strip() if tm else ''
-            pub = re.search(r'^Release Date:\s*(.+)$', head, re.M)
-            label = (f'Tr. {tname}, ' if tname else '') + f'Project Gutenberg #{gid}'
+            ttl = re.search(r'^Title:\s*(.+)$', head, re.M)
+            spec['_title'] = ttl.group(1) if ttl else ''
             units = tr_units(spec, strip_gutenberg(raw))
-            if units and attach(spec, units, label):
-                done = True
+            if not units:
+                continue
+            if spec['parser'] == 'dante':
+                merged.update(units)
+                labels.append(gid)
+                tl = tname
+                continue
+            if attach(spec, units, (f'Tr. {tname}, ' if tname else '') + f'Project Gutenberg #{gid}'):
                 break
-        if not done and not cands:
-            log(f'  - {spec["author"]} [{spec["lang"]}]: no translation found in the catalog')
+        if merged:
+            attach(spec, merged, (f'Tr. {tl}, ' if tl else '') + 'Project Gutenberg #' + ', #'.join(str(x) for x in labels))
 
 
 def catalog_ids_any(by, words, lang, n):
