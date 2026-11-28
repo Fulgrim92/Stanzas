@@ -29,6 +29,11 @@ main{flex:1;min-height:0;position:relative}
 .feed{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 .card{position:relative;overflow:hidden;height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:24px 28px 18px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .card>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view,.feed,.card{background:transparent}
+.card>.lines{position:absolute;inset:0;opacity:.35;pointer-events:none}.card>.lines svg{width:100%;height:100%;display:block}
+.nofx .card>.lines{opacity:1}
+.glass{position:relative;padding:18px 18px 16px;margin:0 -6px;border-radius:22px;background:rgba(15,18,25,.40);-webkit-backdrop-filter:blur(14px) saturate(115%);backdrop-filter:blur(14px) saturate(115%);border:1px solid rgba(236,230,216,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:16px;max-height:100%;overflow:hidden}
 .card>div{position:relative}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .meta .cat{color:var(--brass)}.meta .kind{color:var(--mute);text-align:right}
@@ -85,6 +90,7 @@ label{font-size:13px;line-height:18px;color:var(--mute);display:flex;flex-direct
 <header><div class="word">Stanza</div><button class="pill brass" id="shuffle">Surprise me</button></header>
 <div id="banner"><span id="bannerText">A new version is ready.</span><span style="display:flex;gap:6px"><button class="pill solid" id="bannerGo" style="height:36px">Update</button><button class="x" id="bannerX" aria-label="Dismiss" style="width:36px;height:36px">×</button></span></div>
 <main>
+<canvas id="fx" aria-hidden="true"></canvas>
 <section class="view show" id="v-feed"><div class="chips" id="chips"></div><div class="feed" id="feed"></div></section>
 <section class="view" id="v-daily"><div class="scroll" id="daily"></div></section>
 <section class="view" id="v-library"><div class="scroll" id="library"><h1>Library of truth</h1><div class="sub" id="libStatus"></div><div class="bar" id="libBar" style="display:none"><i></i></div><input type="search" id="search" placeholder="Search titles, first lines, authors" aria-label="Search the library"><div id="libBody"></div></div></section>
@@ -225,12 +231,6 @@ function matches(q){
   if (S.cat === 'All') return true;
   return q.cats.indexOf(S.cat) >= 0;
 }
-function art(cat){
-  if (cat === 'Nature') return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMidYMax slice"><circle cx="300" cy="120" r="34" fill="#1A1F2A"/><path d="M0 470C70 420 130 440 200 400C270 360 330 410 390 380L390 664L0 664Z" fill="#161A23"/><path d="M0 540C60 500 140 530 210 490C280 455 340 500 390 470L390 664L0 664Z" fill="#191E28"/><path d="M0 610C80 570 150 600 230 570C300 545 350 580 390 560L390 664L0 664Z" fill="#1C222D"/></svg>';
-  if (cat === 'Love') return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#222836" stroke-width="1.5"><circle cx="150" cy="330" r="190" fill="#151922"/><circle cx="260" cy="330" r="190"/><circle cx="150" cy="330" r="190"/></svg>';
-  var r = ''; [60,130,210,300,400,510].forEach(function (x) { r += '<circle cx="320" cy="560" r="' + x + '"/>'; });
-  return '<svg aria-hidden="true" viewBox="0 0 390 664" preserveAspectRatio="xMaxYMax slice" fill="none" stroke="#212734" stroke-width="1.5">' + r + '</svg>';
-}
 function excerpt(q){
   if (!longOf(q)) return { lines: q.lines, cut: false };
   if (isProse(q)) {
@@ -266,12 +266,12 @@ function countLabel(q){ var n = q.lines.filter(function (l) { return l.trim(); }
 function cardHtml(q){
   var tr = trFor(q), showTr = tr && S.tr[q.id], ph = q.needsText && !q.filled, ex = excerpt(q), fs = ph ? 20 : size(ex.lines, showTr), prose = isProse(q);
   var trEx = showTr ? (longOf(q) ? excerpt({ lines: tr.x }).lines : tr.x) : null;
-  return '<article class="card" data-id="' + esc(q.id) + '">' + art(q.category) +
+  return '<article class="card" data-id="' + esc(q.id) + '" data-cat="' + esc(q.category) + '"><div class="lines">' + BG.svg(q.category, q.id) + '</div>' +
     '<div class="meta"><span class="cat">' + esc(q.category) + '</span><span class="kind">' + esc(q.kind || '') + '</span></div>' +
-    '<div class="body"><div class="text' + (ph ? ' ph' : '') + (prose ? ' prose' : '') + '" lang="' + esc(q.lang || '') + '" style="font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.5) + 'px">' + lineHtml(ex.lines, q.lines) + '</div>' +
+    '<div class="body"><div class="glass"><div class="text' + (ph ? ' ph' : '') + (prose ? ' prose' : '') + '" lang="' + esc(q.lang || '') + '" style="font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.5) + 'px">' + lineHtml(ex.lines, q.lines) + '</div>' +
     (ex.cut ? '<button class="more" data-act="read">Read all · ' + countLabel(q) + '</button>' : '') +
     (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose ? ' prose' : '') + '">' + lineHtml(trEx, tr.x) + '</div></div>' : '') +
-    '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div>' +
+    '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div></div>' +
     '<div class="acts">' +
     (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
     (tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : (!ph && needsTr(q) ? '<button class="pill" data-act="web">Translate ↗</button>' : '')) +
@@ -312,6 +312,7 @@ function watchCards(){
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
       seen[e.target.dataset.id] = 1;
+      if (FX) FX.scene(e.target.dataset.cat || 'Philosophy', e.target.dataset.id);
       var now = new Date(), hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
       var night = hm >= S.set.evening || now.getHours() < 4;
       if (S.set.limit && night && !nightShown && Object.keys(seen).length >= 20) { nightShown = true; $('nightSheet').classList.add('show'); }
@@ -324,8 +325,17 @@ function refreshCard(id){
   var q = byId(id); if (!q) return;
   var tmp = document.createElement('div'); tmp.innerHTML = cardHtml(q); el.replaceWith(tmp.firstChild); watchCards();
 }
+var FX = null;
+function startFx(){
+  if (S.set.fx === 'off' || typeof SHADER === 'undefined') { document.body.classList.add('nofx'); $('fx').style.display = 'none'; return; }
+  FX = SHADER.create($('fx'), { animated: S.set.fx !== 'still', scale: 0.5 });
+  if (!FX) { document.body.classList.add('nofx'); $('fx').style.display = 'none'; }
+}
+function fxPause(){ if (!FX) return; var open = Array.prototype.some.call(document.querySelectorAll('.sheet'), function (x) { return x.classList.contains('show'); }); FX.pause(open); FX.dim($('v-feed').classList.contains('show') ? 1 : 0.55); }
+if ('MutationObserver' in window) document.addEventListener('DOMContentLoaded', function () {});
 function show(v){
   ['feed','daily','library'].forEach(function (n) { $('v-' + n).classList.toggle('show', n === v); });
+  setTimeout(fxPause, 0);
   Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
   if (v === 'daily') renderDaily();
   if (v === 'library') renderLibrary();
@@ -344,7 +354,7 @@ function openReader(id){
       : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : '')) +
     '<div class="source" style="margin-top:24px">' + esc(q.edition || q.source || '') + '</div>';
   $('rSave').textContent = S.saved[id] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[id]);
-  $('reader').classList.add('show'); $('rBody').scrollTop = 0;
+  $('reader').classList.add('show'); $('rBody').scrollTop = 0; fxPause();
 }
 
 /* ---------- daily ---------- */
@@ -368,6 +378,7 @@ function renderDaily(){
   $('daily').innerHTML = '<h1>Daily rhythm</h1><div class="sub">One passage to open the day, one to close it, chosen from the best-known texts.</div>' +
     box('Morning', 'morning', m, 'mCat', st.mCat) + box('Evening', 'evening', e, 'eCat', st.eCat) +
     '<div class="box"><div class="row"><div class="sub">After 20 passages at night, the feed ends on a goodnight card.</div><button class="sw" role="switch" aria-label="Evening limit" aria-checked="' + !!st.limit + '" data-sw="limit"><span><i></i></span></button></div></div>' +
+    '<div class="box"><div class="row"><div><div class="eyebrow">Background</div><div class="sub" style="margin-top:4px">A slow light field behind the text. Still uses no animation; Off saves the most battery.</div></div><select id="fxSel" aria-label="Background"><option value="on"' + (st.fx !== 'still' && st.fx !== 'off' ? ' selected' : '') + '>Moving</option><option value="still"' + (st.fx === 'still' ? ' selected' : '') + '>Still</option><option value="off"' + (st.fx === 'off' ? ' selected' : '') + '>Off</option></select></div></div>' +
     '<div class="box"><div class="row"><div><div class="eyebrow">Translations</div><div class="sub" style="margin-top:4px">Published translations where they exist; otherwise Translate ↗ opens DeepL or Google.</div></div><select id="trLang" aria-label="Translation language"><option value="de"' + (st.trLang === 'de' ? ' selected' : '') + '>Deutsch</option><option value="en"' + (st.trLang === 'en' ? ' selected' : '') + '>English</option></select></div></div>' +
     '<div class="sub" style="margin-top:16px">' + (plugin('LocalNotifications') ? 'Reminders are scheduled on this phone for the next 14 days and refresh each time you open the app.' : 'Phone reminders work in the installed Android app.') + '</div>';
 }
@@ -499,7 +510,7 @@ function openPaste(id){
   $('pAuthor').value = q && q.mine ? q.author : ''; $('pSource').value = q && q.mine ? q.source : ''; $('pCat').value = q && q.mine ? q.category : 'Philosophy';
   $('pasteBox').value = q && (q.filled || q.mine) ? q.lines.join('\n') : '';
   $('pasteDelete').style.display = q && (q.filled || q.mine) ? '' : 'none';
-  $('pasteSheet').classList.add('show');
+  $('pasteSheet').classList.add('show'); fxPause();
 }
 function cleanLines(t){ var l = t.replace(/\r/g, '').split('\n').map(function (x) { return x.replace(/\s+$/, ''); }); while (l.length && !l[0].trim()) l.shift(); while (l.length && !l[l.length - 1].trim()) l.pop(); return l; }
 function savePaste(del){
@@ -514,7 +525,7 @@ function savePaste(del){
     }
     store('added', S.added);
   }
-  $('pasteSheet').classList.remove('show'); rebuild();
+  $('pasteSheet').classList.remove('show'); fxPause(); rebuild();
   if (newId && ORDER.indexOf(newId) < 0) ORDER.splice(shown, 0, newId);
   if (pasteId) refreshCard(pasteId);
   if ($('v-library').classList.contains('show')) renderLibrary();
@@ -524,16 +535,21 @@ function savePaste(del){
 /* ---------- story image ---------- */
 var storyBlob = null, storyQ = null;
 function wrap(ctx, text, max){ var words = text.split(' '), out = [], cur = ''; words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > max && cur) { out.push(cur); cur = w; } else cur = t; }); out.push(cur); return out; }
-function drawStory(q){
-  var c = document.createElement('canvas'); c.width = 1080; c.height = 1920; var x = c.getContext('2d');
-  x.fillStyle = '#12151C'; x.fillRect(0, 0, 1080, 1920);
-  if (q.category === 'Nature') {
-    x.fillStyle = '#1A1F2A'; x.beginPath(); x.arc(830, 360, 96, 0, 7); x.fill();
-    [[1340, '#161A23'], [1540, '#191E28'], [1740, '#1C222D']].forEach(function (h, i) { x.fillStyle = h[1]; x.beginPath(); x.moveTo(0, h[0]); x.bezierCurveTo(300, h[0] - 180 + i * 30, 620, h[0] + 40, 1080, h[0] - 150); x.lineTo(1080, 1920); x.lineTo(0, 1920); x.fill(); });
-  } else if (q.category === 'Love') {
-    x.fillStyle = '#151922'; x.beginPath(); x.arc(400, 960, 520, 0, 7); x.fill();
-    x.strokeStyle = '#222836'; x.lineWidth = 4; [400, 700].forEach(function (cx) { x.beginPath(); x.arc(cx, 960, 520, 0, 7); x.stroke(); });
-  } else { x.strokeStyle = '#212734'; x.lineWidth = 4; [160, 360, 580, 830, 1110, 1420].forEach(function (r) { x.beginPath(); x.arc(890, 1620, r, 0, 7); x.stroke(); }); }
+function storyBackground(q){
+  return new Promise(function (res) {
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1920; var x = c.getContext('2d');
+    x.fillStyle = '#12151C'; x.fillRect(0, 0, 1080, 1920);
+    try { var fx = typeof SHADER !== 'undefined' && S.set.fx !== 'off' ? SHADER.still(q.category, q.id, 540, 960) : null; if (fx) x.drawImage(fx, 0, 0, 1080, 1920); } catch (e) {}
+    var img = new Image();
+    img.onload = function () { x.globalAlpha = 0.45; x.drawImage(img, 0, 0, 1080, 1920); x.globalAlpha = 1; res(c); };
+    img.onerror = function () { res(c); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BG.svg(q.category, q.id).replace('<svg ', '<svg width="1080" height="1920" '));
+  });
+}
+function drawStory(q, c){
+  var x = c.getContext('2d');
+  x.fillStyle = 'rgba(15,18,25,0.42)'; x.beginPath(); if (x.roundRect) x.roundRect(70, 230, 940, 1420, 60); else x.rect(70, 230, 940, 1420); x.fill();
+  x.strokeStyle = 'rgba(236,230,216,0.07)'; x.lineWidth = 2; x.stroke();
   var ex = excerpt(q).lines, serif = "'Cormorant Garamond','Iowan Old Style','Noto Serif',Georgia,serif", sans = "Inter,system-ui,sans-serif", maxW = 860, fs = 76, rows, lh;
   do {
     x.font = '500 ' + fs + 'px ' + serif; rows = [];
@@ -552,7 +568,7 @@ function drawStory(q){
 }
 function openStory(id){
   storyQ = byId(id);
-  var go = function () { var c = drawStory(storyQ); $('storyImg').src = c.toDataURL('image/png'); c.toBlob(function (b) { storyBlob = b; }, 'image/png'); $('storyHint').textContent = longOf(storyQ) ? 'The story shows the opening lines.' : ''; $('storySheet').classList.add('show'); };
+  var go = function () { storyBackground(storyQ).then(function (bg) { var c = drawStory(storyQ, bg); $('storyImg').src = c.toDataURL('image/png'); c.toBlob(function (b) { storyBlob = b; }, 'image/png'); $('storyHint').textContent = longOf(storyQ) ? 'The story shows the opening lines.' : ''; $('storySheet').classList.add('show'); fxPause(); }); };
   if (document.fonts && document.fonts.load) document.fonts.load("500 60px 'Cormorant Garamond'").then(go, go); else go();
 }
 function shareStory(){
@@ -593,6 +609,12 @@ $('daily').addEventListener('change', function (e) {
   if (e.target.dataset.time) S.set[e.target.dataset.time] = e.target.value || S.set[e.target.dataset.time];
   if (e.target.id === 'mCat' || e.target.id === 'eCat') S.set[e.target.id] = e.target.value;
   if (e.target.id === 'trLang') { S.set.trLang = e.target.value; store('settings', S.set); renderDaily(); return; }
+  if (e.target.id === 'fxSel') {
+    S.set.fx = e.target.value; store('settings', S.set);
+    if (S.set.fx === 'off') { if (FX) FX.pause(true); $('fx').style.display = 'none'; document.body.classList.add('nofx'); }
+    else { $('fx').style.display = ''; document.body.classList.remove('nofx'); if (!FX) startFx(); else { FX.animate(S.set.fx === 'on'); FX.pause(false); } }
+    return;
+  }
   saveSet(); renderDaily();
 });
 $('libBody').addEventListener('click', function (e) {
@@ -601,15 +623,15 @@ $('libBody').addEventListener('click', function (e) {
   var r = e.target.closest('[data-author]'); if (r) { S.author = r.dataset.author; renderChips(); show('feed'); resetFeed(); }
 });
 var st; $('search').addEventListener('input', function () { clearTimeout(st); st = setTimeout(renderLibrary, 180); });
-$('rClose').addEventListener('click', function () { $('reader').classList.remove('show'); });
+$('rClose').addEventListener('click', function () { $('reader').classList.remove('show'); fxPause(); });
 $('rSave').addEventListener('click', function () { toggleSave(readerId); $('rSave').textContent = S.saved[readerId] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[readerId]); });
 $('rShare').addEventListener('click', function () { openStory(readerId); });
-$('pasteClose').addEventListener('click', function () { $('pasteSheet').classList.remove('show'); });
+$('pasteClose').addEventListener('click', function () { $('pasteSheet').classList.remove('show'); fxPause(); });
 $('pasteSave').addEventListener('click', function () { savePaste(false); });
 $('pasteDelete').addEventListener('click', function () { savePaste(true); });
-$('storyClose').addEventListener('click', function () { $('storySheet').classList.remove('show'); });
+$('storyClose').addEventListener('click', function () { $('storySheet').classList.remove('show'); fxPause(); });
 $('storyShare').addEventListener('click', shareStory);
-$('nightClose').addEventListener('click', function () { $('nightSheet').classList.remove('show'); });
+$('nightClose').addEventListener('click', function () { $('nightSheet').classList.remove('show'); fxPause(); });
 $('bannerGo').addEventListener('click', function () { openUrl(apkUrl); toast('Open the download, then tap Update when Android asks.'); });
 $('bannerX').addEventListener('click', function () { store('skipBuild', +$('banner').dataset.build || 0); $('banner').classList.remove('show'); });
 (function () {
@@ -619,7 +641,9 @@ $('bannerX').addEventListener('click', function () { store('skipBuild', +$('bann
   if (App && App.addListener) App.addListener('resume', function () { syncLibrary(); checkAppUpdate(); });
 })();
 
-rebuild(); renderChips(); resetFeed();
+/*BG*/
+/*SH*/
+rebuild(); startFx(); renderChips(); resetFeed();
 loadCached().then(function () { if (BIG.length) resetFeed(); }).then(function () { syncLibrary(); checkAppUpdate(); schedule(); });
 </script>
 </body>
