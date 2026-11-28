@@ -19,7 +19,7 @@ UA = {'User-Agent': 'StanzaLibraryBuilder/1.0 (private reading app; https://gith
 
 # author, language, start pages, page cap, mode ('poems' or 'prose'), default category, kind
 AUTHORS = [
-    ('Johann Wolfgang von Goethe', 'de', ['Johann Wolfgang von Goethe'], 900, 'poems', 'Nature', 'Gedicht'),
+    ('Johann Wolfgang von Goethe', 'de', ['Johann Wolfgang von Goethe'], 1300, 'poems', 'Nature', 'Gedicht'),
     ('Friedrich Hölderlin', 'de', ['Friedrich Hölderlin'], 600, 'poems', 'Philosophy', 'Gedicht'),
     ('Joseph von Eichendorff', 'de', ['Joseph von Eichendorff'], 600, 'poems', 'Nature', 'Gedicht'),
     ('Eduard Mörike', 'de', ['Eduard Mörike'], 500, 'poems', 'Nature', 'Gedicht'),
@@ -54,7 +54,7 @@ AUTHORS = [
     ('William Wordsworth', 'en', ['Author:William Wordsworth'], 700, 'poems', 'Nature', 'Poem'),
     ('Samuel Taylor Coleridge', 'en', ['Author:Samuel Taylor Coleridge'], 400, 'poems', 'Nature', 'Poem'),
     ('John Milton', 'en', ['Author:John Milton'], 300, 'poems', 'Philosophy', 'Poem'),
-    ('George Herbert', 'en', ['The Temple (Herbert)'], 300, 'poems', 'Philosophy', 'Poem'),
+    ('George Herbert', 'en', ['Author:George Herbert'], 300, 'poems', 'Philosophy', 'Poem'),
     ('Andrew Marvell', 'en', ['Author:Andrew Marvell'], 200, 'poems', 'Love', 'Poem'),
     ('Seneca', 'en-tr', ['Moral letters to Lucilius'], 200, 'prose', 'Philosophy', 'Epistula'),
 ]
@@ -110,14 +110,18 @@ class Extract(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         cls = a.get('class', '') or ''
-        if tag == 'a' and a.get('href', '').startswith('/wiki/') and not self.skipping():
-            self.links.append(urllib.parse.unquote(a['href'][6:]).replace('_', ' '))
+        pagelink = False
+        if tag == 'a' and a.get('href', '').startswith('/wiki/'):
+            target = urllib.parse.unquote(a['href'][6:].split('#')[0]).replace('_', ' ')
+            pagelink = bool(re.match(r'^(Seite|Page|Pagina|Página|Index|Indice|Livre):', target))
+            if not self.skipping() and not re.match(r'^[^ ]{2,20}:', target):
+                self.links.append(target)
         if tag in ('br', 'img', 'hr', 'wbr', 'input', 'meta', 'link'):
             if tag == 'br' and self.buf is not None and not self.skipping():
                 self.buf.append(self.cur)
                 self.cur = ''
             return
-        skip = bool(SKIP_CLASS.search(cls)) or tag in ('sup', 'style', 'script') or a.get('style', '').replace(' ', '').find('display:none') >= 0
+        skip = pagelink or bool(SKIP_CLASS.search(cls)) or tag in ('sup', 'style', 'script') or a.get('style', '').replace(' ', '').find('display:none') >= 0
         poem = 'poem' in cls.split()
         if poem and self.buf is None and not self.skipping():
             self.buf, self.cur = [], ''
@@ -165,6 +169,9 @@ class Extract(HTMLParser):
             self.para += data.replace('\n', ' ')
 
 
+JUNK_HEAD = re.compile(r'^(hilfe|textdaten|inhalt|anmerkung|fußnote|fussnote|quelle|index|navigation|sommaire|notes?|indice|contents|editions?|versions?|see also|siehe auch|sources?|bearbeitungsstand|korrigiert|fertig|unkorrigiert)\b', re.I)
+
+
 def poems_from(html_text, page):
     ex = Extract()
     ex.feed(html_text)
@@ -173,10 +180,12 @@ def poems_from(html_text, page):
     last_kind = None
     for kind, val in ex.events:
         if kind == 'h':
-            pending = re.sub(r'\[.*?\]', '', val).strip()
-            last_kind = 'h'
+            hv = re.sub(r'\[.*?\]', '', val).strip()
+            if re.search(r'[^\W\d_]', hv) and not JUNK_HEAD.match(hv):
+                pending = hv
+                last_kind = 'h'
         elif kind == 'poem':
-            lines = [l.replace('\xa0', ' ').rstrip() for l in val]
+            lines = [re.sub(r'^\s*\[\d+\]\s*', '', l.replace('\xa0', ' ')).rstrip() for l in val]
             while lines and not lines[-1].strip():
                 lines.pop()
             while lines and not lines[0].strip():
@@ -207,11 +216,14 @@ def author_ok(html_text, author, parent_ok, lang):
     plain = re.sub(r'\n\s*\n+', '\n', plain)
     sn = fold(author.split()[-1])
     m = re.search(r'(?:^|\n)\s*' + FIELD.get(lang.split('-')[0], 'Autor') + r'\s*:?\s*\n?\s*([^\n]{3,90})', plain[:6000])
-    if m and (lang.startswith('en') is False or len(m.group(1)) < 60):
-        return sn in fold(m.group(1))
-    if parent_ok:
-        return True
-    return sn in fold(plain[:6000])
+    head = fold(plain[:4000])
+    if m and len(m.group(1)) < 70 and re.search(r'[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ]', m.group(1)) and sn not in fold(m.group(1)) and sn not in head:
+        return False                      # another named author
+    return parent_ok or sn in head
+
+
+def poems_found(ex):
+    return any(k == 'poem' for k, _ in ex.events)
 
 
 def crawl(author, lang, starts, cap, mode):
@@ -261,8 +273,12 @@ def crawl(author, lang, starts, cap, mode):
                 items.append({'page': page, 'revid': p.get('revid'), 'title': page.split('/')[-1], 'lines': [x for para in paras for x in (para, '')][:-1]})
         # follow subpages of index pages, and work pages linked from the author page
         if depth < 3 and ok:
-            subs = [l for l in dict.fromkeys(ex.links) if l.startswith(page + '/') and l not in seen]
+            links = [l for l in dict.fromkeys(ex.links) if l not in seen and l != page]
+            subs = [l for l in links if l.startswith(page + '/')]
             queue[0:0] = [(l, depth + 1, True) for l in subs]
+            if depth < 2 and not (mode == 'poems' and poems_found(ex)):
+                others = [l for l in links if not l.startswith(page + '/')][:250]
+                queue += [(l, depth + 1, False) for l in others]
         time.sleep(0.15)
     print(f'  {author}: {fetched} pages read, {len(items)} texts in {time.time() - t0:.0f}s', flush=True)
     return items

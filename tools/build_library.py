@@ -1139,7 +1139,19 @@ def wikisource(langs):
             work = re.sub(r'\s*\([^)]*\)\s*$', '', page.split('/')[0]) if '/' in page else ''
             if fold(work) == fold(author):
                 work = ''
-            lines = [clean_line(l) for l in it['lines']]
+            lines = [re.sub(r'^\s*\[\d+\]\s*', '', clean_line(l)) for l in it['lines']]
+            base = re.sub(r'\s*\([^)]*\)\s*$', '', page.split('/')[-1]).strip()
+            if re.match(r'^(hilfe|textdaten|inhalt|fertig|korrigiert)\b', fold(title)) or not re.search(r'[^\W\d_]', title):
+                title = base
+            first = next((i for i, l in enumerate(lines) if l.strip()), None)
+            if first is not None:
+                fl = re.sub(r'\W+', '', fold(lines[first]))
+                if fl and fl in (re.sub(r'\W+', '', fold(title)), re.sub(r'\W+', '', fold(base))):
+                    title = lines[first].strip().rstrip('.')
+                    lines = lines[first + 1:]
+            if re.search(r'(auftritt|aufzug|\bszene\b|\bscene\b|\bakt\b|\bact\b|\bacte\b|scène|personen:|dramatis)', fold(title + ' ' + work + ' ' + ' '.join(lines[:2]))):
+                DROPPED.append(f'{author} | {work} | {title[:50]} | drama scene | ')
+                continue
             why = drop_reason('', title, lines, author, work, prose)
             if why:
                 DROPPED.append(f'{author} | {work} | {title[:50]} | {why} | {next((l.strip() for l in lines if l.strip()), "")[:60]}')
