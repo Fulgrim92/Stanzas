@@ -229,6 +229,7 @@ def clean_line(l):
     l = l.replace('﻿', '').replace('\r', '')
     l = re.sub(r'\[(\d+|[a-z])\]', '', l)           # footnote markers
     l = re.sub(r'(?<!\w)_(\S(?:.*?\S)?)_(?!\w)', r'\1', l)  # _italics_ markup
+    l = re.sub(r'(?<!-)--(?!-)', '—', l)                    # Gutenberg's -- is a dash
     return l.rstrip()
 
 
