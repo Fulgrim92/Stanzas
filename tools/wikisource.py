@@ -244,7 +244,7 @@ def poems_from(html_text, page):
 def prose_from(html_text, page):
     ex = Extract()
     ex.feed(html_text)
-    paras = [v for k, v in ex.events if k == 'p' and len(v) > 40]
+    paras = [ev[1] for ev in ex.events if ev[0] == 'p' and len(ev[1]) > 40]
     return paras, ex
 
 
@@ -263,7 +263,7 @@ def author_ok(html_text, author, parent_ok, lang):
 
 
 def poems_found(ex):
-    return any(k == 'poem' for k, _ in ex.events)
+    return any(ev[0] == 'poem' for ev in ex.events)
 
 
 def crawl(author, lang, starts, cap, mode):
@@ -349,7 +349,11 @@ def main():
         todo = [x for x in AUTHORS if x[0] == a.only]
     for author, lang, starts, cap, mode, cat, kind in todo:
         print('==', author, lang, flush=True)
-        items = crawl(author, lang, starts, cap, mode)
+        try:
+            items = crawl(author, lang, starts, cap, mode)
+        except Exception as e:  # noqa: BLE001
+            print('  ! failed:', repr(e), flush=True)
+            continue
         if DEBUG:
             DEBUG_SAVED[0] = 0
             continue
