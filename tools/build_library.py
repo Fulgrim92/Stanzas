@@ -1145,8 +1145,23 @@ def wikisource(langs):
         author, cat, kind, prose = data['author'], data['cat'], data['kind'], data.get('mode') == 'prose'
         kept = 0
         before = len(DROPPED)
+        # pages that split into many short speeches are plays, not poems
+        per_page = {}
+        for it in data['items']:
+            per_page.setdefault(it['page'], []).append(it)
+        drama_pages = set()
+        for pg, its in per_page.items():
+            if len(its) < 10:
+                continue
+            speaker = sum(1 for x in its if re.match(r'^[A-ZÄÖÜ][\w’\-]+( [A-ZÄÖÜ][\w’\-]+)?\.$', x['title'].strip()) or x['title'].strip().isupper())
+            short = sorted(len([l for l in x['lines'] if l.strip()]) for x in its)[len(its) // 2]
+            if speaker / len(its) > 0.5 and short < 10:
+                drama_pages.add(pg)
         for it in data['items']:
             page = it['page']
+            if page in drama_pages:
+                DROPPED.append(f'{author} | {page} | {it["title"][:50]} | drama page | ')
+                continue
             title = re.sub(r'[\s.*]+$', '', it['title']).strip()
             title = re.sub(r'\s*\([^)]*\)\s*$', '', title) or title
             work = re.sub(r'\s*\([^)]*\)\s*$', '', page.split('/')[0]) if '/' in page else ''
