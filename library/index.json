@@ -1,7 +1,7 @@
 {
- "version": "d3b6d12cc216",
- "built": "2026-11-28T14:42:40Z",
- "total": 9400,
+ "version": "456f94504e0c",
+ "built": "2026-11-28T14:57:13Z",
+ "total": 13040,
  "shards": [
   {
    "author": "Dante Alighieri",
@@ -81,13 +81,13 @@
   {
    "author": "Clemens Brentano",
    "file": "clemens-brentano.json",
-   "count": 18,
+   "count": 32,
    "famous": 0,
-   "hash": "bdc44f4b75cf",
-   "bytes": 17188,
+   "hash": "8b8724e075d4",
+   "bytes": 286565,
    "cats": {
-    "Love": 13,
-    "Nature": 6
+    "Nature": 17,
+    "Love": 16
    },
    "langs": [
     "de"
@@ -232,14 +232,29 @@
    ]
   },
   {
+   "author": "Matthias Claudius",
+   "file": "matthias-claudius.json",
+   "count": 10,
+   "famous": 0,
+   "hash": "64877dded5f9",
+   "bytes": 13551,
+   "cats": {
+    "Nature": 4,
+    "Philosophy": 6
+   },
+   "langs": [
+    "de"
+   ]
+  },
+  {
    "author": "Samuel Taylor Coleridge",
    "file": "samuel-taylor-coleridge.json",
-   "count": 63,
-   "famous": 8,
-   "hash": "bfbe559fee17",
-   "bytes": 97259,
+   "count": 37,
+   "famous": 4,
+   "hash": "a57fffcc9e87",
+   "bytes": 112740,
    "cats": {
-    "Nature": 61,
+    "Nature": 35,
     "Love": 4
    },
    "langs": [
@@ -312,12 +327,13 @@
   {
    "author": "Annette von Droste-Hülshoff",
    "file": "annette-von-droste-hulshoff.json",
-   "count": 2,
+   "count": 15,
    "famous": 0,
-   "hash": "309a02da16e0",
-   "bytes": 2021,
+   "hash": "cdf31e1dd95c",
+   "bytes": 54160,
    "cats": {
-    "Nature": 2
+    "Nature": 14,
+    "Love": 2
    },
    "langs": [
     "de"
@@ -342,12 +358,13 @@
   {
    "author": "Joseph von Eichendorff",
    "file": "joseph-von-eichendorff.json",
-   "count": 3,
-   "famous": 1,
-   "hash": "3f8831e59783",
-   "bytes": 1359,
+   "count": 24,
+   "famous": 4,
+   "hash": "f17a7c4be666",
+   "bytes": 25079,
    "cats": {
-    "Nature": 3
+    "Nature": 23,
+    "Love": 7
    },
    "langs": [
     "de"
@@ -384,12 +401,14 @@
   {
    "author": "Theodor Fontane",
    "file": "theodor-fontane.json",
-   "count": 1,
+   "count": 76,
    "famous": 0,
-   "hash": "aa5a7cc92b81",
-   "bytes": 291,
+   "hash": "75dfd478de31",
+   "bytes": 146265,
    "cats": {
-    "Philosophy": 1
+    "Philosophy": 42,
+    "Love": 15,
+    "Nature": 24
    },
    "langs": [
     "de"
@@ -412,13 +431,13 @@
   {
    "author": "Johann Wolfgang von Goethe",
    "file": "johann-wolfgang-von-goethe.json",
-   "count": 310,
-   "famous": 3,
-   "hash": "2e195bd2d532",
-   "bytes": 197219,
+   "count": 754,
+   "famous": 14,
+   "hash": "ad5c67f0e637",
+   "bytes": 1129097,
    "cats": {
-    "Love": 179,
-    "Nature": 140
+    "Love": 268,
+    "Nature": 512
    },
    "langs": [
     "de"
@@ -457,13 +476,13 @@
   {
    "author": "Heinrich Heine",
    "file": "heinrich-heine.json",
-   "count": 362,
-   "famous": 10,
-   "hash": "607a32743e18",
-   "bytes": 411003,
+   "count": 889,
+   "famous": 20,
+   "hash": "b8649e7b469e",
+   "bytes": 1021737,
    "cats": {
-    "Love": 270,
-    "Nature": 102,
+    "Love": 692,
+    "Nature": 263,
     "Philosophy": 25
    },
    "langs": [
@@ -517,15 +536,32 @@
    ]
   },
   {
+   "author": "Hugo von Hofmannsthal",
+   "file": "hugo-von-hofmannsthal.json",
+   "count": 36,
+   "famous": 0,
+   "hash": "7fee74f28baa",
+   "bytes": 66355,
+   "cats": {
+    "Nature": 18,
+    "Philosophy": 14,
+    "Love": 4
+   },
+   "langs": [
+    "de"
+   ]
+  },
+  {
    "author": "Friedrich Hölderlin",
    "file": "friedrich-holderlin.json",
-   "count": 6,
-   "famous": 0,
-   "hash": "65e99d0dc5b3",
-   "bytes": 2049,
+   "count": 31,
+   "famous": 5,
+   "hash": "b838ab20325f",
+   "bytes": 37226,
    "cats": {
-    "Philosophy": 5,
-    "Nature": 1
+    "Philosophy": 15,
+    "Nature": 10,
+    "Love": 10
    },
    "langs": [
     "de"
@@ -580,14 +616,14 @@
   {
    "author": "Victor Hugo",
    "file": "victor-hugo.json",
-   "count": 109,
+   "count": 418,
    "famous": 0,
-   "hash": "af46376dae2a",
-   "bytes": 48290,
+   "hash": "f3ea5111748f",
+   "bytes": 1130808,
    "cats": {
-    "Philosophy": 101,
-    "Love": 1,
-    "Nature": 7
+    "Philosophy": 215,
+    "Nature": 191,
+    "Love": 29
    },
    "langs": [
     "fr"
@@ -611,13 +647,13 @@
   {
    "author": "John Keats",
    "file": "john-keats.json",
-   "count": 84,
-   "famous": 24,
-   "hash": "9224f411b76d",
-   "bytes": 516492,
+   "count": 210,
+   "famous": 25,
+   "hash": "7e9970b13823",
+   "bytes": 685681,
    "cats": {
-    "Nature": 84,
-    "Love": 3
+    "Nature": 201,
+    "Love": 16
    },
    "langs": [
     "en"
@@ -637,6 +673,20 @@
    },
    "langs": [
     "en"
+   ]
+  },
+  {
+   "author": "Friedrich Gottlieb Klopstock",
+   "file": "friedrich-gottlieb-klopstock.json",
+   "count": 1,
+   "famous": 0,
+   "hash": "e632da15ecf5",
+   "bytes": 421,
+   "cats": {
+    "Nature": 1
+   },
+   "langs": [
+    "de"
    ]
   },
   {
@@ -683,6 +733,21 @@
    ]
   },
   {
+   "author": "Nikolaus Lenau",
+   "file": "nikolaus-lenau.json",
+   "count": 42,
+   "famous": 0,
+   "hash": "97017419a06d",
+   "bytes": 55793,
+   "cats": {
+    "Nature": 36,
+    "Love": 8
+   },
+   "langs": [
+    "de"
+   ]
+  },
+  {
    "author": "Giacomo Leopardi",
    "file": "giacomo-leopardi.json",
    "count": 40,
@@ -716,13 +781,14 @@
   {
    "author": "Stéphane Mallarmé",
    "file": "stephane-mallarme.json",
-   "count": 63,
+   "count": 322,
    "famous": 0,
-   "hash": "cba4226fee3b",
-   "bytes": 42039,
+   "hash": "8a166c471e5c",
+   "bytes": 394887,
    "cats": {
-    "Philosophy": 54,
-    "Nature": 9
+    "Nature": 83,
+    "Philosophy": 226,
+    "Love": 20
    },
    "langs": [
     "fr"
@@ -733,11 +799,11 @@
    "file": "andrew-marvell.json",
    "count": 11,
    "famous": 0,
-   "hash": "bf2d30322456",
-   "bytes": 114872,
+   "hash": "85e7d37ba3a0",
+   "bytes": 116047,
    "cats": {
-    "Love": 8,
-    "Nature": 3
+    "Love": 7,
+    "Nature": 4
    },
    "langs": [
     "en"
@@ -761,14 +827,14 @@
   {
    "author": "John Milton",
    "file": "john-milton.json",
-   "count": 41,
-   "famous": 17,
-   "hash": "44566673e897",
-   "bytes": 704737,
+   "count": 74,
+   "famous": 20,
+   "hash": "5ea4f51b80c8",
+   "bytes": 887496,
    "cats": {
-    "Philosophy": 34,
-    "Love": 2,
-    "Nature": 5
+    "Philosophy": 47,
+    "Love": 5,
+    "Nature": 24
    },
    "langs": [
     "en"
@@ -786,6 +852,21 @@
    },
    "langs": [
     "fr"
+   ]
+  },
+  {
+   "author": "Christian Morgenstern",
+   "file": "christian-morgenstern.json",
+   "count": 5,
+   "famous": 0,
+   "hash": "838a67c17d63",
+   "bytes": 2827,
+   "cats": {
+    "Philosophy": 3,
+    "Nature": 2
+   },
+   "langs": [
+    "de"
    ]
   },
   {
@@ -822,14 +903,14 @@
   {
    "author": "Friedrich Nietzsche",
    "file": "friedrich-nietzsche.json",
-   "count": 1164,
+   "count": 1185,
    "famous": 7,
-   "hash": "1d51a30fcec8",
-   "bytes": 2298640,
+   "hash": "96c013d746a7",
+   "bytes": 2321155,
    "cats": {
-    "Philosophy": 1164,
-    "Love": 4,
-    "Nature": 2
+    "Philosophy": 1173,
+    "Nature": 11,
+    "Love": 7
    },
    "langs": [
     "de"
@@ -959,13 +1040,13 @@
   {
    "author": "Pierre de Ronsard",
    "file": "pierre-de-ronsard.json",
-   "count": 54,
+   "count": 602,
    "famous": 0,
-   "hash": "3abd59999bec",
-   "bytes": 23925,
+   "hash": "ea2fb3a8a6ba",
+   "bytes": 699598,
    "cats": {
-    "Love": 52,
-    "Nature": 2
+    "Love": 505,
+    "Nature": 131
    },
    "langs": [
     "fr"
@@ -990,13 +1071,13 @@
   {
    "author": "Friedrich Rückert",
    "file": "friedrich-ruckert.json",
-   "count": 33,
+   "count": 173,
    "famous": 0,
-   "hash": "10ead2cd8568",
-   "bytes": 11619,
+   "hash": "6fb800dcc79b",
+   "bytes": 169203,
    "cats": {
-    "Love": 31,
-    "Nature": 2
+    "Love": 145,
+    "Nature": 34
    },
    "langs": [
     "de"
@@ -1005,14 +1086,14 @@
   {
    "author": "Friedrich Schiller",
    "file": "friedrich-schiller.json",
-   "count": 62,
-   "famous": 5,
-   "hash": "dcd6346a1021",
-   "bytes": 60199,
+   "count": 664,
+   "famous": 6,
+   "hash": "4e10950de70a",
+   "bytes": 767548,
    "cats": {
-    "Philosophy": 46,
-    "Nature": 11,
-    "Love": 13
+    "Philosophy": 468,
+    "Nature": 147,
+    "Love": 90
    },
    "langs": [
     "de"
@@ -1201,12 +1282,13 @@
   {
    "author": "Ludwig Uhland",
    "file": "ludwig-uhland.json",
-   "count": 7,
+   "count": 38,
    "famous": 0,
-   "hash": "df17556c462c",
-   "bytes": 2321,
+   "hash": "aea48ef6ca5e",
+   "bytes": 82908,
    "cats": {
-    "Nature": 7
+    "Nature": 36,
+    "Love": 6
    },
    "langs": [
     "de"
@@ -1230,13 +1312,13 @@
   {
    "author": "Paul Verlaine",
    "file": "paul-verlaine.json",
-   "count": 157,
+   "count": 530,
    "famous": 0,
-   "hash": "fa8811e2ea67",
-   "bytes": 247524,
+   "hash": "8358f12ab38f",
+   "bytes": 743647,
    "cats": {
-    "Nature": 35,
-    "Love": 127
+    "Love": 445,
+    "Nature": 97
    },
    "langs": [
     "fr"
@@ -1291,13 +1373,13 @@
   {
    "author": "William Wordsworth",
    "file": "william-wordsworth.json",
-   "count": 121,
-   "famous": 6,
-   "hash": "a6c74e8b8908",
-   "bytes": 429147,
+   "count": 132,
+   "famous": 7,
+   "hash": "c6c2d3797dfe",
+   "bytes": 443658,
    "cats": {
-    "Nature": 116,
-    "Love": 14
+    "Nature": 124,
+    "Love": 18
    },
    "langs": [
     "en"
