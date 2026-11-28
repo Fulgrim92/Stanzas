@@ -61,29 +61,38 @@ def slug(s):
 
 # ---------------------------------------------------------------- categories
 STEMS = {
-    'Love': ['love', 'lov', 'belov', 'kiss', 'lips', 'lover', 'darling', 'desire', 'passion', 'bride', 'sweetheart', 'embrace', 'adore',
-             'lieb', 'kuss', 'küss', 'geliebt', 'herz', 'sehnsucht', 'braut',
-             'amor', 'amour', 'aim', 'amant', 'baiser', 'cœur', 'coeur', 'cuor', 'cor ', 'bacio', 'baci', 'amat', 'basia', 'puella'],
-    'Nature': ['sea', 'sky', 'tree', 'flower', 'rose', 'sun', 'moon', 'star', 'river', 'wind', 'rain', 'spring', 'summer', 'autumn', 'winter',
-               'bird', 'field', 'mountain', 'hill', 'wood', 'forest', 'leaf', 'leaves', 'cloud', 'dawn', 'meadow', 'grass', 'snow', 'wave', 'ocean', 'garden', 'lark', 'nightingale',
-               'meer', 'himmel', 'baum', 'blume', 'blüt', 'blut', 'sonne', 'mond', 'stern', 'fluss', 'strom', 'wald', 'berg', 'wiese', 'wolk', 'frühling', 'fruhling', 'herbst', 'vogel', 'vögel', 'nachtigall', 'garten', 'quell', 'bach',
-               'mer', 'ciel', 'fleur', 'soleil', 'lune', 'étoile', 'mare', 'cielo', 'fiore', 'sole', 'luna', 'stella', 'selva', 'bosco', 'monte', 'onda', 'nubes', 'silva', 'flumen', 'ver '],
+    'en': {'Love': ['love', 'lov', 'belov', 'kiss', 'lips', 'lover', 'darling', 'desire', 'passion', 'bride', 'sweetheart', 'embrace', 'adore', 'heart', 'wooe', 'woo'],
+           'Nature': ['sea', 'sky', 'skies', 'tree', 'flower', 'rose', 'sun', 'moon', 'star', 'river', 'wind', 'spring', 'summer', 'autumn', 'winter', 'bird', 'field', 'mountain', 'hill', 'wood', 'forest', 'leaf', 'leaves', 'cloud', 'dawn', 'meadow', 'grass', 'snow', 'wave', 'ocean', 'garden', 'lark', 'nightingale', 'brook', 'stream', 'blossom', 'daffodil', 'thrush']},
+    'de': {'Love': ['lieb', 'kuss', 'küss', 'kuß', 'geliebt', 'herz', 'braut', 'busen', 'umarm', 'zärtlich', 'mädchen', 'liebchen'],
+           'Nature': ['meer', 'himmel', 'baum', 'bäum', 'blume', 'blüt', 'blüth', 'sonne', 'mond', 'stern', 'fluss', 'fluß', 'strom', 'wald', 'wäld', 'berg', 'wiese', 'wolk', 'frühling', 'winter', 'sommer', 'vogel', 'vögel', 'nachtigall', 'garten', 'quell', 'bach', 'rose', 'wind', 'regen', 'schnee', 'welle', 'feld', 'flur', 'thal', 'tal', 'gipfel', 'laub', 'blatt']},
+    'fr': {'Love': ['amour', 'aim', 'amant', 'baiser', 'cœur', 'coeur', 'bien-aim', 'maîtresse', 'tendresse', 'caress'],
+           'Nature': ['mer', 'ciel', 'cieux', 'fleur', 'soleil', 'lune', 'étoile', 'arbre', 'forêt', 'bois', 'vent', 'pluie', 'printemps', 'automne', 'hiver', 'été', 'oiseau', 'rivière', 'fleuve', 'vague', 'nuage', 'rose', 'prairie', 'jardin']},
+    'it': {'Love': ['amor', 'amare', 'amat', 'cuor', 'bacio', 'baci', 'donna', 'bella', 'desio'],
+           'Nature': ['mare', 'cielo', 'ciel', 'fiore', 'fior', 'sole', 'luna', 'stella', 'stelle', 'selva', 'bosco', 'monte', 'onda', 'vento', 'nube', 'prato', 'campagna', 'primavera', 'autunno', 'inverno', 'augell', 'fiume', 'rosa']},
+    'la': {'Love': ['amor', 'amo', 'amat', 'amant', 'basia', 'basi', 'puella', 'cor', 'desider'],
+           'Nature': ['mare', 'maris', 'caelum', 'caeli', 'sol', 'luna', 'stella', 'silva', 'flumen', 'unda', 'mons', 'monte', 'ventus', 'vent', 'nubes', 'flos', 'flor', 'arbor', 'ver', 'aestas', 'autumn', 'hiems', 'pratum', 'avis', 'rus', 'rura']},
 }
 
 
-def categorise(text, default):
+def categorise(text, default, lang='en', strict=False):
+    stems = STEMS.get(lang)
+    if not stems:
+        return [default]
     words = re.findall(r"[^\W\d_]+", text.lower())
     n = max(len(words), 1)
     scores = {}
-    for cat, stems in STEMS.items():
+    for cat, sts in stems.items():
         hits = 0
         for w in words:
-            for st in stems:
-                if w.startswith(st.strip()):
+            for st in sts:
+                if (w == st) if len(st) <= 3 else w.startswith(st):
                     hits += 1
                     break
         scores[cat] = (hits, hits * 100.0 / n)
-    picked = [c for c, (h, d) in sorted(scores.items(), key=lambda kv: -kv[1][1]) if h >= 2 and d >= 1.6]
+    need_h, need_d = (5, 3.5) if strict else (2, 1.6)
+    picked = [c for c, (h, d) in sorted(scores.items(), key=lambda kv: -kv[1][1]) if h >= need_h and d >= need_d]
+    if strict and default not in picked:
+        picked = [default] + picked
     return picked or [default]
 
 
@@ -91,68 +100,68 @@ def categorise(text, default):
 FAMOUS = {
     'William Shakespeare': ['sonnet 18', 'sonnet 29', 'sonnet 30', 'sonnet 55', 'sonnet 60', 'sonnet 73', 'sonnet 94', 'sonnet 106', 'sonnet 116', 'sonnet 129', 'sonnet 130', 'sonnet 138', 'sonnet 144', 'sonnet 147',
                             'shall i compare thee', 'when, in disgrace', "that time of year", 'let me not to the marriage', 'my mistress\' eyes'],
-    'William Blake': ['the tyger', 'the tiger', 'the lamb', 'london', 'the sick rose', 'a poison tree', 'the chimney sweeper', 'holy thursday', 'the divine image', 'infant joy', 'the garden of love', 'auguries of innocence', 'the clod and the pebble', 'ah! sun-flower', 'introduction'],
+    'William Blake': ['the tyger', 'the tiger', 'the sick rose', 'a poison tree', 'the chimney sweeper', 'holy thursday', 'the divine image', 'infant joy', 'the garden of love', 'auguries of innocence', 'the clod and the pebble', 'ah! sun-flower', ],
     'William Wordsworth': ['i wandered lonely', 'daffodils', 'tintern abbey', 'westminster bridge', 'the world is too much with us', 'intimations of immortality', 'she dwelt among', 'a slumber did my spirit', 'lines written in early spring', 'the solitary reaper', 'surprised by joy', 'london, 1802', 'my heart leaps up', 'the tables turned', 'it is a beauteous evening'],
     'John Keats': ['ode to a nightingale', 'ode on a grecian urn', 'to autumn', 'ode on melancholy', 'bright star', 'la belle dame', 'chapman', 'when i have fears', 'ode to psyche', 'endymion', 'the eve of st. agnes', 'ode on indolence'],
-    'Percy Bysshe Shelley': ['ozymandias', 'ode to the west wind', 'to a skylark', "love's philosophy", 'mont blanc', 'music, when soft voices', 'one word is too often', 'the cloud', 'hymn to intellectual beauty', 'adonais', 'england in 1819', 'the indian serenade', 'to the moon', 'mutability'],
-    'Lord Byron': ['she walks in beauty', "so we'll go no more", 'when we two parted', 'darkness', 'sennacherib', 'prometheus', 'there be none of beauty', 'on this day i complete', 'stanzas for music', 'the prisoner of chillon'],
+    'Percy Bysshe Shelley': ['ozymandias', 'ode to the west wind', 'to a skylark', "love's philosophy", 'mont blanc', 'music, when soft voices', 'one word is too often', 'hymn to intellectual beauty', 'adonais', 'england in 1819', 'the indian serenade', ],
+    'Lord Byron': ['she walks in beauty', "so we'll go no more", 'when we two parted', 'sennacherib', 'there be none of beauty', 'on this day i complete', 'stanzas for music', 'the prisoner of chillon'],
     'Emily Dickinson': ['because i could not stop', 'hope is the thing', 'i heard a fly buzz', "there's a certain slant", "i'm nobody", 'success is counted sweetest', 'the soul selects', 'wild nights', 'a bird came down', 'i felt a funeral', 'tell all the truth', 'my life closed twice', 'the brain is wider', 'after great pain', 'i taste a liquor', 'this is my letter to the world', 'a narrow fellow', 'i never saw a moor', 'if i can stop one heart', "i'm nobody! who are you", 'much madness is divinest sense', 'i dwell in possibility'],
-    'Alfred Lord Tennyson': ['ulysses', 'crossing the bar', 'the lady of shalott', 'break, break, break', 'tears, idle tears', 'the eagle', 'the charge of the light brigade', 'in memoriam', 'tithonus', 'the kraken', 'mariana', 'now sleeps the crimson petal', 'the lotos-eaters', 'come into the garden'],
-    'Walt Whitman': ['o captain', 'when lilacs last', 'song of myself', 'i hear america singing', 'a noiseless patient spider', "learn'd astronomer", 'crossing brooklyn ferry', 'out of the cradle', 'i sing the body electric', 'miracles', 'o me! o life', 'beat! beat! drums', 'the voice of the rain'],
+    'Alfred Lord Tennyson': ['in memoriam xxvii', 'ring out, wild bells', 'in memoriam cvi', 'in memoriam liv', 'in memoriam vii', 'ulysses', 'crossing the bar', 'the lady of shalott', 'break, break, break', 'tears, idle tears', 'the charge of the light brigade', 'tithonus', 'the kraken', 'now sleeps the crimson petal', 'the lotos-eaters', 'come into the garden'],
+    'Walt Whitman': ['o captain', 'when lilacs last', 'song of myself', 'i hear america singing', 'a noiseless patient spider', "learn'd astronomer", 'crossing brooklyn ferry', 'out of the cradle', 'i sing the body electric', 'o me! o life', 'beat! beat! drums', 'the voice of the rain'],
     'John Donne': ['death, be not proud', 'death be not proud', 'the sun rising', 'the sunne rising', 'the flea', 'forbidding mourning', 'the good-morrow', 'the canonization', 'batter my heart', 'the ecstasy', 'air and angels', 'go and catch a falling star', 'the relic', 'a hymn to god the father', 'the anniversary'],
-    'Elizabeth Barrett Browning': ['how do i love thee', 'sonnets from the portuguese', 'a musical instrument', 'grief', 'the cry of the children'],
+    'Elizabeth Barrett Browning': ['how do i love thee', 'sonnets from the portuguese', 'a musical instrument', 'the cry of the children'],
     'Robert Browning': ['my last duchess', 'meeting at night', 'parting at morning', 'home-thoughts', 'porphyria', 'the lost leader', 'a grammarian', 'andrea del sarto', 'love among the ruins', 'two in the campagna', 'rabbi ben ezra', 'childe roland'],
     'Gerard Manley Hopkins': ['pied beauty', 'the windhover', "god's grandeur", 'spring and fall', 'as kingfishers catch fire', 'binsey poplars', 'carrion comfort', 'the starlight night', 'inversnaid', 'heaven-haven', 'felix randal', 'no worst, there is none'],
     'W. B. Yeats': ['innisfree', 'when you are old', 'the second coming', 'sailing to byzantium', 'easter, 1916', 'the wild swans at coole', 'leda and the swan', 'cloths of heaven', 'the stolen child', 'salley gardens', 'an irish airman', 'the song of wandering aengus', 'among school children', 'no second troy', 'the fiddler of dooney'],
     'John Milton': ['on his blindness', 'when i consider how my light', 'paradise lost', 'lycidas', "l'allegro", 'il penseroso', 'on his deceased wife', 'methought i saw', 'on the late massacre', 'how soon hath time'],
     'Samuel Taylor Coleridge': ['kubla khan', 'the rime of the ancient mariner', 'frost at midnight', 'this lime-tree bower', 'dejection: an ode', 'christabel', 'the eolian harp', 'work without hope'],
     'Robert Burns': ['a red, red rose', 'to a mouse', 'auld lang syne', 'to a louse', 'john anderson', 'ae fond kiss', 'a man\'s a man', 'tam o\' shanter', 'highland mary', 'my heart\'s in the highlands'],
-    'Edgar Allan Poe': ['the raven', 'annabel lee', 'a dream within a dream', 'alone', 'to helen', 'the bells', 'eldorado', 'lenore', 'ulalume', 'the city in the sea', 'sonnet—to science', 'sonnet to science'],
-    'Christina Rossetti': ['remember', 'mid-winter', 'goblin market', 'up-hill', 'a birthday', 'echo', 'song', 'who has seen the wind', 'in an artist\'s studio', 'a better resurrection', 'when i am dead'],
-    'Andrew Marvell': ['to his coy mistress', 'the garden', 'the definition of love', 'bermudas', 'the mower', 'an horatian ode'],
-    'George Herbert': ['love (iii)', 'love bade me welcome', 'the collar', 'easter wings', 'virtue', 'the pulley', 'prayer', 'redemption', 'the flower', 'jordan'],
+    'Edgar Allan Poe': ['the raven', 'annabel lee', 'a dream within a dream', 'to helen', 'the bells', 'eldorado', 'lenore', 'ulalume', 'the city in the sea', 'sonnet—to science', 'sonnet to science'],
+    'Christina Rossetti': ['mid-winter', 'goblin market', 'up-hill', 'a birthday', 'who has seen the wind', 'in an artist\'s studio', 'a better resurrection', 'when i am dead'],
+    'Andrew Marvell': ['to his coy mistress', 'the definition of love', 'bermudas', 'an horatian ode'],
+    'George Herbert': ['love (iii)', 'love bade me welcome', 'the collar', 'easter wings', 'the pulley', ],
     'Emily Bronte': ['no coward soul', 'remembrance', 'the old stoic', 'love and friendship', 'often rebuked', 'spellbound', 'the night is darkening'],
-    'Matthew Arnold': ['dover beach', 'the forsaken merman', 'the scholar-gipsy', 'shakespeare', 'requiescat', 'to marguerite', 'thyrsis'],
-    'Thomas Hardy': ['the darkling thrush', 'neutral tones', 'the convergence of the twain', 'the voice', 'hap', 'channel firing', 'in time of', 'the oxen', 'afterwards', 'during wind and rain'],
+    'Matthew Arnold': ['dover beach', 'the forsaken merman', 'the scholar-gipsy', 'to marguerite', 'thyrsis'],
+    'Thomas Hardy': ['the darkling thrush', 'neutral tones', 'the convergence of the twain', 'channel firing', 'in time of', 'the oxen', 'afterwards', 'during wind and rain'],
     'A. E. Housman': ['loveliest of trees', 'when i was one-and-twenty', 'to an athlete dying young', 'is my team ploughing', 'into my heart an air', 'with rue my heart is laden', 'terence, this is stupid stuff', 'on wenlock edge'],
-    'Rudyard Kipling': ['if—', 'if-', 'recessional', 'gunga din', 'mandalay', 'the white man', 'tommy', 'the gods of the copybook', 'a smuggler\'s song'],
+    'Rudyard Kipling': ['if—', 'if-', 'recessional', 'gunga din', 'mandalay', 'the white man', 'the gods of the copybook', 'a smuggler\'s song'],
     'Wilfred Owen': ['dulce et decorum', 'anthem for doomed youth', 'futility', 'strange meeting', 'exposure', 'insensibility', 'the send-off', 'disabled'],
     'Henry Wadsworth Longfellow': ['a psalm of life', 'paul revere', 'the arrow and the song', 'the tide rises', 'the village blacksmith', 'snow-flakes', 'the children\'s hour', 'evangeline', 'the song of hiawatha', 'my lost youth'],
-    'Ralph Waldo Emerson': ['concord hymn', 'the rhodora', 'brahma', 'days', 'each and all', 'the snow-storm', 'give all to love', 'the humble-bee'],
-    'Oscar Wilde': ['the ballad of reading gaol', 'requiescat', 'impression du matin', 'helas', 'symphony in yellow', 'the harlot\'s house'],
+    'Ralph Waldo Emerson': ['concord hymn', 'the rhodora', 'the snow-storm', 'give all to love', 'the humble-bee'],
+    'Oscar Wilde': ['the ballad of reading gaol', 'impression du matin', 'helas', 'symphony in yellow', 'the harlot\'s house'],
     'Robert Herrick': ['to the virgins', 'gather ye rosebuds', 'upon julia\'s clothes', 'delight in disorder', 'to daffodils', 'corinna\'s going a-maying', 'the argument of his book'],
     'Thomas Gray': ['elegy written in a country', 'ode on a distant prospect', 'ode on the death of a favourite cat', 'sonnet on the death of richard west'],
     'John Clare': ['i am', 'first love', 'the badger', 'the nightingale\'s nest', 'clock-a-clay', 'the mores'],
     'Edmund Spenser': ['amoretti', 'one day i wrote her name', 'prothalamion', 'epithalamion'],
     'Philip Sidney': ['astrophel', 'loving in truth', 'with how sad steps', 'leave me, o love', 'my true love hath my heart'],
     'Ben Jonson': ['song: to celia', 'drink to me only', 'on my first son', 'still to be neat', 'it is not growing like a tree', 'to the memory of my beloved'],
-    'Sara Teasdale': ['there will come soft rains', 'i shall not care', 'barter', 'stars', 'the look', 'august moonrise'],
-    'Rupert Brooke': ['the soldier', 'the old vicarage', 'the great lover', 'peace', 'the dead'],
-    'Edward Thomas': ['adlestrop', 'rain', 'the owl', 'tall nettles', 'lights out', 'old man', 'as the team\'s head-brass'],
-    'Henry Vaughan': ['the retreat', 'the world', 'they are all gone', 'peace', 'the night'],
+    'Sara Teasdale': ['there will come soft rains', 'i shall not care', 'august moonrise'],
+    'Rupert Brooke': ['the soldier', 'the old vicarage', 'the great lover', ],
+    'Edward Thomas': ['adlestrop', 'tall nettles', 'lights out', 'as the team\'s head-brass'],
+    'Henry Vaughan': ['the retreat', 'they are all gone', 'the night'],
     'William Cowper': ['the poplar field', 'the castaway', 'light shining out of darkness', 'god moves in a mysterious way', 'the solitude of alexander selkirk'],
     'Alexander Pope': ['an essay on man', 'an essay on criticism', 'ode on solitude', 'the rape of the lock', 'epistle to dr arbuthnot'],
     'Robert Louis Stevenson': ['requiem', 'my shadow', 'the land of counterpane', 'from a railway carriage', 'the vagabond', 'windy nights'],
-    'Paul Laurence Dunbar': ['we wear the mask', 'sympathy', 'i know why the caged bird', 'life', 'a negro love song'],
-    'Amy Lowell': ['patterns', 'september, 1918', 'a decade', 'madonna of the evening flowers', 'the taxi'],
+    'Paul Laurence Dunbar': ['we wear the mask', 'i know why the caged bird', 'a negro love song'],
+    'Amy Lowell': ['september, 1918', 'a decade', 'madonna of the evening flowers', ],
     'Stephen Crane': ['in the desert', 'a man said to the universe', 'war is kind', 'i saw a man pursuing the horizon', 'black riders'],
     'Lewis Carroll': ['jabberwocky', 'the walrus and the carpenter', 'you are old, father william', 'the hunting of the snark', 'how doth the little crocodile'],
     'Edward Lear': ['the owl and the pussy-cat', 'the jumblies', 'the dong with a luminous nose', 'the pobble who has no toes'],
     'Walter Scott': ['lochinvar', 'breathes there the man', 'proud maisie', 'the lady of the lake', 'marmion'],
-    'Johann Wolfgang von Goethe': ['erlkönig', 'erlkonig', 'prometheus', 'ganymed', 'heidenröslein', 'heidenroslein', 'mailied', 'willkommen und abschied', 'gefunden', 'wandrers nachtlied', 'ein gleiches', 'an den mond', 'selige sehnsucht', 'der zauberlehrling', 'mignon', 'grenzen der menschheit', 'das göttliche', 'das gottliche', 'gingo biloba', 'ginkgo biloba', 'nähe des geliebten', 'nahe des geliebten', 'der fischer', 'der könig in thule', 'der konig in thule'],
+    'Johann Wolfgang von Goethe': ['erlkönig', 'erlkonig', 'ganymed', 'heidenröslein', 'heidenroslein', 'mailied', 'willkommen und abschied', 'gefunden', 'wandrers nachtlied', 'ein gleiches', 'an den mond', 'selige sehnsucht', 'der zauberlehrling', 'grenzen der menschheit', 'das göttliche', 'das gottliche', 'gingo biloba', 'ginkgo biloba', 'nähe des geliebten', 'nahe des geliebten', 'der fischer', 'der könig in thule', 'der konig in thule'],
     'Heinrich Heine': ['ich weiß nicht, was soll es bedeuten', 'ich weiss nicht, was soll es bedeuten', 'ein fichtenbaum', 'du bist wie eine blume', 'im wunderschönen monat mai', 'im wunderschonen monat mai', 'auf flügeln des gesanges', 'auf flugeln des gesanges', 'die grenadiere', 'ein jüngling liebt ein mädchen', 'ein jungling liebt ein madchen', 'aus meinen tränen sprießen', 'die rose, die lilie', 'das meer erglänzte', 'leise zieht durch mein gemüt', 'nachtgedanken', 'die lorelei'],
-    'Rainer Maria Rilke': ['der panther', 'herbsttag', 'herbst', 'archaïscher torso', 'archaischer torso', 'das karussell', 'ich lebe mein leben in wachsenden ringen', 'liebes-lied', 'der schwan', 'römische fontäne', 'romische fontane', 'die flamingos', 'der ball', 'blaue hortensie', 'erste elegie', 'wer, wenn ich schriee'],
-    'Friedrich Hölderlin': ['hälfte des lebens', 'halfte des lebens', 'an die parzen', 'hyperions schicksalslied', 'brod und wein', 'brot und wein', 'patmos', 'der neckar', 'abendphantasie', 'andenken', 'heidelberg', 'da ich ein knabe war', 'die eichbäume', 'lebenslauf', 'sokrates und alcibiades', 'menons klagen um diotima'],
-    'Joseph von Eichendorff': ['mondnacht', 'sehnsucht', 'der frohe wandersmann', 'wem gott will rechte gunst', 'wünschelrute', 'wunschelrute', 'schläft ein lied', 'abschied', 'zwielicht', 'in einem kühlen grunde', 'das zerbrochene ringlein', 'lockung', 'weihnachten', 'nachts', 'im abendrot'],
-    'Friedrich Schiller': ['an die freude', 'die bürgschaft', 'die burgschaft', 'das lied von der glocke', 'der handschuh', 'nänie', 'nanie', 'der taucher', 'die götter griechenlandes', 'die worte des glaubens', 'hoffnung', 'das ideal und das leben', 'der ring des polykrates', 'die kraniche des ibykus'],
-    'Eduard Mörike': ["er ist's", 'er ists', 'septembermorgen', 'um mitternacht', 'gebet', 'auf eine lampe', 'verborgenheit', 'das verlassene mägdlein', 'in der frühe', 'denk es, o seele', 'im frühling'],
+    'Rainer Maria Rilke': ['der panther', 'herbsttag', 'archaïscher torso', 'archaischer torso', 'das karussell', 'ich lebe mein leben in wachsenden ringen', 'liebes-lied', 'der schwan', 'römische fontäne', 'romische fontane', 'die flamingos', 'der ball', 'blaue hortensie', 'erste elegie', 'wer, wenn ich schriee'],
+    'Friedrich Hölderlin': ['hälfte des lebens', 'halfte des lebens', 'an die parzen', 'hyperions schicksalslied', 'brod und wein', 'brot und wein', 'patmos', 'der neckar', 'abendphantasie', 'andenken', 'da ich ein knabe war', 'die eichbäume', 'lebenslauf', 'sokrates und alcibiades', 'menons klagen um diotima'],
+    'Joseph von Eichendorff': ['mondnacht', 'der frohe wandersmann', 'wem gott will rechte gunst', 'wünschelrute', 'wunschelrute', 'schläft ein lied', 'zwielicht', 'in einem kühlen grunde', 'das zerbrochene ringlein', 'lockung', 'im abendrot'],
+    'Friedrich Schiller': ['an die freude', 'die bürgschaft', 'die burgschaft', 'das lied von der glocke', 'der handschuh', 'nänie', 'nanie', 'der taucher', 'die götter griechenlandes', 'die worte des glaubens', 'das ideal und das leben', 'der ring des polykrates', 'die kraniche des ibykus'],
+    'Eduard Mörike': ["er ist's", 'er ists', 'septembermorgen', 'um mitternacht', 'auf eine lampe', 'verborgenheit', 'das verlassene mägdlein', 'in der frühe', 'denk es, o seele', 'im frühling'],
     'Novalis': ['hymnen an die nacht', 'wenn nicht mehr zahlen und figuren'],
     'Georg Trakl': ['grodek', 'verklärter herbst', 'verklarter herbst', 'ein winterabend', 'der herbst des einsamen', 'im winter', 'de profundis', 'helian', 'sebastian im traum', 'abendlied'],
-    'Charles Baudelaire': ["l'albatros", 'correspondances', 'harmonie du soir', "l'invitation au voyage", 'spleen', 'recueillement', 'à une passante', 'a une passante', 'élévation', 'elevation', 'hymne à la beauté', 'le chat', 'une charogne', 'au lecteur', 'le voyage', 'enivrez-vous', "l'homme et la mer", 'les phares', 'la vie antérieure'],
+    'Charles Baudelaire': ["l'albatros", 'correspondances', 'harmonie du soir', "l'invitation au voyage", 'recueillement', 'à une passante', 'a une passante', 'élévation', 'elevation', 'hymne à la beauté', 'le chat', 'une charogne', 'au lecteur', 'enivrez-vous', "l'homme et la mer", 'les phares', 'la vie antérieure'],
     'Giacomo Leopardi': ["l'infinito", 'a silvia', 'alla luna', 'il sabato del villaggio', 'la ginestra', 'canto notturno', 'la sera del dì di festa', 'a se stesso', 'le ricordanze', 'il passero solitario', 'la quiete dopo la tempesta'],
     'Francesco Petrarca': ['solo et pensoso', 'solo e pensoso', "erano i capei d'oro", 'chiare, fresche et dolci acque', 'chiare, fresche e dolci', 'benedetto sia', "voi ch'ascoltate", 'pace non trovo', "la vita fugge"],
     'Dante Alighieri': ['inferno, canto i', 'inferno, canto iii', 'inferno, canto v', 'inferno, canto xxvi', 'inferno, canto xxxiii', 'inferno, canto xxxiv', 'purgatorio, canto i', 'purgatorio, canto xxx', 'paradiso, canto i', 'paradiso, canto xxxiii'],
-    'Friedrich Nietzsche': ['der tolle mensch', 'das grösste schwergewicht', 'das grosste schwergewicht', 'amor fati', 'wer mit ungeheuern kämpft', 'wer mit ungeheuern kampft', 'was mich nicht umbringt', 'gott ist todt', 'gott ist tot', 'ohne musik wäre das leben', 'ohne musik ware das leben', 'fröhliche wissenschaft 125', 'fröhliche wissenschaft 341', 'fröhliche wissenschaft 276', 'fröhliche wissenschaft 290', 'fröhliche wissenschaft 108', 'jenseits von gut und böse 146', 'jenseits von gut und böse 68', 'von den drei verwandlungen', 'vom lesen und schreiben', 'zarathustra\'s vorrede', 'das trunkne lied', 'vom wege des schaffenden', 'von der schenkenden tugend', 'götzen-dämmerung, sprüche und pfeile 8'],
+    'Friedrich Nietzsche': ['von den drei verwandlungen', 'der tolle mensch', 'das grösste schwergewicht', 'das grosste schwergewicht', 'amor fati', 'wer mit ungeheuern kämpft', 'wer mit ungeheuern kampft', 'was mich nicht umbringt', 'gott ist todt', 'gott ist tot', 'ohne musik wäre das leben', 'ohne musik ware das leben', 'fröhliche wissenschaft 125', 'fröhliche wissenschaft 341', 'fröhliche wissenschaft 276', 'fröhliche wissenschaft 290', 'fröhliche wissenschaft 108', 'jenseits von gut und böse 146', 'jenseits von gut und böse 68', 'von den drei verwandlungen', 'vom lesen und schreiben', 'zarathustra\'s vorrede', 'das trunkne lied', 'vom wege des schaffenden', 'von der schenkenden tugend', 'götzen-dämmerung, sprüche und pfeile 8'],
     'Laozi': ['第一章', '第八章', '第十一章', '第三十三章', '第六十四章', '第七十六章', '第八十一章'],
     'François de La Rochefoucauld': ['maxime 26', 'maxime 89', 'maxime 218', 'maxime 276', 'maxime 304', 'maxime 31', 'maxime 19'],
     'Blaise Pascal': ['pensée 277', 'pensée 347', 'pensée 139', 'pensée 72', 'pensée 206', 'pensée 233'],
@@ -168,13 +177,14 @@ FAMOUS = {
 
 def is_famous(author, title, first, work=''):
     keys = FAMOUS.get(author, [])
-    hay = fold(title + ' | ' + work + ' | ' + first[:400])
+    hay = fold(title + ' | ' + first[:400])
     for k in keys:
         if re.search(r'(?<![\w])' + re.escape(fold(k)) + r'(?![\w])', hay):
             return True
     return False
 
 
+PROSE_KINDS = {'Aphorismus', 'Maxime', 'Pensée', 'Rede', 'Epistula', 'Ὑπόμνημα', 'Chapter', 'Section', 'Kapitel', 'Hymne'}
 ITEMS = {}  # author -> list
 SEEN = {}   # author -> normalised first lines already kept
 
@@ -198,12 +208,13 @@ def add(author, work, title, lines, source, lang, default_cat, kind):
     first = next((l for l in lines if l.strip()), '')
     key = f'{author}|{work}|{title}|{first[:60]}'
     iid = slug(author)[:18] + '-' + hashlib.sha1(key.encode()).hexdigest()[:10]
+    strict = kind in PROSE_KINDS
     it = {'i': iid, 'a': author, 'w': work, 't': title, 'src': source, 'l': lang,
-          'c': categorise(text, default_cat), 'k': kind, 'x': lines}
+          'c': categorise(text, default_cat, lang, strict), 'k': kind, 'x': lines}
     if is_famous(author, title, first, work):
         it['f'] = 1
     ITEMS.setdefault(author, [])
-    fl = re.sub(r'[^a-z0-9]+', '', fold(first))[:48] + f'|{min(len(lines), 400) // 8}'
+    fl = re.sub(r'\W+', '', fold(first))[:48] + f'|{min(len(lines), 400) // 8}'
     seen = SEEN.setdefault(author, set())
     if fl in seen or any(x['i'] == iid for x in ITEMS[author][-50:]):
         return False
@@ -371,17 +382,16 @@ G = [
     ('Joseph von Eichendorff', 'gedichte', 'de', 'poems', 'Nature', 'Gedicht', None, {'n': 2}),
     ('Friedrich Schiller', 'gedichte', 'de', 'poems', 'Philosophy', 'Gedicht', None, {'n': 3}),
     ('Eduard Mörike', 'gedichte', 'de', 'poems', 'Nature', 'Gedicht', None, {'n': 2}),
-    ('Novalis', 'hymnen an die nacht', 'de', 'poems', 'Philosophy', 'Hymne', 43821, {'work': 'Hymnen an die Nacht'}),
+    ('Novalis', 'hymnen an die nacht', 'de', 'titled_prose', 'Philosophy', 'Hymne', 43821, {'work': 'Hymnen an die Nacht', 'num': 'poems'}),
     ('Georg Trakl', 'gedichte', 'de', 'poems', 'Nature', 'Gedicht', 40221, {'work': 'Gedichte'}),
     ('Georg Trakl', 'sebastian im traum', 'de', 'poems', 'Nature', 'Gedicht', None, {}),
     ('Charles Baudelaire', 'fleurs du mal', 'fr', 'poems', 'Love', 'Poème', 6099, {'work': 'Les Fleurs du mal'}),
     ('Charles Baudelaire', 'petits poèmes en prose', 'fr', 'titled_prose', 'Philosophy', 'Poème en prose', None, {}),
     ('Paul Verlaine', 'oeuvres complètes', 'fr', 'poems', 'Love', 'Poème', 15112, {}),
     ('Arthur Rimbaud', 'poésies', 'fr', 'poems', 'Nature', 'Poème', None, {'n': 2}),
-    ('Victor Hugo', 'contemplations', 'fr', 'poems', 'Philosophy', 'Poème', None, {}),
     ('Giacomo Leopardi', 'canti', 'it', 'poems', 'Philosophy', 'Canto', 55236, {'work': 'Canti'}),
     ('Francesco Petrarca', 'rime', 'it', 'poems', 'Love', 'Sonetto', None, {'num': 'poems'}),
-    ('William Wordsworth', 'lyrical ballads', 'en', 'poems', 'Nature', 'Poem', None, {'n': 3}),
+    ('William Wordsworth', 'lyrical ballads', 'en', 'poems', 'Nature', 'Poem', None, {'n': 3, 'exclude': ['marinere', 'mariner', 'foster-mother', 'nightingale', 'dungeon', 'love']}),
     ('William Wordsworth', 'poems', 'en', 'poems', 'Nature', 'Poem', None, {'n': 3}),
     ('John Keats', '1820', 'en', 'poems', 'Nature', 'Poem', 23684, {'work': 'Poems Published in 1820'}),
     ('John Keats', 'poems', 'en', 'poems', 'Nature', 'Poem', None, {'n': 2}),
@@ -407,13 +417,19 @@ G = [
     ('Walt Whitman', 'leaves of grass', 'en', 'poems', 'Philosophy', 'Poem', 1322, {'work': 'Leaves of Grass'}),
     ('John Donne', 'poems', 'en', 'poems', 'Love', 'Poem', None, {'n': 2}),
     ('Alfred Lord Tennyson', 'poems', 'en', 'poems', 'Philosophy', 'Poem', None, {'n': 2}),
-    ('Alfred Lord Tennyson', 'in memoriam', 'en', 'poems', 'Philosophy', 'Poem', None, {'num': 'poems'}),
+    ('Alfred Lord Tennyson', 'en', 'poems', 'Philosophy', 'Poem', None, {'num': 'poems'}),
     ('Robert Frost', 'north of boston', 'en', 'poems', 'Nature', 'Poem', None, {'skip': True}),
 ]
 
 
 def surname(author):
     return fold(author.replace('Lord ', '').split()[-1])
+
+
+def name_ok(text, author):
+    t = fold(text)
+    toks = [fold(x) for x in author.replace('Lord ', '').split() if len(x) > 2 and x.lower() not in ('von', 'van', 'de', 'la', 'du')]
+    return all(x in t for x in [toks[0], toks[-1]]) if len(toks) > 1 else (toks[0] in t if toks else True)
 
 
 CATALOG = None
@@ -462,7 +478,7 @@ def catalog_ids(author, words, lang, n):
     hits = []
     for gid, entry, l in cat:
         by = entry.split(', by ')
-        if len(by) < 2 or sn not in by[-1]:
+        if len(by) < 2 or sn not in by[-1] or not name_ok(by[-1], author):
             continue
         if not all(w in by[0] for w in ws):
             continue
@@ -568,6 +584,9 @@ def prose_like(lines):
     return longish > 0.6 and lower > 0.3
 
 
+EXCLUDE = []
+
+
 def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stanzas'):
     bl = [b for b in blocks_of(text) if not re.match(r'^\s*(\[|\(\d+\)|\*\s*\*)', b[1][0])]
     units, section, title, body = [], '', None, []
@@ -595,6 +614,14 @@ def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stan
         if is_title_block(gap, lines, 2):
             nxt = bl[i + 1] if i + 1 < len(bl) else None
             nxt2 = bl[i + 2] if i + 2 < len(bl) else None
+            if prose and nxt and nxt2 and not is_num and len(nxt[1]) == 1 and len(nxt[1][0].strip()) <= 70 and not NUMERAL.match(nxt[1][0]):
+                nx2 = bl[i + 3] if NUMERAL.match(nxt2[1][0]) and i + 3 < len(bl) else nxt2
+                if len(nx2[1]) >= 2 or len(nx2[1][0]) > 80:
+                    flush()
+                    section = ' '.join(x.strip() for x in lines).rstrip('.')
+                    title, body = None, []
+                    i += 1
+                    continue
             if nxt and nxt2 and not is_num and heading_like(nxt) and not heading_like(nxt2):
                 nxt_num = bool(NUMERAL.match(nxt[1][0]))
                 if (nxt_num and numbered == 'poems') or (not nxt_num and first.isupper() and nxt[1][0].strip().isupper()):
@@ -630,6 +657,15 @@ def split_titled(text, author, work, src, lang, cat, kind, prose, numbered='stan
         if len(verse) < 12 and BOILER.search(joined):
             continue
         if fold(title.strip(' .')) == fold(work) and len(verse) < 6:
+            continue
+        if fold(title.strip(' .')) in (fold(author), fold(author.split()[-1])):
+            continue
+        caps = sum(1 for l in verse if l.strip().isupper()) / len(verse)
+        if caps >= 0.5:
+            continue
+        if len(re.findall(r'\b(price|cloth|crown 8vo|8vo|12mo|post free|illustrated|vols?\.|net\b|\d+s\. ?\d*d\.?)', joined, re.I)) >= 2:
+            continue
+        if any(x and (fold(title).strip(' .') == x or (len(x) > 6 and x in fold(title))) for x in EXCLUDE):
             continue
         if not prose:
             if len(verse) < 3 and len(' '.join(verse)) < 80:
@@ -675,14 +711,24 @@ def split_aphorisms(text, author, work, src, lang, cat, kind):
                 pending_head = ''
                 continue
         s = l.strip()
-        if s and len(s) < 70 and not s.endswith((',', ';', ':')) and idx > 0 and not lines[idx - 1].strip() and (idx + 1 < len(lines) and not lines[idx + 1].strip()) and not re.match(r'^\d', s):
+        if s and idx > 0 and not lines[idx - 1].strip() and (idx + 1 < len(lines) and not lines[idx + 1].strip()) and not re.match(r'^\d', s) and (
+                (s.isupper() and len(s) < 80) or re.search(r'(Hauptst|Buch|Theil|Abtheilung|Livre|Partie|Chapitre|Maximes|Réflexions|Sprüche)', s) or (len(s) <= 45 and s.endswith('.') and len(s.split()) <= 6)):
             pending_head = s
         if n_cur is not None:
             cur.append(l)
     if n_cur is not None:
         units.append((section_for, n_cur, cur))
+    # numbering may restart; the longest run is the main sequence
+    groups, g = [], -1
+    for u in units:
+        if u[1] == 1 or g < 0:
+            groups.append([])
+            g += 1
+        groups[g].append(u)
+    main = max(range(len(groups)), key=lambda i: len(groups[i])) if groups else 0
+    tagged = [(gi, u) for gi, grp in enumerate(groups) for u in grp]
     kept = 0
-    for section, n, body in units:
+    for gi, (section, n, body) in tagged:
         paras, buf = [], []
         for l in body:
             if l.strip():
@@ -697,9 +743,12 @@ def split_aphorisms(text, author, work, src, lang, cat, kind):
             paras.pop()
         if not paras or len(' '.join(paras)) > 12000:
             continue
-        label = {'Maxime': 'Maxime', 'Pensée': 'Pensée'}.get(kind)
+        label = {'Maxime': 'Maxime', 'Pensée': 'Pensée'}.get(kind) or work
         sec = section.strip(' .') if section and fold(section) not in fold(work) else ''
-        t = f'{label} {n}' if label and not sec else f'{work} {n}' if not sec else f'{sec} {n}' if label else f'{work} {n}'
+        if gi == main or len(groups) == 1:
+            t = f'{label} {n}'
+        else:
+            t = f'{sec} {n}' if sec else f'{label}, Teil {gi + 1}, {n}'
         w = f'{work} · {sec}' if sec else work
         if add(author, w, t, paras, src, lang, cat, kind):
             kept += 1
@@ -837,7 +886,7 @@ def author_ok(raw, author):
     sn = surname(author)
     m = re.search(r'^Author:\s*(.+)$', head, re.M)
     if m:
-        return sn in fold(m.group(1))
+        return sn in fold(m.group(1)) and name_ok(m.group(1), author)
     return sn in fold(head)
 
 
@@ -867,6 +916,7 @@ def gutenberg():
             title = m.group(1).strip() if m else words
             work = opt.get('work') or re.sub(r'\s*\(.*?\)', '', re.split(r'[:;]', title)[0]).strip()
             src = f'Project Gutenberg #{bid}'
+            EXCLUDE[:] = opt.get('exclude', [])
             if parser == 'poems':
                 k = split_titled(text, author, work, src, lang, cat, kind, prose=False, numbered=opt.get('num', 'stanzas'))
             elif parser == 'titled_prose':
