@@ -732,7 +732,20 @@ def roman_int(r):
 def split_aphorisms(text, author, work, src, lang, cat, kind, roman=False):
     lines = [clean_line(l) for l in text.split('\n')]
     num_line = re.compile(r'^\s*(\d{1,4}|[IVXLC]{1,7})\s*\.?\s*$' if roman else r'^\s*(\d{1,4})\s*\.?\s*$')
-    num_start = re.compile(r'^\s*(\d{1,4}|[IVXLC]{1,7})\.\s+(\S.*)$' if roman else r'^\s*(\d{1,4})\.\s+(\S.*)$')
+    num_start = re.compile(r'^\s*(\d{1,4}|[IVXLC]{1,7})\.(?:\s+|\s*—\s*)(\S.*)$' if roman else r'^\s*(\d{1,4})\.\s+(\S.*)$')
+    if roman:
+        # translations: drop the translator's bracketed notes
+        out, depth = [], 0
+        for l in lines:
+            st = l.strip()
+            if depth == 0 and st.startswith('['):
+                depth = 1
+            if depth == 0:
+                out.append(l)
+            if depth and st.endswith(']'):
+                depth = 0
+                out.append('')
+        lines = out
     units, cur, n_cur, last, section, pending_head = [], [], None, 0, '', ''
     for idx, l in enumerate(lines):
         m = num_line.match(l) or num_start.match(l)
@@ -1166,12 +1179,13 @@ def wikisource(langs):
 # author of the originals, language of the translation, how to find the book, parser, translator to check, key mapping
 TRANSLATIONS = [
     {'author': 'Dante Alighieri', 'lang': 'en', 'words': 'divine comedy', 'by': 'dante', 'translator': 'longfellow', 'parser': 'dante', 'n': 6},
+    {'author': 'Marcus Aurelius', 'lang': 'en', 'words': 'thoughts', 'by': 'aurelius', 'translator': '', 'parser': 'aph_books', 'n': 3},
     {'author': 'Marcus Aurelius', 'lang': 'en', 'words': 'meditations', 'by': 'aurelius', 'translator': '', 'parser': 'aph_books', 'n': 3},
     {'author': 'Marcus Aurelius', 'lang': 'de', 'words': 'selbstbetrachtungen', 'by': 'aurelius', 'translator': '', 'parser': 'aph_books', 'n': 2},
     {'author': 'Epictetus', 'lang': 'en', 'words': 'enchiridion', 'by': 'epictetus', 'translator': '', 'parser': 'aph', 'n': 3},
     {'author': 'Epictetus', 'lang': 'de', 'words': 'handbüchlein', 'by': 'epiktet', 'translator': '', 'parser': 'aph', 'n': 2},
     {'author': 'Laozi', 'lang': 'de', 'words': 'tao', 'by': 'lao', 'translator': '', 'parser': 'aph', 'n': 3},
-    {'author': 'Laozi', 'lang': 'en', 'words': 'tao', 'by': 'lao', 'translator': '', 'parser': 'aph', 'n': 3},
+    {'author': 'Laozi', 'lang': 'en', 'words': 'tao', 'by': 'lao', 'translator': '', 'parser': 'legge', 'n': 3},
     {'author': 'Friedrich Nietzsche', 'lang': 'en', 'words': 'beyond good and evil', 'by': 'nietzsche', 'translator': '', 'parser': 'aph', 'n': 2, 'work': 'Jenseits von Gut und Böse'},
     {'author': 'Friedrich Nietzsche', 'lang': 'en', 'words': 'human', 'by': 'nietzsche', 'translator': '', 'parser': 'aph', 'n': 2, 'work': 'Menschliches, Allzumenschliches'},
     {'author': 'Friedrich Nietzsche', 'lang': 'en', 'words': 'twilight', 'by': 'nietzsche', 'translator': '', 'parser': 'aph', 'n': 2, 'work': 'Götzen-Dämmerung'},
@@ -1191,6 +1205,32 @@ def tr_units(spec, text):
     ITEMS.pop(tmp, None)
     SEEN.pop(tmp, None)
     out = {}
+    if spec['parser'] == 'legge':
+        # "1. 1. The Tao that can be trodden ..." starts chapter 1; later "2." lines are verses
+        cur, n, last = [], None, 0
+        for l in text.split('\n'):
+            m = re.match(r'^\s*(?:Ch\.\s*)?(\d{1,2})\.\s+1\.\s+(.*)$', l)
+            if m and int(m.group(1)) == last + 1:
+                if n:
+                    out[(0, n)] = cur
+                n, last, cur = int(m.group(1)), int(m.group(1)), ['1. ' + m.group(2).strip()]
+                continue
+            if n:
+                cur.append(l.strip())
+        if n:
+            out[(0, n)] = cur
+        for k in list(out):
+            paras, buf = [], []
+            for l in out[k]:
+                if l:
+                    buf.append(l)
+                elif buf:
+                    paras += [' '.join(buf), '']
+                    buf = []
+            if buf:
+                paras.append(' '.join(buf))
+            out[k] = [p for p in paras][:-1] if paras and paras[-1] == '' else paras
+        return out
     if spec['parser'] == 'dante':
         split_dante(text, tmp, '', '', 'en', 'Philosophy', 'Canto')
         book = fold(spec.get('_title', ''))
@@ -1246,7 +1286,7 @@ def orig_key(spec, it):
         if k[0] == 'p' and len(k) >= 4:              # Perseus book.chapter
             return ('b', k[2], k[3])
         return None
-    if p in ('aph', 'letters'):
+    if p in ('aph', 'letters', 'legge'):
         if k[0] == 'a':
             if spec.get('work') and k[1] != spec['work']:
                 return None
