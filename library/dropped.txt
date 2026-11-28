@@ -81,9 +81,15 @@ Annette von Droste-Hülshoff |  | Das Fräulein von Rodenschild | if not verse: 
 Annette von Droste-Hülshoff |  | Der Knabe im Moor | if not verse: | 
 Annette von Droste-Hülshoff |  | Von Annette E. Freiin von Droste zu Hülshoff | if len(verse) < 3 and len( .join(verse)) < 80: | Wo ist die Hand so zart, daß ohne Irren
 Annette von Droste-Hülshoff |  | · אִם תַּעַבּוֹר בַּמָקוֹם הַזֶה יִפְגַע בָּךְ כַּ | if len(verse) < 3 and len( .join(verse)) < 80: | Ein Kindelein so löbelich
+Annette von Droste-Hülshoff |  | A | if len(verse) < 3 and len( .join(verse)) < 80: | „So gern hätt’ ich ein schönes Lied gemacht
+Annette von Droste-Hülshoff |  | Einfahrt zum Schloß Hülshoff. Das Rüschhaus | if len(verse) < 3 and len( .join(verse)) < 80: | Dir, Vaterhaus mit deinen Türmen,
+Annette von Droste-Hülshoff |  | Annette von Droste-Hülshoff in ihrem 32. Lebensjah | if len(verse) < 3 and len( .join(verse)) < 80: | „So an seiner Jugend scheide
+Annette von Droste-Hülshoff |  | Das Fürstenhäuschen bei Meersburg | if len(verse) < 3 and len( .join(verse)) < 80: | „Wer eine ernste Fahrt beginnt,
 Annette von Droste-Hülshoff |  | Locke und Lied | if not verse: | 
 Christian Morgenstern |  | Die drei Spatzen | if not verse: | 
-Christian Morgenstern |  | Galgenlieder | if len(verse) < 3 and len( .join(verse)) < 80: | Laß die Moleküle rasen,
+Christian Morgenstern |  | Wie die Galgenlieder entstanden | if len(verse) < 3 and len( .join(verse)) < 80: | Laß die Moleküle rasen,
+Christian Morgenstern |  | So wie ein Mensch, am trüben Tag, der Sonne vergiß | if len(verse) < 3 and len( .join(verse)) < 80: | So wie ein Mensch, am trüben Tag, der Sonne
+Christian Morgenstern |  | Überwinde! Jede Stunde, | if not verse: | 
 Clemens Brentano |  | Kennt ihr das Fräulein Dienchen nicht | if not verse: | 
 Clemens Brentano |  | Nach großem Leid | if not verse: | 
 Clemens Brentano | Romanzen vom Rosenkranz | Einleitung | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | In weiter Kammer schlief ich und die Brüder
@@ -112,6 +118,23 @@ Friedrich Hölderlin |  | An die Parzen | if not verse: |
 Friedrich Hölderlin |  | An die jungen Dichter | if not verse: | 
 Friedrich Hölderlin |  | An eine Rose | if not verse: | 
 Friedrich Hölderlin |  | An unsre Dichter | if not verse: | 
+Friedrich Hölderlin | Antigonae | Erste Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Zweite Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Dritte Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Zweiter Akt | drama scene | 
+Friedrich Hölderlin | Antigonae | Erste Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Zweite Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Dritter Akt | drama scene | 
+Friedrich Hölderlin | Antigonae | Erste Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Zweite Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Dritte Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Erste Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Zweite Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Dritte Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Fünfter Akt | drama scene | 
+Friedrich Hölderlin | Antigonae | Erste Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Zweite Szene | drama scene | 
+Friedrich Hölderlin | Antigonae | Dritte Szene | drama scene | 
 Friedrich Hölderlin |  | Das Unverzeihliche | if not verse: | 
 Friedrich Hölderlin |  | Der Winkel von Hahrdt | if not verse: | 
 Friedrich Hölderlin |  | Der gute Glaube | if not verse: | 
@@ -124,18 +147,149 @@ Friedrich Hölderlin |  | Diotima | if not verse: |
 Friedrich Hölderlin |  | Ehemals und Jetzt | if not verse: | 
 Friedrich Hölderlin |  | Einer abwesenden Freundin | if len(verse) < 3 and len( .join(verse)) < 80: | Edles Herz, du bist der Sterne
 Friedrich Hölderlin |  | Hälfte des Lebens | if not verse: | 
+Friedrich Hölderlin |  | Hölderlin | if fold(title.strip( .)) in (fold(author), fold(author.spl | Mit ihrem heil’gen Wetterschlage,
 Friedrich Hölderlin |  | Ihre Genesung | if not verse: | 
 Friedrich Hölderlin |  | Lebenslauf | if not verse: | 
+Friedrich Hölderlin |  | Morgenandacht | if len(verse) < 3 and len( .join(verse)) < 80: | „In jungen Tagen war ich des Morgens froh,
 Friedrich Hölderlin |  | Sokrates und Alcibiades | if not verse: | 
+Friedrich Hölderlin |  | HYPERION AN BELLARMIN | if len(verse) < 3 and len( .join(verse)) < 80: | Ihr wandelt droben im Licht
 Friedrich Rückert |  | Barbarossa | if not verse: | 
 Friedrich Rückert |  | Friedrich Rückert | if fold(title.strip( .)) in (fold(author), fold(author.spl | Alle groß und klein,
+Friedrich Rückert | Die Gartenlaube | Carl Heigel | if len(verse) < 3 and len( .join(verse)) < 80: | Noch nichts von winterlicher Trauer;
+Friedrich Rückert | Die Gartenlaube | Jean Paul auf dem Wege nach der Rollwenzelei | if len(verse) < 3 and len( .join(verse)) < 80: | „Mit dem Philister stirbt auch sein Ruhm. Du ewige Muse
+Friedrich Rückert | Die Gartenlaube | Zum Nordcap | if len(verse) < 3 and len( .join(verse)) < 80: | Läßt verzückt die Augen schweifen,
+Friedrich Rückert | Die Gartenlaube | Friedrich Rückert | if fold(title.strip( .)) in (fold(author), fold(author.spl | Alle groß und klein,
+Friedrich Rückert | Die Gartenlaube | Carl Heigel | if len(verse) < 3 and len( .join(verse)) < 80: | Noch nichts von winterlicher Trauer!
+Friedrich Rückert | Die Gartenlaube | Das Würmlein Schamir | if len(verse) < 3 and len( .join(verse)) < 80: | „damit das Gute wirke, wachse, fromme,
+Friedrich Rückert | Die Gartenlaube | Auf dem Spaziergang nach Syracus | if len(verse) < 3 and len( .join(verse)) < 80: | „Wo man singt, da laßt Euch fröhlich nieder,
+Friedrich Rückert | Die Gartenlaube | Deutschlands Barde und Brahmane | duplicate of an earlier source | „Bedeckt von Moos und Schorfe
+Friedrich Rückert | Die Gartenlaube | Fürst und Bauer | if len(verse) < 3 and len( .join(verse)) < 80: | „Das eben ist der Fluch der bösen That,
+Friedrich Rückert | Die Gartenlaube | Nach ungedruckten Privatmittheilungen zweier Zeitg | if len(verse) < 3 and len( .join(verse)) < 80: | Weint nicht um mich, beneidet mir mein Glück,
+Friedrich Rückert | Die Gartenlaube | Körner’s Fahrt von Zschocher nach Leipzig | if len(verse) < 12 and BOILER.search(joined): | Abschied vom Leben.
+Friedrich Rückert | Die Gartenlaube | Nr. 1 | if len(verse) < 3 and len( .join(verse)) < 80: | Horch auf! Die Ladung! Du verschrie’ner Strich,
+Friedrich Rückert | Die Gartenlaube | Frühlingslied | if len(verse) < 3 and len( .join(verse)) < 80: | Jede Blume ist ein Ton
+Friedrich Rückert | Die Gartenlaube | O Gott, wie blass sind deine Wangen! | if len(verse) < 3 and len( .join(verse)) < 80: | Worte giebt’s, die nie verhallen!
+Friedrich Rückert | Die Gartenlaube | An der See. November 1850 | if len(verse) < 3 and len( .join(verse)) < 80: | Nun sinken böse Sterne
+Friedrich Rückert | Die Gartenlaube | Nr. 5.0 Nicolaus Lenau | if len(verse) < 3 and len( .join(verse)) < 80: | „Wildverwachsne, dunkle Fichten,
+Friedrich Rückert | Die Gartenlaube | Erinnerung eines amerikanischen Freiwilligen | if len(verse) < 3 and len( .join(verse)) < 80: | Drum auf, drum auf, du deutsches Herz,
+Friedrich Rückert | Die Gartenlaube | Herman Schmid | if len(verse) < 3 and len( .join(verse)) < 80: | „Und Aepfelblüh’ und Weichselblüh’
+Friedrich Rückert | Die Gartenlaube | Ein Volksschwur | if len(verse) < 3 and len( .join(verse)) < 80: | Die wilde Jagd und die deutsche Jagd
+Friedrich Rückert | Die Gartenlaube | Die Einsegnung der Lützow’schen Freicorps in der s | if len(verse) < 3 and len( .join(verse)) < 80: | Wir treten hier in Gottes Haus
+Friedrich Rückert | Die Gartenlaube | Die Verheerungen eines Föhnsturmes | if len(verse) < 3 and len( .join(verse)) < 80: | Wenn der Sturm
+Friedrich Rückert | Die Gartenlaube | Eine Reise-Erinnerung | if len(verse) < 3 and len( .join(verse)) < 80: | „Aus brauner Kutte stiert voll Graus
+Friedrich Rückert | Die Gartenlaube | Für Theodor Körner’s Pflegerin | if len(verse) < 3 and len( .join(verse)) < 80: | Heil Dir, dem braven Mütterlein,
+Friedrich Rückert | Die Gartenlaube | Herman Schmid | if len(verse) < 3 and len( .join(verse)) < 80: | „Hier liegen drei Buchstaben,
+Friedrich Rückert | Die Gartenlaube | Die Uhr von Goethe | if len(verse) < 3 and len( .join(verse)) < 80: | ... edel sind der Götter Söhne schon,
+Friedrich Rückert | Die Gartenlaube | Hans Angelsen | if len(verse) < 3 and len( .join(verse)) < 80: | Zwar wild stürmt Nordens Ungewitter
+Friedrich Rückert | Die Gartenlaube | Herman Schmid | if len(verse) < 3 and len( .join(verse)) < 80: | „Ich bin einmal gewesen das, was Du heute bist;
+Friedrich Rückert | Die Gartenlaube | Die Chincha – Inseln an der peruanischen Küste | if len(verse) < 3 and len( .join(verse)) < 80: | Was die Väter geräuschlos begonnen,
+Friedrich Rückert | Die Gartenlaube | Herman Schmid | if len(verse) < 3 and len( .join(verse)) < 80: | „Wie schön ist nicht die Rosenblüh’,
+Friedrich Rückert | Die Gartenlaube | Eine Reliquie von Theodor Körner | if len(verse) < 3 and len( .join(verse)) < 80: | „Die Liebe ist der Güter höchstes nicht –
+Friedrich Rückert | Die Gartenlaube | Nr. 1. Am Königsee | if len(verse) < 3 and len( .join(verse)) < 80: | In Duft verklärt die ew’gen Berge stehen,
+Friedrich Rückert | Die Gartenlaube | Uhlandslinde | if len(verse) < 3 and len( .join(verse)) < 80: | Sie suchen und suchen ohne Ruh’,
+Friedrich Rückert | Die Gartenlaube | Wann, wann marschiren wir gen Norden? | if len(verse) < 3 and len( .join(verse)) < 80: | Wozu, Ihr Fürsten, Eure Heere,
+Friedrich Rückert | Die Gartenlaube | Georg Hirth | if len(verse) < 3 and len( .join(verse)) < 80: | „Als nun die Botschaft in das Reich ging,
+Friedrich Rückert | Die Gartenlaube | Nr. 1 | if len(verse) < 3 and len( .join(verse)) < 80: | „Was ihr den Geist der Zeiten heißt,
+Friedrich Rückert | Die Gartenlaube | Für die treue Pflegerin Theodor Körner’s | if len(verse) < 3 and len( .join(verse)) < 80: | Ich grüße Dich, Mütterlein.
+Friedrich Rückert | Die Gartenlaube | Arnold Ruge | if len(verse) < 3 and len( .join(verse)) < 80: | „Menschen ließ ich zurück und der Heimath freundliche Fluren
+Friedrich Rückert | Die Gartenlaube | Kunstketzereien | if len(verse) < 3 and len( .join(verse)) < 80: | Denn wer den Besten seiner Zeit genug
+Friedrich Rückert | Die Gartenlaube | Scenerie in Guldbrandsdalen | if len(verse) < 3 and len( .join(verse)) < 80: | „Hoch über allem Erdenleben,
+Friedrich Rückert | Die Gartenlaube | Eine unheimliche Seefahrt | if len(verse) < 3 and len( .join(verse)) < 80: | „Ich lag mit starrem Aug’, so träumt’ ich diese Nacht,
+Friedrich Rückert | Die Gartenlaube | H. A. Berlepsch | if len(verse) < 3 and len( .join(verse)) < 80: | „Seid umschlungen, Millionen,
+Friedrich Rückert | Die Gartenlaube | Nr. 3 | if len(verse) < 3 and len( .join(verse)) < 80: | „Herr, die Noth ist groß:
+Friedrich Rückert | Die Gartenlaube | Aus dem deutschen Turnerleben in Amerika vor Ausbr | if len(verse) < 3 and len( .join(verse)) < 80: | Motto: „Rühmend darf’s der Deutsche sagen,
+Friedrich Rückert | Die Gartenlaube | Deutschlands Turnern | if len(verse) < 3 and len( .join(verse)) < 80: | Ziemt wohl den Söhnen frohe Feier
+Friedrich Rückert | Die Gartenlaube | Am einundzwanzigsten Juni 1863 | if len(verse) < 3 and len( .join(verse)) < 80: | Es trübt sich zu, der Himmel blickt
+Friedrich Rückert | Die Gartenlaube | Ferdinand Raimund als Aschenmann | if len(verse) < 3 and len( .join(verse)) < 80: | Wandrer, steh’ still oder setze Dich nieder.
+Friedrich Rückert | Die Gartenlaube | Lose Blätter aus dem Tagebuche eines ernsten Komik | if len(verse) < 3 and len( .join(verse)) < 80: | Und schließt mich einst die Kunst aus ihrem Tempel aus,
+Friedrich Rückert | Die Gartenlaube | Wilhelm Jungermann | if len(verse) < 3 and len( .join(verse)) < 80: | „Blei und Pulver und Kanonen
+Friedrich Rückert | Die Gartenlaube | Erinnerungen an das dritte deutsche Turnfest zu Le | if len(verse) < 12 and BOILER.search(joined): | Der Gott, der Eisen wachsen ließ,
+Friedrich Rückert | Die Gartenlaube | Die Uebergabe der deutschen Schützenfahne am Gaben | if len(verse) < 3 and len( .join(verse)) < 80: | Des Vaterlands Größe, des Vaterlands Glück,
+Friedrich Rückert | Die Gartenlaube | Die deutsche Fahne vor dem Gabentempel zu La Chaux | if len(verse) < 3 and len( .join(verse)) < 80: | Hier ward ein alter Bund eneut,
+Friedrich Rückert | Die Gartenlaube | Blau-weiß-roth | if len(verse) < 3 and len( .join(verse)) < 80: | Blau wie der Himmel über uns sich ziehet,
+Friedrich Rückert | Die Gartenlaube | Livius Fürst | if len(verse) < 3 and len( .join(verse)) < 80: | „So – durch Begegnen, Finden, Namennennen,
+Friedrich Rückert | Die Gartenlaube | Die Frankfurter Jugendwehr | if len(verse) < 3 and len( .join(verse)) < 80: | Regt sich’s in Deutschland aller Orten.
+Friedrich Rückert | Die Gartenlaube | Theodor Körner’s erstes Gedicht | if len(verse) < 3 and len( .join(verse)) < 80: | An den Todt!
+Friedrich Rückert | Die Gartenlaube | Geizhälse unter den Ameisen | if len(verse) < 3 and len( .join(verse)) < 80: | Ihr Zappelfüßigen,
+Friedrich Rückert | Die Gartenlaube | Johannes Scherr | if len(verse) < 3 and len( .join(verse)) < 80: | Wenn heut’ ein Geist herniederstiege –
+Friedrich Rückert | Die Gartenlaube | Gärtnerantwort | if len(verse) < 3 and len( .join(verse)) < 80: | Erhabner, mächtig großer Herr,
+Friedrich Rückert | Die Gartenlaube | Nr. 9. Die Schrecken oder Geradflügler. Die Wanzen | if len(verse) < 3 and len( .join(verse)) < 80: | „Glücklich nenn’ ich dich, Cicade,
+Friedrich Rückert | Die Gartenlaube | Aufruf | if len(verse) < 3 and len( .join(verse)) < 80: | Friedrich Calinbach, gebürtig aus Würtemberg.
+Friedrich Rückert | Die Gartenlaube | Erinnerungen an den Waldkater | if len(verse) < 3 and len( .join(verse)) < 80: | „Dein Haupt will ich benetzen
+Friedrich Rückert | Die Gartenlaube | Sänger-Wahlspruch | if len(verse) < 3 and len( .join(verse)) < 80: | Lied und Liebe, Licht und Leben,
+Friedrich Rückert | Die Gartenlaube | Der mißhandelte Schiller | if len(verse) < 3 and len( .join(verse)) < 80: | ...Ich kenne Dich!
+Friedrich Rückert | Die Gartenlaube | Ein neues Andenken an das Leipziger Octoberfest | if len(verse) < 3 and len( .join(verse)) < 80: | Die Erste heißt lateinisch hinten;
+Friedrich Rückert | Die Gartenlaube | I | if len(verse) < 3 and len( .join(verse)) < 80: | „Aus Weinsbergs Friedhof hebet sich mein Grab,
+Friedrich Rückert | Die Gartenlaube | Coburgische Erinnerungen an König Leopold von Belg | if len(verse) < 3 and len( .join(verse)) < 80: | „Und nu’ muß ’s halt raus:
+Friedrich Rückert | Die Gartenlaube | Onkel und Neffe | if len(verse) < 3 and len( .join(verse)) < 80: | „Bei wem soll ich mich noch beklagen,
+Friedrich Rückert | Die Gartenlaube | Neuestes Zeloten-Gesangbuch | if len(verse) < 3 and len( .join(verse)) < 80: | Und wenn die Sünd’ wär’ noch so groß,
+Friedrich Rückert | Die Gartenlaube | Ein Kleinod der Romantik | if len(verse) < 3 and len( .join(verse)) < 80: | „In einem tiefen, grünen Thal
+Friedrich Rückert | Die Gartenlaube | Schloß Lichtenstein | if len(verse) < 3 and len( .join(verse)) < 80: | „Ein Bild, wie wenn die Wolke bricht,
+Friedrich Rückert | Die Gartenlaube | Carl Grunert als König Lear | if len(verse) < 3 and len( .join(verse)) < 80: | „Wenn statt des ungemeßnen Beifalls Rauschen
+Friedrich Rückert | Die Gartenlaube | Der rechte Capitän | if len(verse) < 3 and len( .join(verse)) < 80: | 1.
+Friedrich Rückert | Die Gartenlaube | II | if len(verse) < 3 and len( .join(verse)) < 80: | „Er bringt die Mutter um, die ihn gezeugt.“
+Friedrich Rückert | Die Gartenlaube | Ein Aschermittwoch unter Vagabunden | if len(verse) < 3 and len( .join(verse)) < 80: | „Wie viele von Euch sind schon im Gefängniß gewesen?“
+Friedrich Rückert | Die Gartenlaube | Künstler-Wandelungen | if len(verse) < 3 and len( .join(verse)) < 80: | „Ein Münich stand in seiner Zell’
+Friedrich Rückert | Die Gartenlaube | Nr. 21. Ein Wintervergnügen | if len(verse) < 3 and len( .join(verse)) < 80: | „Nasses Waidwerk, trock’ner Fischfang –
+Friedrich Rückert | Die Gartenlaube | v | if len(verse) < 3 and len( .join(verse)) < 80: | Da ward Alles leichenfarber
+Friedrich Rückert | Die Gartenlaube | Noch ein Geisterschwindel | if len(verse) < 3 and len( .join(verse)) < 80: | Ich höre rauschende Musik,
+Friedrich Rückert | Die Gartenlaube | Rudolf Gottschall | if len(verse) < 3 and len( .join(verse)) < 80: | Da steht des Dorfes armes Kind
+Friedrich Rückert | Die Gartenlaube | Die Waldbuße | if len(verse) < 3 and len( .join(verse)) < 80: | Es liegt daheim die Mutter krank,
+Friedrich Rückert | Die Gartenlaube | I | if len(verse) < 3 and len( .join(verse)) < 80: | „Reichshochgeborner Graf,
+Friedrich Rückert | Die Gartenlaube | Der kranke Verfasser des Walladmor | if len(verse) < 3 and len( .join(verse)) < 80: | Immer kannst Du ja nicht trinken,
+Friedrich Rückert | Die Gartenlaube | A. Traeger | if len(verse) < 3 and len( .join(verse)) < 80: | Ob alle Sterne treulos ihm gelogen,
+Friedrich Rückert | Die Gartenlaube | Johannes Scherr | if len(verse) < 3 and len( .join(verse)) < 80: | „Der alte Urstand der Natur kehrt wieder,
+Friedrich Rückert | Die Gartenlaube | Aus meinem Merkbuche | if len(verse) < 3 and len( .join(verse)) < 80: | Wenn Du kommst, um zu erfreuen,
+Friedrich Rückert | Die Gartenlaube | Die Bettenburg | if len(verse) < 3 and len( .join(verse)) < 80: | „Nicht lange, so suchest du
+Friedrich Rückert | Die Gartenlaube | A. Ewald | if len(verse) < 3 and len( .join(verse)) < 80: | Schadet ein Irrthum wohl? Nicht immer, aber das Irren,
+Friedrich Rückert | Die Gartenlaube | Dein | if len(verse) < 3 and len( .join(verse)) < 80: | „So machen wir uns Muth und Kraft
+Friedrich Rückert | Die Gartenlaube | Heimathsgruß der Gartenlaube an F. Freiligrath in  | if len(verse) < 3 and len( .join(verse)) < 80: | Wer lauschte einst am trauten Herde
+Friedrich Rückert | Die Gartenlaube | Erinnerung eines deutschen Seemanns | if len(verse) < 3 and len( .join(verse)) < 80: | „Mein schönes Fräulein, darf ich’s wagen,
+Friedrich Rückert | Die Gartenlaube | Otto Glagau | if len(verse) < 3 and len( .join(verse)) < 80: | Kein bess’res Leben ist
+Friedrich Rückert | Die Gartenlaube | 3. Ueber die Schönheit und Pflege der einzelnen Th | if len(verse) < 3 and len( .join(verse)) < 80: | Ich sah im Traum die Wesen groß und klein,
+Friedrich Rückert | Die Gartenlaube | Eine Katastrophe des Londoner Geldmarkts | if len(verse) < 3 and len( .join(verse)) < 80: | Nach dem Grabe
+Friedrich Rückert | Die Gartenlaube | In’s Auge Deinem Kinde! | if len(verse) < 3 and len( .join(verse)) < 80: | Lähmt Dir die schwerste aller Ketten,
+Friedrich Rückert | Die Gartenlaube | Der Einzug des neuen Pfarrers | if len(verse) < 3 and len( .join(verse)) < 80: | „Weil die Frau Pfarrerin ist so brav,
+Friedrich Rückert | Die Gartenlaube | 2. Der Ausmarsch | if len(verse) < 3 and len( .join(verse)) < 80: | Ueber’s Jahr, dann ist meine Zeit vorbei,
+Friedrich Rückert | Die Gartenlaube | Zu Hülfe! | if len(verse) < 3 and len( .join(verse)) < 80: | Es geht durch’s Land der Schrei der Noth; er will an jeden B
+Friedrich Rückert | Die Gartenlaube | Im ersten böhmischen Quartier | if len(verse) < 3 and len( .join(verse)) < 80: | Steh ich in finstrer Mitternacht
+Friedrich Rückert | Die Gartenlaube | Krokodile in München | if len(verse) < 3 and len( .join(verse)) < 80: | Im heil’gen Teich zu Singapur,
+Friedrich Rückert | Die Gartenlaube | I | if len(verse) < 3 and len( .join(verse)) < 80: | Wie sanft in diesen grünen Hallen
+Friedrich Rückert | Die Gartenlaube | Der Beherrscher eines Kleinstaates | if len(verse) < 3 and len( .join(verse)) < 80: | „Im deutsch-treu-biederen Sachsenland
+Friedrich Rückert | Die Gartenlaube | Für die Invaliden und Hinterlassenen der Gefallene | if len(verse) < 3 and len( .join(verse)) < 80: | ‚Deutsches Banner, Lied und Wort
+Friedrich Rückert | Die Gartenlaube | Dichter und Componist | if len(verse) < 3 and len( .join(verse)) < 80: | „Die Künstler waren damals arm,
+Friedrich Rückert | Die Gartenlaube | Den Samaritern der Wissenschaft | if len(verse) < 3 and len( .join(verse)) < 80: | Ihr legt auf’s Grab gefallener Helden
+Friedrich Rückert | Die Gartenlaube | Pariser Bilder | if len(verse) < 3 and len( .join(verse)) < 80: | „O Deutschland, meine ferne Liebe,
+Friedrich Rückert | Die Gartenlaube | Ein räthselhaftes Mädchen | if len(verse) < 3 and len( .join(verse)) < 80: | Ein Tischlein und ein leerer Schrein,
+Friedrich Rückert | Die Gartenlaube | Levin Schücking | if len(verse) < 3 and len( .join(verse)) < 80: | Wirfst Du den Stein – bedenke wohl,
+Friedrich Rückert | Die Gartenlaube | Arnold Schloenbach | if len(verse) < 3 and len( .join(verse)) < 80: | Der hohen Schwung’s die Freiheit stets gesungen,
+Friedrich Rückert | Die Gartenlaube | Der Empfang der heimkehrenden Krieger in der Resid | if len(verse) < 3 and len( .join(verse)) < 80: | Wirfst Du den Stein – bedenke wohl,
+Friedrich Rückert | Die Gartenlaube | g | if len(verse) < 3 and len( .join(verse)) < 80: | „O liebster, ach bester Director mein,
+Friedrich Rückert | Die Gartenlaube | Das Ständchen | if len(verse) < 3 and len( .join(verse)) < 80: | In dem Himmel ruht die Erde,
+Friedrich Rückert | Die Gartenlaube | Scharnhorst | if len(verse) < 3 and len( .join(verse)) < 80: | Und ob am Himmel schwarz und schwer
+Friedrich Rückert | Die Gartenlaube | Künstlerneid | if len(verse) < 3 and len( .join(verse)) < 80: | Denn wer durch Heurath kommt darein,
+Friedrich Rückert | Die Gartenlaube | Eine Werkstatt der Zeitgeschichte | if len(verse) < 3 and len( .join(verse)) < 80: | „Eine kurze Spanne Zeit
+Friedrich Rückert | Die Gartenlaube | Heine’s Krankheit | if len(verse) < 3 and len( .join(verse)) < 80: | „Du bist mein Weib und Kind zugleich.“
+Friedrich Rückert | Die Gartenlaube | 4. Oesterreichische Frauen | if len(verse) < 3 and len( .join(verse)) < 80: | „Wenn die Soldaten durch’s Städtlein marschiren,
+Friedrich Rückert | Die Gartenlaube | Oels | if len(verse) < 3 and len( .join(verse)) < 80: | Der Du Dich als „grauer Spatz“
+Friedrich Rückert | Die Gartenlaube | August Diezmann | if len(verse) < 3 and len( .join(verse)) < 80: | „Er ist ein Esel, lieber Werner!
+Friedrich Rückert | Die Gartenlaube | „Und Friede auf Erden.“ | if len(verse) < 3 and len( .join(verse)) < 80: | Und Friede war’s auf Erden wieder,
+Friedrich Rückert | Die Gartenlaube | Noch einmal vom lustigen Fritz | if len(verse) < 3 and len( .join(verse)) < 80: | „Ach Leser, nicht Poet bin ich,
+Friedrich Rückert | Die Gartenlaube | Paul Heyse | if len(verse) < 3 and len( .join(verse)) < 80: | „Des Schlängleins Kopf zerstoßt im Mörser,
+Friedrich Rückert | Die Gartenlaube | 1. Für Die im Trink- und Speisehause | if len(verse) < 3 and len( .join(verse)) < 80: | „Bescheidenheit, Bescheidenheit, verlaß mich nicht bei Tisch
+Friedrich Rückert | Die Gartenlaube | Drei Abende mit Ferdinand Hiller | if len(verse) < 3 and len( .join(verse)) < 80: | „Wenn Menschen auseinandergehn,
+Friedrich Rückert | Die Gartenlaube | Die Schweden kommen! | if len(verse) < 3 and len( .join(verse)) < 80: | „Nur einen Wunsch, nur ein Verlangen“,
+Friedrich Rückert | Die Gartenlaube | Trenck’s Trinkbecher | if len(verse) < 3 and len( .join(verse)) < 80: | „Mein Leser! wann Du mich auf diesem Becher siehst!
+Friedrich Rückert | Die Gartenlaube | „Die Schweden kommen!“ | if len(verse) < 3 and len( .join(verse)) < 80: | „Die Schweden kommen!“ All’ im Schloß hat dieser Schreckensr
 Friedrich Rückert |  | Die drei Gesellen | if not verse: | 
 Friedrich Rückert |  | Einladung auf Weihnachten | if len(verse) < 3 and len( .join(verse)) < 80: | Jeder kann sich die Welt betrachten
 Friedrich Rückert |  | Nachtrag | if len(verse) < 3 and len( .join(verse)) < 80: | Ich wollte mit dir schmollen,
 Friedrich Rückert |  | Frühlingslust | if len(verse) < 3 and len( .join(verse)) < 80: | Der Frühling lacht von grünen Höh’n,
 Friedrich Rückert |  | Herbstblumen | if not verse: | 
 Friedrich Rückert |  | Ich hatte Dich lieb! | if not verse: | 
+Friedrich Rückert | In Friedrich Rückert’s Haus | 1. Der letzte Gang zum Alten | duplicate of an earlier source | „Wenn Du Dich gestochen müd’ am Stechtisch,
 Friedrich Rückert |  | Wintersonne | if not verse: | 
+Friedrich Rückert |  | Oels | if len(verse) < 3 and len( .join(verse)) < 80: | Der Du Dich als „grauer Spatz“
 Friedrich Schiller |  | An die Astronomen | if not verse: | 
 Friedrich Schiller |  | An die Gesetzgeber | if not verse: | 
 Friedrich Schiller |  | Breite und Tiefe | if not verse: | 
@@ -671,6 +825,48 @@ Friedrich Schiller |  | Würden | if not verse: |
 Friedrich Schiller |  | Von der ästhetischen Größenschätzung | if len(verse) < 3 and len( .join(verse)) < 80: | ni faceret, maria ac terras coelumque profundum
 Friedrich Schiller |  | Zevs zu Herkules | if not verse: | 
 Georg Heym |  | Die Stadt | if not verse: | 
+Georg Heym |  | BERLIN I | if not verse: | 
+Georg Heym |  | BERLIN II | if not verse: | 
+Georg Heym |  | LAUBENFEST | if not verse: | 
+Georg Heym |  | DIE ZÜGE | if not verse: | 
+Georg Heym |  | BERLIN III | if not verse: | 
+Georg Heym |  | DER HUNGER | if not verse: | 
+Georg Heym |  | DIE GEFANGENEN I | if not verse: | 
+Georg Heym |  | DIE GEFANGENEN II | if not verse: | 
+Georg Heym |  | DER GOTT DER STADT | if not verse: | 
+Georg Heym |  | DIE VORSTADT | if not verse: | 
+Georg Heym |  | DIE DÄMONEN DER STÄDTE | if not verse: | 
+Georg Heym |  | DER BLINDE | if not verse: | 
+Georg Heym |  | DIE TOTE IM WASSER | if not verse: | 
+Georg Heym |  | DER SCHLÄFER IM WALDE | if not verse: | 
+Georg Heym |  | Bist Du nun tot? | if len(verse) < 3 and len( .join(verse)) < 80: | Bist Du nun tot? Da hebt die Brust sich noch,
+Georg Heym |  | NACH DER SCHLACHT | if not verse: | 
+Georg Heym |  | DER BAUM | if not verse: | 
+Georg Heym |  | LOUIS CAPET | if not verse: | 
+Georg Heym |  | MARENGO | if not verse: | 
+Georg Heym |  | ROBESPIERRE | if not verse: | 
+Georg Heym |  | STYX | if not verse: | 
+Georg Heym |  | WOLKEN | if not verse: | 
+Georg Heym |  | GRUFT | if not verse: | 
+Georg Heym |  | DIE HEIMAT DER TOTEN | if not verse: | 
+Georg Heym |  | DER FLIEGENDE HOLLÄNDER | if not verse: | 
+Georg Heym |  | APRIL | if not verse: | 
+Georg Heym |  | SONNWENDTAG | if not verse: | 
+Georg Heym |  | DIE RUHIGEN | if not verse: | 
+Georg Heym |  | Columbus | if len(verse) < 3 and len( .join(verse)) < 80: | COLUMBUS (12. Oktober 1492)
+Georg Heym |  | GEGEN NORDEN | if not verse: | 
+Georg Heym |  | DER WINTER | if not verse: | 
+Georg Heym |  | HERBST | if not verse: | 
+Georg Heym |  | FRONLEICHNAMSPROZESSION | if not verse: | 
+Georg Heym |  | DER TAG | if not verse: | 
+Georg Heym |  | DER TOD DER LIEBENDEN | if not verse: | 
+Georg Heym |  | OPHELIA | if not verse: | 
+Georg Heym |  | DIE PROFESSOREN | if not verse: | 
+Georg Heym |  | DAS FIEBERSPITAL | if not verse: | 
+Georg Heym |  | DIE SCHLÄFER | if not verse: | 
+Georg Heym |  | SCHWARZE VISIONEN | if not verse: | 
+Gérard de Nerval | Aurélia | PRÉFACE DE L’ÉDITEUR | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Ma seule étoile est morte, — et mon luth constellé
+Gérard de Nerval |  | AVRIL | if len(verse) < 3 and len( .join(verse)) < 80: | Déjà les beaux jours, la poussière,
 Gérard de Nerval | Choix de poésies de Nerval | LA SÉRÉNADE | if len(verse) < 3 and len( .join(verse)) < 80: | — Oh ! quel doux chant m’éveille ?
 Gérard de Nerval | Choix de poésies de Nerval | ESPAGNE | if len(verse) < 3 and len( .join(verse)) < 80: | Mon beau pays des Espagnes,
 Gérard de Nerval | Choix de poésies de Nerval | CHANT D’AMOUR | if len(verse) < 3 and len( .join(verse)) < 80: | Ici l’on passe
@@ -697,17 +893,19 @@ Gérard de Nerval |  | Les Remparts | if len(verse) < 3 and len( .join(verse)) <
 Gérard de Nerval |  | La Nuit | if len(verse) < 3 and len( .join(verse)) < 80: | Devant la maison
 Gérard de Nerval |  | Cachot | if len(verse) < 3 and len( .join(verse)) < 80: | Ma mère, la catin,
 Gérard de Nerval | Faust | DÉDICACE | duplicate of an earlier source | Venez, illusions !… au matin de ma vie,
+Gérard de Nerval | Faust | TROISIÈME PARTIE | if len(verse) < 3 and len( .join(verse)) < 80: | C’est mon coquin de père
 Gérard de Nerval | Faust | PROLOGUE | if len(verse) < 3 and len( .join(verse)) < 80: | Quel bruissement la lumière apporte !
 Gérard de Nerval | Faust | LÉGENDE DE FAUSTE | if len(verse) < 3 and len( .join(verse)) < 80: | As-tu été, ainsi quoi ?
 Gérard de Nerval | Gérard de Nerval, sa vie et ses œuvres | V | if len(verse) < 3 and len( .join(verse)) < 80: | À Dammartin l’y a trois belles filles…
 Gérard de Nerval | Gérard de Nerval, sa vie et ses œuvres | VIII | if len(verse) < 3 and len( .join(verse)) < 80: | Souriait dans vos yeux :
 Gérard de Nerval |  | GÉRARD DE NERVAL | if fold(title.strip( .)) in (fold(author), fold(author.spl | En partant de Baden, j’avais d’abord songé
 Gérard de Nerval |  | LE COUCHER DU SOLEIL | if len(verse) < 3 and len( .join(verse)) < 80: | Quand le Soleil du soir parcourt les Tuileries
-Gérard de Nerval | Le Symbolisme | Chapitre 1 | if len(verse) < 3 and len( .join(verse)) < 80: | Le Chat-Noir,
-Gérard de Nerval | Le Symbolisme | Chapitre 2 | if len(verse) < 3 and len( .join(verse)) < 80: | O combien d’actions, combien d’exploits célèbres
-Gérard de Nerval | Le Symbolisme | Chapitre 2 | if len(verse) < 3 and len( .join(verse)) < 80: | Le vierge, le vivace et le bel aujourd’hui
-Gérard de Nerval | Le Symbolisme | Chapitre 3 | if len(verse) < 3 and len( .join(verse)) < 80: | Et toi son cou, qui pour la fête tu le pares.
+Gérard de Nerval | Le Symbolisme | DEUXIÈME PARTIE LES PREMIERS PAS DU SYMBOLISME I L | if len(verse) < 3 and len( .join(verse)) < 80: | Le Chat-Noir,
+Gérard de Nerval | Le Symbolisme | PHYSIOLOGIE PARISIENNE | if len(verse) < 3 and len( .join(verse)) < 80: | O combien d’actions, combien d’exploits célèbres
+Gérard de Nerval | Le Symbolisme | II MALLARMÉ | if len(verse) < 3 and len( .join(verse)) < 80: | Le vierge, le vivace et le bel aujourd’hui
 Gérard de Nerval | Le Symbolisme | 2. Édouard Dubus | if len(verse) < 3 and len( .join(verse)) < 80: | Des calices de lys chers aux vers luisants
+Gérard de Nerval | Le Symbolisme | 2. Ferdinand Hérold | if len(verse) < 3 and len( .join(verse)) < 80: | La flûte amère de l’automne
+Gérard de Nerval | Le Symbolisme | 3. Pierre Quillard | if len(verse) < 3 and len( .join(verse)) < 80: | Je viens à vous, frères penchés sur les emblaves,
 Gérard de Nerval | Les Chimères | EL DESDICHADO | if len(verse) < 3 and len( .join(verse)) < 80: | Je suis le ténébreux, — le veuf, — l’inconsolé,
 Gérard de Nerval | Les Chimères | MYRTHO | if len(verse) < 3 and len( .join(verse)) < 80: | Je pense à toi, Myrtho, divine enchanteresse,
 Gérard de Nerval | Les Chimères | HORUS | if len(verse) < 3 and len( .join(verse)) < 80: | Le dieu Kneph en tremblant ébranlait l’univers :
@@ -733,16 +931,12 @@ Gérard de Nerval | Les Ressuscités | Lassailly | if len(verse) < 3 and len( .j
 Gérard de Nerval | Les Ressuscités | Jean Journet | if len(verse) < 3 and len( .join(verse)) < 80: | Au pied de ce palais où son destin l’appelle,
 Gérard de Nerval |  | NOTRE-DAME DE PARIS | if len(verse) < 3 and len( .join(verse)) < 80: | Notre-Dame est bien vieille : on la verra peut-être
 Gérard de Nerval |  | I | if len(verse) < 3 and len( .join(verse)) < 80: | Einen Kuss von rosiger Lippe,
+Gérard de Nerval | Petits châteaux de Bohême | À UN AMI | if len(verse) < 3 and len( .join(verse)) < 80: | O primavera, gioventù de l’anno,
 Gérard de Nerval | Petits châteaux de Bohême | CORILLA | if len(verse) < 3 and len( .join(verse)) < 80: | Qu’il m’est doux de conserver la paix du cœur, le calme de l
 Gérard de Nerval | Petits châteaux de Bohême | LE CHRIST AUX OLIVIERS | if len(verse) < 3 and len( .join(verse)) < 80: | Dieu est mort ! le ciel est vide…
 Gérard de Nerval | Petits châteaux de Bohême | I | if len(verse) < 3 and len( .join(verse)) < 80: | Quand le Seigneur, levant au ciel ses maigres bras,
 Gérard de Nerval | Petits châteaux de Bohême | II | if len(verse) < 3 and len( .join(verse)) < 80: | Un souffle vague émeut les sphères vagabondes,
 Gérard de Nerval | Petits châteaux de Bohême | DAPHNÉ | if len(verse) < 3 and len( .join(verse)) < 80: | La connais-tu, Daphné, cette ancienne romance,
-Gérard de Nerval | Petits châteaux de Bohême | VERS DORÉS | if len(verse) < 3 and len( .join(verse)) < 80: | Homme, libre penseur ! te crois-tu seul pensant
-Gérard de Nerval | Petits châteaux de Bohême | ESPAGNE | if len(verse) < 3 and len( .join(verse)) < 80: | Mon doux pays des Espagnes
-Gérard de Nerval | Petits châteaux de Bohême | CHŒUR D’AMOUR | if len(verse) < 3 and len( .join(verse)) < 80: | Ici l’on passe
-Gérard de Nerval | Petits châteaux de Bohême | CHANSON GOTHIQUE | if len(verse) < 3 and len( .join(verse)) < 80: | Belle épousée,
-Gérard de Nerval | Petits châteaux de Bohême | LA SÉRÉNADE | if len(verse) < 3 and len( .join(verse)) < 80: | — Oh ! quel doux chant m’éveille ?
 Giacomo Leopardi |  | Maria Antonietta | if len(verse) < 3 and len( .join(verse)) < 80: | Gran Dio, gran Dio; qual vita!... io sorgo: tutti
 Giacomo Leopardi | Pensieri di varia filosofia e di bella letteratura | Polizzine a parte non richiamate nell'indice | if avg > 75 or len(verse) > 900 or prose_like(verse): | 2589,1. 2591,1. 2594,1. 2595,1. 2608,1. 2609,1. 2619,1. 2622
 Giacomo Leopardi | Pensieri di varia filosofia e di bella letteratura | Polizzine a parte non richiamate nell'indice | if avg > 75 or len(verse) > 900 or prose_like(verse): | 1779,2. 1818,1. 1945,2. 1970,3. 1983,2. 1993,1. 2023,1. 2070
@@ -1576,7 +1770,7 @@ Johann Wolfgang von Goethe |  | Willkommen und Abschied | if len(verse) < 3 and 
 Johann Wolfgang von Goethe |  | Willkommen und Abschied | if not verse: | 
 Johann Wolfgang von Goethe |  | Wonne der Wehmuth | if not verse: | 
 Joseph von Eichendorff |  | Abschied | if not verse: | 
-Joseph von Eichendorff |  | An W. | if len(verse) < 3 and len( .join(verse)) < 80: | [recto]
+Joseph von Eichendorff |  | An W | if len(verse) < 3 and len( .join(verse)) < 80: | [recto]
 Joseph von Eichendorff |  | Zweites Kapitel | if len(verse) < 3 and len( .join(verse)) < 80: | Den lieben Gott laß ich nur walten;
 Joseph von Eichendorff |  | Drittes Kapitel | if len(verse) < 3 and len( .join(verse)) < 80: | Fliegt der erste Morgenstrahl
 Joseph von Eichendorff |  | Viertes Kapitel | if len(verse) < 3 and len( .join(verse)) < 80: | Schweigt der Menschen laute Lust:
@@ -1585,6 +1779,8 @@ Joseph von Eichendorff |  | Siebentes Kapitel | if len(verse) < 3 and len( .join
 Joseph von Eichendorff |  | Neuntes Kapitel | if len(verse) < 3 and len( .join(verse)) < 80: | Nach Süden nun sich lenken
 Joseph von Eichendorff |  | Die Heimat | if not verse: | 
 Joseph von Eichendorff |  | In Danzig | if not verse: | 
+Joseph von Eichendorff | Joseph Freiherr von Eichendorff (Die Gartenlaube 1888 | Abendlandschaft | if len(verse) < 3 and len( .join(verse)) < 80: | Der Hirt bläst seine Weise,
+Joseph von Eichendorff | Joseph Freiherr von Eichendorff (Die Gartenlaube 1888 | Joseph Freiherr v. Eichendorff | if fold(title.strip( .)) in (fold(author), fold(author.spl | „Schlafe, Liebchen, weil’s auf Erden
 Joseph von Eichendorff |  | Kurze Fahrt | if not verse: | 
 Joseph von Eichendorff |  | Mondnacht | if not verse: | 
 Joseph von Eichendorff |  | Morgengebet | if not verse: | 
@@ -1593,11 +1789,12 @@ Joseph von Eichendorff |  | Sehnsucht | if not verse: |
 Joseph von Eichendorff |  | Wünschelrute | if not verse: | 
 Joseph von Eichendorff |  | Zwielicht | if not verse: | 
 Ludwig Uhland | Abschied (Die Gartenlaube 1878 | Abschied | if len(verse) < 3 and len( .join(verse)) < 80: | So hab’ ich nun die Stadt verlassen,
-Ludwig Uhland |  | Allgemeines Deutsches Kommersbuch:14 | if len(verse) < 3 and len( .join(verse)) < 80: | fort! Doch was uns auch be=schie=den sei, es gilt als erst u
+Ludwig Uhland |  | {{{SEITE}}} | if len(verse) < 3 and len( .join(verse)) < 80: | fort! Doch was uns auch be=schie=den sei, es gilt als erst u
 Ludwig Uhland |  | 28. An das Vaterland | if len(verse) < 3 and len( .join(verse)) < 80: | 1. Dir möcht ich die=se Lie=der wei=hen, ge=lieb=tes deutsch
 Ludwig Uhland |  | Allgemeines Deutsches Kommersbuch:278 | if len(verse) < 3 and len( .join(verse)) < 80: | 4. Möcht im Keller liegen, mich ans Bierfaß schmiegen, möcht
 Ludwig Uhland |  | 617. Trinklied | if len(verse) < 3 and len( .join(verse)) < 80: | 1. Was ist das für ein dur=stig Jahr! Die
 Ludwig Uhland |  | 618. Lob des Trinkens | if len(verse) < 3 and len( .join(verse)) < 80: | 1. Wenn wir froh beim Wei=ne sit=zen, was schert
+Ludwig Uhland |  | An Ludwig Uhland | if not verse: | 
 Ludwig Uhland |  | Das versunkene Kloster | if len(verse) < 3 and len( .join(verse)) < 80: | Ein Kloster ist versunken
 Ludwig Uhland |  | Die Nonne | if len(verse) < 3 and len( .join(verse)) < 80: | Im stillen Klostergarten
 Ludwig Uhland |  | Die sanften Tage | if len(verse) < 3 and len( .join(verse)) < 80: | Ich bin so hold den sanften Tagen,
@@ -1615,7 +1812,31 @@ Ludwig Uhland |  | Truchseß | if len(verse) < 3 and len( .join(verse)) < 80: | 
 Ludwig Uhland |  | Truchseß | if len(verse) < 3 and len( .join(verse)) < 80: | Sich zanken, sind den Deutschen beide fremd;
 Ludwig Uhland |  | Konradin | if len(verse) < 3 and len( .join(verse)) < 80: | Ist unser Ziel. Von jedem Fleck der Erde
 Ludwig Uhland |  | Lindheimer | if not verse: | 
+Ludwig Uhland |  | Ludwig Uhland | if not verse: | 
+Ludwig Uhland |  | Ludwig Uhland | if not verse: | 
+Ludwig Uhland |  | Uhlandslinde | if len(verse) < 3 and len( .join(verse)) < 80: | Sie suchen und suchen ohne Ruh’,
 Ludwig Uhland |  | Unter der Linden | if len(verse) < 3 and len( .join(verse)) < 80: | Unter der Linden,      an der Heide,
+Ludwig Uhland |  | Sängers Lied | if len(verse) < 3 and len( .join(verse)) < 80: | Und alle Blümlein auf dem Feld
+Ludwig Uhland |  | Ein neues altes Lied | if not verse: | 
+Ludwig Uhland |  | Das schlafende Kind | if not verse: | 
+Ludwig Uhland |  | An Naidion | if not verse: | 
+Ludwig Uhland |  | Grenadierlied bei Landshut am 23. Juni 1760 | if len(verse) < 3 and len( .join(verse)) < 80: | Wir woll’n dein werth verbleiben,
+Ludwig Uhland |  | An eine Sängerin | if not verse: | 
+Ludwig Uhland |  | An eine Flötenspielerin | if not verse: | 
+Ludwig Uhland |  | Der Wahnsinnige | if len(verse) < 3 and len( .join(verse)) < 80: | Ach, was er fordert, lieben Leute,
+Ludwig Uhland |  | Königslohn | if len(verse) < 3 and len( .join(verse)) < 80: | 1.
+Ludwig Uhland |  | Königslohn | if len(verse) < 3 and len( .join(verse)) < 80: | Und wie zum Schlafen sich Jeder legt,
+Ludwig Uhland |  | Sängerlohn | if len(verse) < 3 and len( .join(verse)) < 80: | 2.
+Ludwig Uhland |  | Sängerlohn | if len(verse) < 3 and len( .join(verse)) < 80: | Hier liegt ein Skalde! schwirrt am Abend
+Ludwig Uhland |  | Frühlingsklage | if not verse: | 
+Ludwig Uhland |  | Hohenstaufen | if len(verse) < 3 and len( .join(verse)) < 80: | Und Konradin, an Tugend reich,
+Ludwig Uhland |  | An die Freunde | if len(verse) < 3 and len( .join(verse)) < 80: | Und ein stumpfer Recensente,
+Ludwig Uhland |  | Die Stiftung des Klosters Hirschau | if len(verse) < 3 and len( .join(verse)) < 80: | Sieh! da erwacht die fromme Frau
+Ludwig Uhland |  | Sankt Walderichs Capelle zu Murrhardt | if len(verse) < 3 and len( .join(verse)) < 80: | Es schwang auf’s treue Roß sobald
+Ludwig Uhland |  | Sankt Alban | if len(verse) < 3 and len( .join(verse)) < 80: | Da kam vom fernen Strande
+Ludwig Uhland |  | Goldener | if len(verse) < 3 and len( .join(verse)) < 80: | „Der weisse Fink’, die goldene Ros’,
+Ludwig Uhland |  | Abschied | if len(verse) < 3 and len( .join(verse)) < 80: | Wann endlich stumm der Mond erscheint,
+Ludwig Uhland |  | Der hohe Apfelbaum | if len(verse) < 3 and len( .join(verse)) < 80: | Der König, wie gerüttelt
 Matthias Claudius |  | Abendlied | if not verse: | 
 Matthias Claudius |  | Das unschuldige Mädchen | if not verse: | 
 Matthias Claudius |  | Hinz | if len(verse) < 3 and len( .join(verse)) < 80: | Sie machen vom Phythagoras viel Wesen,
@@ -1679,6 +1900,19 @@ Paul Verlaine | Amour | XXIV | if len(verse) < 3 and len( .join(verse)) < 80: | 
 Paul Verlaine | Amour | XXV | if len(verse) < 3 and len( .join(verse)) < 80: | Ô mes morts tristement nombreux
 Paul Verlaine | Amour | BATIGNOLLES | if len(verse) < 3 and len( .join(verse)) < 80: | Un grand bloc de grès ; quatre noms mon père
 Paul Verlaine | Amour | À GEORGES VERLAINE | if len(verse) < 3 and len( .join(verse)) < 80: | Ce livre ira vers toi comme celui d’Ovide
+Paul Verlaine | Biblio-sonnets | BIBLIOPHILIE | if len(verse) < 3 and len( .join(verse)) < 80: | Le vieux livre qu’on a lu, relu tant de fois !
+Paul Verlaine | Biblio-sonnets | BIBLIOMANIE | if len(verse) < 3 and len( .join(verse)) < 80: | Lire n’est rien : faut avoir lu ; faut ; l’a fallu !
+Paul Verlaine | Biblio-sonnets | BIBLIOTHÈQUES | if len(verse) < 3 and len( .join(verse)) < 80: | Meuble sublime ou ridicule, ou tous les deux,
+Paul Verlaine | Biblio-sonnets | L’ARRIVÉE DU CATALOGUE | if len(verse) < 3 and len( .join(verse)) < 80: | L’Amateur reçoit son courrier ! fiévreusement,
+Paul Verlaine | Biblio-sonnets | ÉDITION ORIGINALE CONTEMPORAINE | if len(verse) < 3 and len( .join(verse)) < 80: | Un Maupassant complet ! Première édition !
+Paul Verlaine | Biblio-sonnets | DÉSAPPOINTEMENT | if len(verse) < 3 and len( .join(verse)) < 80: | Le bon, ou plutôt le mauvais bibliomane
+Paul Verlaine | Biblio-sonnets | PAUCA MIHI | if len(verse) < 3 and len( .join(verse)) < 80: | Bon pied, bon œil, or je ne les ai plus,
+Paul Verlaine | Biblio-sonnets | LES QUAIS | if len(verse) < 3 and len( .join(verse)) < 80: | Quais de Paris ! Beaux souvenirs ! J’étais agile,
+Paul Verlaine | Biblio-sonnets | I | if len(verse) < 3 and len( .join(verse)) < 80: | La Femme, en qui l’on doit mettre tout son amour,
+Paul Verlaine | Biblio-sonnets | II | if len(verse) < 3 and len( .join(verse)) < 80: | Voilà que tout le long, le long de ce sinet
+Paul Verlaine | Biblio-sonnets | I | if len(verse) < 3 and len( .join(verse)) < 80: | Monsieur le curé dit sa messe congrûment….
+Paul Verlaine | Biblio-sonnets | II | if len(verse) < 3 and len( .join(verse)) < 80: | L’Évêque, poivre et sel, a souri dès l’abord :
+Paul Verlaine | Biblio-sonnets | III | if len(verse) < 3 and len( .join(verse)) < 80: | Le Colonel et sa traduction d’Horace,
 Paul Verlaine | Bonheur | L’incroyable, l’unique horreur de pardonner, | if not verse: | 
 Paul Verlaine | Bonheur | La vie est bien sévère | if not verse: | 
 Paul Verlaine | Bonheur | Après la chose faite, après le coup porté | if len(verse) < 3 and len( .join(verse)) < 80: | Le lys du faire pur, celui du chaste dire,
@@ -1699,7 +1933,6 @@ Paul Verlaine | Bonheur | Ô ! j’ai froid d’un froid de glace | if not verse
 Paul Verlaine | Bonheur | Après le départ des cloches | if not verse: | 
 Paul Verlaine | Bonheur | XXIV | if len(verse) < 3 and len( .join(verse)) < 80: | L’ennui de vivre avec les gens et dans les choses
 Paul Verlaine | Bonheur | Vous m’avez demandé quelques vers sur « Amour » | if not verse: | 
-Paul Verlaine | Bonheur | Les plus belles voix | if not verse: | 
 Paul Verlaine | Bonheur | L’autel bas s’orne de hautes mauves, | if not verse: | 
 Paul Verlaine | Bonheur | L’amour de la Patrie est le premier amour | if not verse: | 
 Paul Verlaine | Bonheur | Immédiatement après le salut somptueux, | if not verse: | 
@@ -1737,6 +1970,8 @@ Paul Verlaine | Chansons pour elle | Vrai, nous avons trop d’esprit | if not v
 Paul Verlaine | Chansons pour elle | Tu bois, c’est hideux ! presque autant que moi | if not verse: | 
 Paul Verlaine | Chansons pour elle | Es-tu brune ou blonde ? | if not verse: | 
 Paul Verlaine | Chansons pour elle | Je ne t’aime pas en toilette | if not verse: | 
+Paul Verlaine | Chansons pour elle | Chemise de femme, armure ad hoc | if not verse: | 
+Paul Verlaine | Chansons pour elle | L’été ne fut pas adorable | if not verse: | 
 Paul Verlaine | Chansons pour elle | Je ne suis plus de ces esprits philosophiques, | if not verse: | 
 Paul Verlaine | Chansons pour elle | Si tu le veux bien, divine Ignorante, | if not verse: | 
 Paul Verlaine | Chansons pour elle | Ton rire éclaire mon vieux cœur | if not verse: | 
@@ -1794,12 +2029,12 @@ Paul Verlaine | Dédicaces | XXX À CHARLES VESSERON | if len(verse) < 3 and len
 Paul Verlaine | Dédicaces | XXXI À GABRIEL VICAIRE | if len(verse) < 3 and len( .join(verse)) < 80: | Vous êtes un mystique et j’en suis un aussi :
 Paul Verlaine | Dédicaces | XXXII À ÉMILE BLÉMONT | if len(verse) < 3 and len( .join(verse)) < 80: | La vindicte bourgeoise assassinait mon nom
 Paul Verlaine | Dédicaces | XXXIV À ERNEST DELAHAYE | if len(verse) < 3 and len( .join(verse)) < 80: | Dieu, nous voulant amis parfaits, nous fit tous doux
-Paul Verlaine | Dédicaces | XXXV À MAURICE DU PLESSYS | if len(verse) < 3 and len( .join(verse)) < 80: | Jo vous prends à témoin entre tous mes amis,
-Paul Verlaine | Dédicaces | XXXVI À CHARLES MORICE | if len(verse) < 3 and len( .join(verse)) < 80: | Impérial, royal, sacerdotal, comme une
 Paul Verlaine | Dédicaces | XXXVII À EDMOND THOMAS | if len(verse) < 3 and len( .join(verse)) < 80: | Mon ami, vous m’avez, quoique encore si jeune,
 Paul Verlaine | Dédicaces | XXXVIII À MES AMIS DE LÀ-BAS | if len(verse) < 3 and len( .join(verse)) < 80: | Gens de la paisible Hollande
 Paul Verlaine | Dédicaces | XXXIX QUATORZAIN POUR TOUS | if len(verse) < 3 and len( .join(verse)) < 80: | Ô mes contemporains du sexe fort,
 Paul Verlaine | Dédicaces | XL QUATORZAIN POUR TOUTES | if len(verse) < 3 and len( .join(verse)) < 80: | Ô femmes, je vous aime toutes, là, c’est dit !
+Paul Verlaine | Dédicaces | XLI À G | if len(verse) < 3 and len( .join(verse)) < 80: | Tu m’as plu par ta joliesse
+Paul Verlaine | Dédicaces | XLII ENCORE POUR G… | if len(verse) < 3 and len( .join(verse)) < 80: | Oui, gamine bonne, je t’aime
 Paul Verlaine | Dédicaces | XLIII POUR S… | if len(verse) < 3 and len( .join(verse)) < 80: | Or j’adore une chaste Suzanne
 Paul Verlaine | Dédicaces | XLIV CHANSON POUR L… | if len(verse) < 3 and len( .join(verse)) < 80: | « Enfin, après deux ans, je te revois » — et t’aime
 Paul Verlaine | Dédicaces | XLV À | if len(verse) < 3 and len( .join(verse)) < 80: | Ton cœur est plus grand que le mien
@@ -1865,6 +2100,8 @@ Paul Verlaine | Femmes | VIII Idylle high-life | if len(verse) < 3 and len( .joi
 Paul Verlaine | Femmes | IX Tableau populaire | if len(verse) < 3 and len( .join(verse)) < 80: | L’apprenti point trop maigrelet, quinze ans, pas beau,
 Paul Verlaine | Femmes | X Billet à Lily | if len(verse) < 3 and len( .join(verse)) < 80: | Ma petite compatriote,
 Paul Verlaine | Femmes | XI Pour Rita | if len(verse) < 3 and len( .join(verse)) < 80: | J’abomine une femme maigre,
+Paul Verlaine | Femmes | XII Au bal | if len(verse) < 3 and len( .join(verse)) < 80: | Un rêve de cuisses de femmes
+Paul Verlaine | Femmes | XIII Reddition | if len(verse) < 3 and len( .join(verse)) < 80: | Je suis foutu, tu m’as vaincu.
 Paul Verlaine | Femmes | XIV Régals | if len(verse) < 3 and len( .join(verse)) < 80: | Croise tes cuisses sur ma tête
 Paul Verlaine | Femmes | XV Gamineries | if len(verse) < 3 and len( .join(verse)) < 80: | Depuis que ce m’est plus commode
 Paul Verlaine | Femmes | XVI Hommage dû | if len(verse) < 3 and len( .join(verse)) < 80: | Je suis couché tout de mon long sur son lit frais :
@@ -1890,64 +2127,6 @@ Paul Verlaine | Fêtes galantes | COLOMBINE | if len(verse) < 3 and len( .join(v
 Paul Verlaine | Fêtes galantes | L’AMOUR PAR TERRE | if len(verse) < 3 and len( .join(verse)) < 80: | Le vent de l’autre nuit a jeté bas l’Amour
 Paul Verlaine | Fêtes galantes | EN SOURDINE | if len(verse) < 3 and len( .join(verse)) < 80: | Calmes dans le demi-jour
 Paul Verlaine | Fêtes galantes | COLLOQUE SENTIMENTAL | if len(verse) < 3 and len( .join(verse)) < 80: | Dans le vieux parc solitaire et glacé
-Paul Verlaine | Invectives | I PROLOGUE | if len(verse) < 3 and len( .join(verse)) < 80: | Je suis en train de commencer
-Paul Verlaine | Invectives | II POST-SCRIPTUM AU PROLOGUE | if len(verse) < 3 and len( .join(verse)) < 80: | Mais, avant que d’entamer
-Paul Verlaine | Invectives | III L’ART POÉTIQUE « AD HOC » | if len(verse) < 3 and len( .join(verse)) < 80: | Je fais ces vers comme l’on marche devant soi
-Paul Verlaine | Invectives | IV LITTÉRATURE | if len(verse) < 3 and len( .join(verse)) < 80: | Bons camarades de la Presse
-Paul Verlaine | Invectives | VI PORTRAIT ACADÉMIQUE | if len(verse) < 3 and len( .join(verse)) < 80: | Fleur de cuistrerie et de méchanceté
-Paul Verlaine | Invectives | VII À ÉDOUARD ROD | if len(verse) < 3 and len( .join(verse)) < 80: | Comme on baise une femme sur les cheveux,
-Paul Verlaine | Invectives | VIII ECCE ITERUM CRISPINUS | if len(verse) < 3 and len( .join(verse)) < 80: | Rod, ce maître des élégances,
-Paul Verlaine | Invectives | X JEAN-RENÉ | if len(verse) < 3 and len( .join(verse)) < 80: | Moréas et Ghil,
-Paul Verlaine | Invectives | XI CONSEILS | if len(verse) < 3 and len( .join(verse)) < 80: | Ghil est un imbécile. Moréas
-Paul Verlaine | Invectives | XII POUR MORÉAS | if len(verse) < 3 and len( .join(verse)) < 80: | Moréas dit que je suis sans talent,
-Paul Verlaine | Invectives | XIII L’ÉTERNEL SOT | if len(verse) < 3 and len( .join(verse)) < 80: | L’éternel sot qui fut jadis Fréron
-Paul Verlaine | Invectives | XIV ARCADES AMBO | if len(verse) < 3 and len( .join(verse)) < 80: | H. Fouquier, sans nul orthographe,
-Paul Verlaine | Invectives | XV À MONSIEUR LE DOCTEUR GRANDM | if len(verse) < 3 and len( .join(verse)) < 80: | Tu fus inhumain
-Paul Verlaine | Invectives | XVII LES MUSES ET LE POÈTE | if len(verse) < 3 and len( .join(verse)) < 80: | Muses de Gaillard et Ritt
-Paul Verlaine | Invectives | XXI SONNET POUR LARMOYER | if len(verse) < 3 and len( .join(verse)) < 80: | Juge de paix mieux qu’insolent
-Paul Verlaine | Invectives | XXII À CAÏN M… | if len(verse) < 3 and len( .join(verse)) < 80: | Ce nouveau père de l’Église
-Paul Verlaine | Invectives | XXIII ANECDOTE | if len(verse) < 3 and len( .join(verse)) < 80: | Le poète, mourant de faim
-Paul Verlaine | Invectives | XXIV HOU ! HOU ! | if len(verse) < 3 and len( .join(verse)) < 80: | Swells de Brussels et gratin de la Campine,
-Paul Verlaine | Invectives | XXV À L’ADRESSE DE D’AUCUNS | if len(verse) < 3 and len( .join(verse)) < 80: | Rompons ! Ce que j’ai dit, je ne le reprends pas.
-Paul Verlaine | Invectives | XXVI UN ÉDITEUR | if len(verse) < 3 and len( .join(verse)) < 80: | Quelqu’un a-t-il connu Monsieur S***,
-Paul Verlaine | Invectives | XXVIII BUSTE POUR MAIRIES | if len(verse) < 3 and len( .join(verse)) < 80: | Marianne est très vieille et court sur ses cent ans
-Paul Verlaine | Invectives | XXIX STATUE POUR TOMBEAU | if len(verse) < 3 and len( .join(verse)) < 80: | La Gueule parle : « L’or, et puis encore l’or,
-Paul Verlaine | Invectives | XXX THOMAS DIAFOIRUS | if len(verse) < 3 and len( .join(verse)) < 80: | C’est le seul Paul parmi tant de Jules, d’Albert,
-Paul Verlaine | Invectives | XXXI NÉBULEUSES | if len(verse) < 3 and len( .join(verse)) < 80: | Papa Grévy, l’affreux Ferry persécuteur,
-Paul Verlaine | Invectives | XXXII ÉCRIT PENDANT LE SIÈGE DE PARIS | if len(verse) < 3 and len( .join(verse)) < 80: | Loyal poignet d’acier, bon vieux héros choisi
-Paul Verlaine | Invectives | Opportunistes | if len(verse) < 3 and len( .join(verse)) < 80: | « Assez des Gambettards ! Ôtez-moi cet objet,
-Paul Verlaine | Invectives | XXXVI « PUERO DEBETUR REVERENTIA » | if len(verse) < 3 and len( .join(verse)) < 80: | Moi, si J’avais vingt fils, ils auraient vingt chevaux
-Paul Verlaine | Invectives | XXXVII SOUVENIRS DE PRISON | if len(verse) < 3 and len( .join(verse)) < 80: | Depuis un an et plus je n’ai pas vu la queue
-Paul Verlaine | Invectives | XXXVII SOUVENIRS DE PRISON | if len(verse) < 3 and len( .join(verse)) < 80: | Les passages Choiseul aux odeurs de jadis
-Paul Verlaine | Invectives | XXXIX ACTUALITÉ | if len(verse) < 3 and len( .join(verse)) < 80: | Je trouverais très ridicules
-Paul Verlaine | Invectives | À propos d’un procès | if len(verse) < 3 and len( .join(verse)) < 80: | Je n’aime pas énormément
-Paul Verlaine | Invectives | Pour dénoncer la Triplice | if len(verse) < 3 and len( .join(verse)) < 80: | L’Italie ? Elle est dans le train
-Paul Verlaine | Invectives | XLII ODE À GUILLAUME II | if len(verse) < 3 and len( .join(verse)) < 80: | Guillaume Deux, empereur d’Allemagne
-Paul Verlaine | Invectives | XLIII RASTAS | if len(verse) < 3 and len( .join(verse)) < 80: | Garibaldi m’ennuie
-Paul Verlaine | Invectives | XLIV CONTRE LES PARISIENNES | if len(verse) < 3 and len( .join(verse)) < 80: | Il faut enfin parler de la Parisienne
-Paul Verlaine | Invectives | Sur la manie qu’ont les femmes | if len(verse) < 3 and len( .join(verse)) < 80: | « Quand tu vas, balayant l’air de ta jupe large »
-Paul Verlaine | Invectives | XLVI PETTY LARCENIES | if len(verse) < 3 and len( .join(verse)) < 80: | Canaille subalterne,
-Paul Verlaine | Invectives | XLVII COGNES ET FLICS | if len(verse) < 3 and len( .join(verse)) < 80: | Autrefois j’aimais les gendarmes.
-Paul Verlaine | Invectives | XLVIII DÉCEPTION | if len(verse) < 3 and len( .join(verse)) < 80: | « Satan de sort, Diable d’argent ! »
-Paul Verlaine | Invectives | On dit que je suis un gaga | if not verse: | 
-Paul Verlaine | Invectives | LII À MARCEL SCHWOB | if len(verse) < 3 and len( .join(verse)) < 80: | Schwob, « la Terreur future » elle existe, très cher,
-Paul Verlaine | Invectives | LIII À ERNEST DELAHAYE | if len(verse) < 3 and len( .join(verse)) < 80: | Ernest, en un sonnet dont peut-être sa mémoire
-Paul Verlaine | Invectives | LIV À FÉLICIEN CHAMPSAUR | if len(verse) < 3 and len( .join(verse)) < 80: | Champsaur, n’êtes-vous pas, dites, de mon avis,
-Paul Verlaine | Invectives | LV À CATULLE MENDÈS | if len(verse) < 3 and len( .join(verse)) < 80: | Vous avez magnifiquement vengé la Muse
-Paul Verlaine | Invectives | LVI À F.-A. CAZALS | if len(verse) < 3 and len( .join(verse)) < 80: | Ils avaient escompté ma mort,
-Paul Verlaine | Invectives | LVII CHANSON POUR BOIRE | if len(verse) < 3 and len( .join(verse)) < 80: | Je suis un sale ivrogne, dam !
-Paul Verlaine | Invectives | LVIII AUTRE CHANSON POUR BOIRE | if len(verse) < 3 and len( .join(verse)) < 80: | Je triomphe et j’ai ce Schiedam,
-Paul Verlaine | Invectives | LIX CHANSON À MANGER | if len(verse) < 3 and len( .join(verse)) < 80: | Nos repas furent sommaires,
-Paul Verlaine | Invectives | LX À MON AMIE EUGÉNIE | if len(verse) < 3 and len( .join(verse)) < 80: | Contrariante comme on l’est peu, nom de Dieu !
-Paul Verlaine | Invectives | Une folle entre dans ma vie | if not verse: | 
-Paul Verlaine | Invectives | LXII CONTRE UNE FAUSSE AMIE | if len(verse) < 3 and len( .join(verse)) < 80: | Les beaux sentiments,
-Paul Verlaine | Invectives | LXII POUR M E… M… | if len(verse) < 3 and len( .join(verse)) < 80: | « Plus pire encore que nature »,
-Paul Verlaine | Invectives | LXIV À MA BIEN-AIMÉE | if len(verse) < 3 and len( .join(verse)) < 80: | Je connais tout, même moi-même.
-Paul Verlaine | Invectives | LXV À LA SEULE | if len(verse) < 3 and len( .join(verse)) < 80: | Tu n’es guère qu’une coquine,
-Paul Verlaine | Invectives | LXVI A L’ANCIENNE | if len(verse) < 3 and len( .join(verse)) < 80: | Mais puisque l’hyène ancienne
-Paul Verlaine | Invectives | LXVII POUR E… | if len(verse) < 3 and len( .join(verse)) < 80: | Tu me fais un peu mal à la tête,
-Paul Verlaine | Invectives | LXIII RÊVE | if len(verse) < 3 and len( .join(verse)) < 80: | Je renonce à la poésie !
-Paul Verlaine | Invectives | LXXI MON APOLOGIE | if len(verse) < 3 and len( .join(verse)) < 80: | Je suis un homme étrange, à ce que l’on me dit ;
 Paul Verlaine | Jadis et naguère | PROLOGUE | if len(verse) < 3 and len( .join(verse)) < 80: | En route, mauvaise troupe !
 Paul Verlaine | Jadis et naguère | SONNETS ET AUTRES VERS | if len(verse) < 3 and len( .join(verse)) < 80: | Chose italienne où Shakspeare a passé
 Paul Verlaine | Jadis et naguère | PIERROT | if len(verse) < 3 and len( .join(verse)) < 80: | Ce n’est plus le rêveur lunaire du vieil air
@@ -1985,6 +2164,47 @@ Paul Verlaine | Jadis et naguère | Conseil falot | if len(verse) < 3 and len( .
 Paul Verlaine | Jadis et naguère | Le Poète et la Muse | if len(verse) < 3 and len( .join(verse)) < 80: | La chambre, as-tu gardé leurs spectres ridicules,
 Paul Verlaine | Jadis et naguère | L’Aube à l’envers | if len(verse) < 3 and len( .join(verse)) < 80: | Le Point-du-Jour avec Paris au large,
 Paul Verlaine | Jadis et naguère | Un pouacre | if len(verse) < 3 and len( .join(verse)) < 80: | Avec les yeux d’une tête de mort
+Paul Verlaine | Jadis et naguère | Madrigal | if len(verse) < 3 and len( .join(verse)) < 80: | Tu m’as, ces pâles jours d’automne blanc, fait mal
+Paul Verlaine | Jadis et naguère | PROLOGUE | if len(verse) < 3 and len( .join(verse)) < 80: | Ce sont choses crépusculaires.
+Paul Verlaine | Jadis et naguère | CRIMEN AMORIS | if len(verse) < 3 and len( .join(verse)) < 80: | Dans un palais, soie et or, dans Ecbatane,
+Paul Verlaine | La Bonne Chanson | Le soleil du matin doucement chauffe et dore | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Toute grâce et toutes nuances | if not verse: | 
+Paul Verlaine | La Bonne Chanson | En robe grise et verte avec des ruches, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Puisque l’aube grandit, puisque voici l’aurore, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Avant que tu ne t’en ailles, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | La lune blanche | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Le paysage dans le cadre des portières | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Une Sainte en son auréole, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Son bras droit, dans un geste aimable de douceur, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Quinze longs jours encore et plus de six semaines | if len(verse) < 3 and len( .join(verse)) < 80: | Plus rapide que les oiseaux et que les balles
+Paul Verlaine | La Bonne Chanson | La dure épreuve va finir : | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Va, chanson, à tire-d’aile | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Hier, on parlait de choses et d’autres, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Le foyer, la lueur étroite de la lampe ; | if not verse: | 
+Paul Verlaine | La Bonne Chanson | J’ai presque peur, en vérité, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Le bruit des cabarets, la fange des trottoirs, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | N’est-ce pas ? en dépit des sots et des méchants | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Nous sommes en des temps infâmes | if not verse: | 
+Paul Verlaine | La Bonne Chanson | Donc, ce sera par un clair jour d’été : | if not verse: | 
+Paul Verlaine | La Bonne Chanson | J’allais par des chemins perfides, | if not verse: | 
+Paul Verlaine | La Bonne Chanson | L’hiver a cessé : la lumière est tiède | if len(verse) < 3 and len( .join(verse)) < 80: | La saison est belle et ma part est bonne
+Paul Verlaine | Le Monument de Marceline Desbordes-Valmore | Poésie de Paul Verlaine | if fold(title.strip( .)) in (fold(author), fold(author.spl | Telle autre gloire est, j’ose dire, plus fameuse,
+Paul Verlaine | Le Parnasse contemporain | FLEURS DE FEU | if len(verse) < 3 and len( .join(verse)) < 80: | Bien des siècles depuis les siècles du Chaos,
+Paul Verlaine | Le Parnasse contemporain | LA CONQUE | if len(verse) < 3 and len( .join(verse)) < 80: | Oh ! qui dira jamais, conque fine et nacrée,
+Paul Verlaine | Le Parnasse contemporain | ARTÉMIS | if len(verse) < 3 and len( .join(verse)) < 80: | L’âcre senteur des bois montant de toutes parts,
+Paul Verlaine | Le Parnasse contemporain | LES SCALIGER | if len(verse) < 3 and len( .join(verse)) < 80: | Dans Vérone, la belle et l’antique guerrière,
+Paul Verlaine | Le Parnasse contemporain | PROMÉTHÉE | if len(verse) < 3 and len( .join(verse)) < 80: | Quand le Titan roula des voûtes immortelles,
+Paul Verlaine | Le Parnasse contemporain | LA TRISTESSE DU DIABLE | if len(verse) < 3 and len( .join(verse)) < 80: | Silencieux, les poings aux dents, le dos ployé,
+Paul Verlaine | Le Parnasse contemporain | LES SPECTRES | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | I
+Paul Verlaine | Le Parnasse contemporain | LES LARMES DE L’OURS | if len(verse) < 3 and len( .join(verse)) < 80: | Le roi des Runes vint des collines sauvages.
+Paul Verlaine | Le Parnasse contemporain | LE CŒUR DE HIALMAR | if len(verse) < 3 and len( .join(verse)) < 80: | Une nuit claire, un vent glacé. La neige est rouge.
+Paul Verlaine | Le Parnasse contemporain | EKHIDNA | if len(verse) < 3 and len( .join(verse)) < 80: | Kallirhoé conçut dans l’ombre, au fond d’un antre,
+Paul Verlaine | Le Parnasse contemporain | PRIÈRE VÉDIQUE POUR LES MORTS | if len(verse) < 3 and len( .join(verse)) < 80: | Berger du monde, clos les paupières funèbres
+Paul Verlaine | Le Parnasse contemporain | LA DERNIÈRE VISION | if len(verse) < 3 and len( .join(verse)) < 80: | Un long silence pend de l’immobile nue.
+Paul Verlaine | Le Parnasse contemporain | NIRVANA | if len(verse) < 3 and len( .join(verse)) < 80: | L’universel désir guette comme une proie
+Paul Verlaine | Le Parnasse contemporain | THÉBAÏDE | if len(verse) < 3 and len( .join(verse)) < 80: | Quand notre dernier rêve est à jamais parti,
+Paul Verlaine | Le Parnasse contemporain | ALASTOR | if len(verse) < 3 and len( .join(verse)) < 80: | Le découragement, la fatigue et l’ennui
+Paul Verlaine | Le Parnasse contemporain | LA SIRÈNE | if len(verse) < 3 and len( .join(verse)) < 80: | La vie appelle à soi la foule haletante
 Pierre de Ronsard | Le premier livre des Sonnets pour Hélène | I | if len(verse) < 3 and len( .join(verse)) < 80: | Ce premier jour de May, Helene, je vous jure
 Pierre de Ronsard | Le premier livre des Sonnets pour Hélène | II | if len(verse) < 3 and len( .join(verse)) < 80: | Quand à longs traits je boy l’amoureuse estincelle
 Pierre de Ronsard | Le premier livre des Sonnets pour Hélène | III | if len(verse) < 3 and len( .join(verse)) < 80: | Ma douce Hélène, non, mais bien ma douce haleine,
@@ -2799,6 +3019,44 @@ Theodor Storm |  | Schleswig-holsteinische Gräber | if len(verse) < 3 and len( 
 Theodor Storm |  | Theodor Storm | if fold(title.strip( .)) in (fold(author), fold(author.spl | „Es ward ihr zum Heil,
 Theodor Storm |  | Erstes Buch | if len(verse) < 3 and len( .join(verse)) < 80: | »Sein Herz von meinem Herzen
 Theodor Storm |  | Die Niederschrift des Magisters Caspar Bokenfeld | if len(verse) < 3 and len( .join(verse)) < 80: | Auf Erden stehet nichts, es muß vorüberfliegen;
+Theodor Storm |  | Octoberlied | if len(verse) < 3 and len( .join(verse)) < 80: | Der Nebel steigt, es fällt das Laub;
+Theodor Storm |  | Abseits | if len(verse) < 3 and len( .join(verse)) < 80: | Es ist so still; die Heide liegt
+Theodor Storm |  | Weihnachtslied | if not verse: | 
+Theodor Storm |  | Von Katzen | if len(verse) < 3 and len( .join(verse)) < 80: | Vergangnen Maitag brachte meine Katze
+Theodor Storm |  | Gesegnete Mahlzeit | if not verse: | 
+Theodor Storm |  | Eine Frühlingsnacht | if len(verse) < 3 and len( .join(verse)) < 80: | Schon auf dem Herzen drückt ihn der Tod -
+Theodor Storm |  | Die Herrgottskinder.* | if len(verse) < 3 and len( .join(verse)) < 80: | Und alles Gethier in Luft und Land;
+Theodor Storm |  | Mai | if not verse: | 
+Theodor Storm |  | Dämmerstunde | if len(verse) < 3 and len( .join(verse)) < 80: | Im Nebenzimmer saßen ich und du;
+Theodor Storm |  | Abends | if not verse: | 
+Theodor Storm |  | Wohl fühl ich, wie das Leben rinnt | if len(verse) < 3 and len( .join(verse)) < 80: | Am Himmel steht der letzte Stern,
+Theodor Storm |  | Du willst es nicht in Worten sagen | if len(verse) < 3 and len( .join(verse)) < 80: | Du fühlst, wir können nicht verzichten;
+Theodor Storm |  | Die Zeit ist hin | if not verse: | 
+Theodor Storm |  | Du schläfst | if not verse: | 
+Theodor Storm |  | Mondlicht | if not verse: | 
+Theodor Storm |  | Einer Todten | if len(verse) < 3 and len( .join(verse)) < 80: | Und dann nichts mehr; - du wurdest nimmer wach,
+Theodor Storm |  | Eine Fremde | if not verse: | 
+Theodor Storm |  | Jugendliebe | if not verse: | 
+Theodor Storm |  | Damendienst.* | if not verse: | 
+Theodor Storm |  | Lehrsatz | if not verse: | 
+Theodor Storm |  | Ständchen | if len(verse) < 3 and len( .join(verse)) < 80: | Wahrlich Kind, ich hab’ zu Zeiten
+Theodor Storm |  | Die Kleine | if not verse: | 
+Theodor Storm |  | O süßes Nichtsthun | if not verse: | 
+Theodor Storm |  | Wer je gelebt in Liebesarmen | if not verse: | 
+Theodor Storm |  | Schließe mir die Augen beide | if not verse: | 
+Theodor Storm |  | Sprich, bist du stark | if not verse: | 
+Theodor Storm |  | Morgens | if not verse: | 
+Theodor Storm |  | Zur Nacht | if not verse: | 
+Theodor Storm |  | Schneewittchen | if not verse: | 
+Theodor Storm |  | Zwerg 4 | if len(verse) < 3 and len( .join(verse)) < 80: | Zwerg 5.
+Theodor Storm |  | Zwergenältester | if len(verse) < 3 and len( .join(verse)) < 80: | Zwerg 2.
+Theodor Storm |  | Zwergenältester | if len(verse) < 3 and len( .join(verse)) < 80: | Erschreckt sie nicht, geht fein bei Seit!
+Theodor Storm |  | Schneewittchen | if len(verse) < 3 and len( .join(verse)) < 80: | Sollte mich tödten auf Berges Halde,
+Theodor Storm |  | Schneewittchen | if len(verse) < 3 and len( .join(verse)) < 80: | Zwergenältester.
+Theodor Storm |  | Zwerg 4 | if len(verse) < 3 and len( .join(verse)) < 80: | Zwerg 5.
+Theodor Storm |  | Schneewittchen | if len(verse) < 3 and len( .join(verse)) < 80: | Und vor den andern Vögeln allen
+Theodor Storm |  | Zwergenältester | if len(verse) < 3 and len( .join(verse)) < 80: | Vöglein flattern und schmettern und singen,
+Theodor Storm |  | Schneewittchen | if len(verse) < 3 and len( .join(verse)) < 80: | Hefte das Glöcklein,
 Ugo Foscolo |  | A Francesco Saverio Fabre | if len(verse) < 3 and len( .join(verse)) < 80: | Vigile è il cor sul mio sdegnoso aspetto,
 Ugo Foscolo |  | A Vincenzo Monti | if len(verse) < 3 and len( .join(verse)) < 80: | Se tra’ pochi mortali a cui negli anni
 Ugo Foscolo |  | CONSIDERAZIONI | if len(verse) < 3 and len( .join(verse)) < 80: | Operosa parvus
@@ -2876,7 +3134,6 @@ Victor Hugo | Les Contemplations | VII LA STATUE | if len(verse) < 3 and len( .j
 Victor Hugo | Les Contemplations | Je lisais. Que lisais-je ? Oh ! le vieux livre aus | if len(verse) < 3 and len( .join(verse)) < 80: | Rends-toi compte de Dieu. Comprendre, c’est aimer.
 Victor Hugo | Les Contemplations | Jeune fille, la grâce emplit tes dix-sept ans | if not verse: | 
 Victor Hugo | Les Contemplations | XI ? | if len(verse) < 3 and len( .join(verse)) < 80: | Une terre au flanc maigre, âpre, avare, inclément,
-Victor Hugo | Les Contemplations | XIII LA CHOUETTE | if len(verse) < 3 and len( .join(verse)) < 80: | Une chouette était sur la porte clouée,
 Victor Hugo | Les Contemplations | XIV À LA MÈRE DE L’ENFANT MORT | if len(verse) < 3 and len( .join(verse)) < 80: | Oh ! vous aurez trop dit au pauvre petit ange
 Victor Hugo | Les Contemplations | XV ÉPITAPHE | if len(verse) < 3 and len( .join(verse)) < 80: | Il vivait, il jouait, riante créature.
 Victor Hugo | Les Contemplations | XXI ÉCRIT SUR LA PLINTHE D’UN BAS-RELIEF ANTIQUE | if len(verse) < 3 and len( .join(verse)) < 80: | La musique est dans tout. Un hymne sort du monde.
@@ -2884,18 +3141,6 @@ Victor Hugo | Les Contemplations | La clarté du dehors ne distrait pas mon âme
 Victor Hugo | Les Contemplations | L’enfant, voyant l’aïeule à filer occupée, | if not verse: | 
 Victor Hugo | Les Contemplations | XXVI JOIES DU SOIR | if len(verse) < 3 and len( .join(verse)) < 80: | Le soleil, dans les monts où sa clarté s’étale,
 Victor Hugo | Les Contemplations | J’aime l’araignée et j’aime l’ortie, | if not verse: | 
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Deux mondes ! — l’un est dans l’espace,
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Ô contemplation splendide !
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Ils sont ! ils vont ! ceux-ci brillants, ceux-là difformes,
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | L’inconnu, celui dont maint sage
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Enfant ! l’autre de ces deux mondes,
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Dans la nature transparente,
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Le pâtre songe, solitaire
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Dans nos temps, où l’aube enfin dore
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Pendant que, nous, hommes des villes,
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Il le regarde, il le contemple ;
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Il le voit, ce soleil unique,
-Victor Hugo | Les Contemplations | Magnitudo parvi | if len(verse) < 3 and len( .join(verse)) < 80: | Voilà donc ce que fait la solitude à l’homme ;
 Victor Hugo | Les Contemplations | iv | if len(verse) < 3 and len( .join(verse)) < 80: | Et je repris, montrant à l’enfant adorée
 Victor Hugo | Les Contemplations | Pure innocence ! Vertu sainte ! | if not verse: | 
 Victor Hugo | Les Contemplations | II 15 FÉVRIER 1843 | if len(verse) < 3 and len( .join(verse)) < 80: | Aime celui qui t’aime, et sois heureuse en lui.
@@ -2931,10 +3176,6 @@ Victor Hugo | Les Contemplations | XXI À PAUL M | if len(verse) < 3 and len( .j
 Victor Hugo | Les Contemplations | Je payai le pêcheur qui passa son chemin, | if not verse: | 
 Victor Hugo | Les Contemplations | J’ai cueilli cette fleur pour toi sur la colline | if not verse: | 
 Victor Hugo | Les Contemplations | Ô strophe du poëte, autrefois, dans les fleurs, | if len(verse) < 3 and len( .join(verse)) < 80: | Par le maître gardée, et calme, et sans espoir,
-Victor Hugo | Les Contemplations | Les Malheureux | if len(verse) < 3 and len( .join(verse)) < 80: | Je suis heureux. J’étais jadis, comme aujourd’hui,
-Victor Hugo | Les Contemplations | Les Malheureux | if len(verse) < 3 and len( .join(verse)) < 80: | Elle était là debout, la mère douloureuse.
-Victor Hugo | Les Contemplations | Les Malheureux | if len(verse) < 3 and len( .join(verse)) < 80: | Ainsi, tous les souffrants m’ont apparu splendides,
-Victor Hugo | Les Contemplations | Les Malheureux | if len(verse) < 3 and len( .join(verse)) < 80: | Oh ! le nuage vain des pleurs et des affronts
 Victor Hugo | Les Contemplations | I LE PONT | if len(verse) < 3 and len( .join(verse)) < 80: | J’avais devant les yeux les ténèbres. L’abîme
 Victor Hugo | Les Contemplations | II IBO | if len(verse) < 3 and len( .join(verse)) < 80: | Dites, pourquoi, dans l’insondable
 Victor Hugo | Les Contemplations | Un spectre m’attendait dans un grand angle d’ombre | if not verse: | 
@@ -2952,13 +3193,6 @@ Victor Hugo | Les Contemplations | XXI SPES | if len(verse) < 3 and len( .join(v
 Victor Hugo | Les Contemplations | XXII CE QUE C’EST QUE LA MORT | if len(verse) < 3 and len( .join(verse)) < 80: | Ne dites pas : mourir ; dites : naître. Croyez.
 Victor Hugo | Les Contemplations | XXIV EN FRAPPANT À UNE PORTE | if len(verse) < 3 and len( .join(verse)) < 80: | J’ai perdu mon père et ma mère,
 Victor Hugo | Les Contemplations | XXV NOMEN, NUMEN, LUMEN | if len(verse) < 3 and len( .join(verse)) < 80: | Quand il eut terminé, quand les soleils épars,
-Victor Hugo | Les Contemplations | XXVI CE QUE DIT LA BOUCHE D’OMBRE | if len(verse) < 3 and len( .join(verse)) < 80: | L’homme en songeant descend au gouffre universel.
-Victor Hugo | Les Contemplations | Ce que dit la bouche d’ombre | if len(verse) < 3 and len( .join(verse)) < 80: | Ne réfléchis-tu pas lorsque tu vois ton ombre ?
-Victor Hugo | Les Contemplations | Ce que dit la bouche d’ombre | if len(verse) < 3 and len( .join(verse)) < 80: | Donc, la matière pend à l’idéal, et tire
-Victor Hugo | Les Contemplations | Ce que dit la bouche d’ombre | if len(verse) < 3 and len( .join(verse)) < 80: | L’être créé se meut dans la lumière immense.
-Victor Hugo | Les Contemplations | Ce que dit la bouche d’ombre | if len(verse) < 3 and len( .join(verse)) < 80: | Toute faute qu’on fait est un cachot qu’on s’ouvre.
-Victor Hugo | Les Contemplations | Ce que dit la bouche d’ombre | if len(verse) < 3 and len( .join(verse)) < 80: | En est le milieu.L’homme est clémence et colère ;
-Victor Hugo | Les Contemplations | Ce que dit la bouche d’ombre | if len(verse) < 3 and len( .join(verse)) < 80: | Par un côté pourtant l’homme est illimité.
 Victor Hugo | Les Feuilles d’automne | Préface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Plenus rimarum sum ; hac atque illac
 Victor Hugo | Les Feuilles d’automne | X | if len(verse) < 3 and len( .join(verse)) < 80: | Un jour au mont Atlas les collines jalouses
 Victor Hugo | Les Feuilles d’automne | II | if len(verse) < 3 and len( .join(verse)) < 80: | Que lui font donc ces cris où votre voix s’enroue ?
@@ -3773,13 +4007,48 @@ John Keats |  | The source document of this text is not known | if len(verse) < 
 John Keats |  | The House of Mourning written by Mr. Scott, | if not verse: | 
 John Keats |  | incomplete | if len(verse) < 3 and len( .join(verse)) < 80: | 'Dark eyes are dearer far
 John Keats |  | The source document of this text is not known | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | I
-John Milton |  | Cromwell, our cheif of men, who through a cloud | if not verse: | 
 John Milton |  | Cyriack, this three years day these eys, though cl | if not verse: | 
 John Milton |  | Daughter to that good Earl, once President | if not verse: | 
+John Milton | Dictionary of National Biography, 1885-1900 | MILTON | if fold(title.strip( .)) in (fold(author), fold(author.spl | Cæteraque ingenio non subeunda meo.
 John Milton | The Lives of the Most Eminent English Poets | Milton | if fold(title.strip( .)) in (fold(author), fold(author.spl | Me tenet urbs refluâ quam Thamesis alluit undâ,
-John Milton |  | Vane, young in yeares, but in sage counsell old, | if not verse: | 
+John Milton | Comus and other poems | Arcades | if len(verse) < 3 and len( .join(verse)) < 80: | But els in deep of night when drowsines
+John Milton |  | Comus and other poems | if len(verse) < 12 and BOILER.search(joined): | Of this Edition, printed in the Cambridge
+John Milton | Poems of Mr. John Milton, Both English and Latin, Compos'd at several times | Sonnet 8 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | VIII.
+John Milton | Comus and other poems | Sonnet 3 | if len(verse) < 3 and len( .join(verse)) < 80: | Captain or Colonel, or Knight in Arms,
+John Milton | Poems of Mr. John Milton, Both English and Latin, Compos'd at several times | Sonnet 1 | if len(verse) < 3 and len( .join(verse)) < 80: | O Nightingale, that on yon bloomy Spray
+John Milton | Comus and other poems | Sonnet 7 | if len(verse) < 3 and len( .join(verse)) < 80: | I did but prompt the age to quit their cloggs
+John Milton | Comus and other poems | Il Penseroso | duplicate of an earlier source | Hence vain deluding joyes,
+John Milton | Comus and other poems | L'Allegro | duplicate of an earlier source | Hence loathed Melancholy
+John Milton | Poems of Mr. John Milton, Both English and Latin, Compos'd at several times | Sonnet 9 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | IX.
+John Milton | Comus and other poems | Sonnet 4 | if len(verse) < 3 and len( .join(verse)) < 80: | Lady that in the prime of earliest youth,
+John Milton | Comus and other poems | Sonnet 1 | if len(verse) < 3 and len( .join(verse)) < 80: | O Nightingale, that on yon bloomy Spray
+John Milton | Poems of Mr. John Milton, Both English and Latin, Compos'd at several times | On Shakespear | if len(verse) < 3 and len( .join(verse)) < 80: | WHat needs my Shakespear for his honour'd Bones,
+John Milton | Our American Holidays - Christmas | INTRODUCTION | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | "Some say, that ever 'gainst that season comes
+John Milton | Our American Holidays - Christmas | Christmas Song | if len(verse) < 3 and len( .join(verse)) < 80: | Calm on the listening ear of night
+John Milton | Our American Holidays - Christmas | A Christmas Carol | if len(verse) < 3 and len( .join(verse)) < 80: | They leave the land of gems and gold,
+John Milton | Our American Holidays - Christmas | Christmas Eve | if len(verse) < 3 and len( .join(verse)) < 80: | "Ring out, ye crystal spheres,
+John Milton | Our American Holidays - Christmas | Sly Santa Claus | if len(verse) < 3 and len( .join(verse)) < 80: | All the house was asleep,
+John Milton | Our American Holidays - Christmas | The Knighting of the Sirloin | if len(verse) < 3 and len( .join(verse)) < 80: | The Second Charles of England
+John Milton | Our American Holidays - Christmas | To the Fir-Tree | if len(verse) < 3 and len( .join(verse)) < 80: | O Fir-tree green! O Fir-tree green!
+John Milton | Our American Holidays - Christmas | Fairy Faces | if len(verse) < 3 and len( .join(verse)) < 80: | Out of the mists of childhood,
+John Milton | Our American Holidays - Christmas | Merry Christmas | if len(verse) < 3 and len( .join(verse)) < 80: | In the rush of the merry morning,
+John Milton | Our American Holidays - Christmas | Mark well my heavy doleful tale, | if len(verse) < 3 and len( .join(verse)) < 80: | Which to good-fellows and the poor
+John Milton | Our American Holidays - Christmas | The Newest Thing in Christmas Carols | if len(verse) < 3 and len( .join(verse)) < 80: | God rest you, merry gentlemen!
+John Milton | Our American Holidays - Christmas | God rest you, merry gentlemen, | if not verse: | 
+John Milton | Our American Holidays - Christmas | Old Christmas Returned | if len(verse) < 3 and len( .join(verse)) < 80: | All you that to feasting and mirth are inclined
+John Milton | Our American Holidays - Christmas | As Joseph was a-waukin' | if not verse: | 
+John Milton | Our American Holidays - Christmas | In Excelsis Gloria | if len(verse) < 3 and len( .join(verse)) < 80: | When Christ was born of Mary free,
+John Milton | Our American Holidays - Christmas | The Boar’s Head Carol | if len(verse) < 3 and len( .join(verse)) < 80: | (Sung at Queen's College, Oxford.)
+John Milton | Poems of Mr. John Milton, Both English and Latin, Compos'd at several times | On the University Carrier | if len(verse) < 3 and len( .join(verse)) < 80: | HEre lies old Hobson, Death hath broke his girt,
+Samuel Taylor Coleridge | Essays and Studies | Coleridge | if fold(title.strip( .)) in (fold(author), fold(author.spl | "I am that I am; and they that level
 Samuel Taylor Coleridge |  | o | if len(verse) < 3 and len( .join(verse)) < 80: | [Songs of Innocence:]
 Samuel Taylor Coleridge |  | Ode on the Departing Year - Coleridge | if len(verse) < 3 and len( .join(verse)) < 80: | ⁠Ιου, ιου, ω ω κακα.
+Samuel Taylor Coleridge | Omniana | Circulation of the Blood | if len(verse) < 3 and len( .join(verse)) < 80: | Quid esset
+Samuel Taylor Coleridge | Omniana | Milton and Ben Jonson | if len(verse) < 3 and len( .join(verse)) < 80: | "Light! I salute thee, but with wounded nerves,
+Samuel Taylor Coleridge | Omniana | Météorolithes | if len(verse) < 3 and len( .join(verse)) < 80: | Y como quien de vista es buen testigo,
+Samuel Taylor Coleridge | Omniana | Sense and Common Sense | if len(verse) < 3 and len( .join(verse)) < 80: | "If it is not me, he'll hark and he'll rail;
+Samuel Taylor Coleridge | Omniana | To have and to be | if len(verse) < 3 and len( .join(verse)) < 80: | Nay, dearest Anna! why so grave?
+Samuel Taylor Coleridge | Omniana | Wise Ignorance | if len(verse) < 3 and len( .join(verse)) < 80: | Ne curiosis quære causas omnium.
 Samuel Taylor Coleridge | Sibylline Leaves | Time, Real and Imaginary | if len(verse) < 3 and len( .join(verse)) < 80: | On the wide level of a mountain's head,
 Samuel Taylor Coleridge | Sibylline Leaves | Mutual Passion | if len(verse) < 3 and len( .join(verse)) < 80: | I love, and he loves me again,
 Samuel Taylor Coleridge | Sibylline Leaves | Errata | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Page 15, erase the 2d stanza, A gust of wind. &c.
