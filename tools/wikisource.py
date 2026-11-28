@@ -251,7 +251,7 @@ def prose_from(html_text, page):
 FIELD = {'de': r'Autor', 'fr': r'Auteur', 'it': r'Autore', 'en': r'by'}
 
 
-def author_ok(html_text, author, parent_ok, lang):
+def author_ok(html_text, author, parent_ok, lang, page_title=''):
     plain = html.unescape(re.sub(r'<[^>]+>', '\n', html_text[:30000]))
     plain = re.sub(r'\n\s*\n+', '\n', plain)
     sn = fold(author.split()[-1])
@@ -259,7 +259,17 @@ def author_ok(html_text, author, parent_ok, lang):
     head = fold(plain[:4000])
     if m and len(m.group(1)) < 70 and re.search(r'[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ]', m.group(1)) and sn not in fold(m.group(1)) and sn not in head:
         return False                      # another named author
-    return parent_ok or sn in head
+    if m and sn in fold(m.group(1)):
+        return True
+    if lang.startswith('de') and m and not parent_ok:
+        return False
+    if parent_ok:
+        return True
+    # no author field: only trust pages whose own title names the author
+    return sn in fold(page_title) if page_title else sn in head
+
+
+WORKS = re.compile(r'^(Gedichte|Neue Gedichte|Lieder|Balladen|Sonette|Elegien|Oden|Hymnen|Epigramme|Xenien|West-östlicher Divan|Buch der Lieder|Romanzero|Das Stunden|Das Buch der Bilder|Duineser|Die Sonette an Orpheus|Galgenlieder)', re.I)
 
 
 def poems_found(ex):
@@ -269,6 +279,29 @@ def poems_found(ex):
 def crawl(author, lang, starts, cap, mode):
     api = f'https://{lang.split("-")[0]}.wikisource.org/w/api.php'
     seen, queue, items = set(), [], []
+    sn = fold(author.split()[-1])
+    if lang == 'de':
+        # works by the author are filed in the author's category; articles about them are not
+        cats, ncat = ['Kategorie:' + author], 0
+        while cats and ncat < 25:
+            c = cats.pop(0)
+            ncat += 1
+            cont = {}
+            while True:
+                try:
+                    d = get_json(api, {'action': 'query', 'list': 'categorymembers', 'cmtitle': c, 'cmlimit': 'max', 'cmnamespace': '0|14', **cont})
+                except Exception as e:  # noqa: BLE001
+                    print('  ! category', c, e, flush=True)
+                    break
+                for m in d.get('query', {}).get('categorymembers', []):
+                    if m['ns'] == 14 and ncat < 25 and sn in fold(m['title']):
+                        cats.append(m['title'])
+                    elif m['ns'] == 0:
+                        queue.append((m['title'], 1, False))
+                cont = d.get('continue') or {}
+                if not cont:
+                    break
+        print(f'  {author}: {len(queue)} pages in {ncat} categories', flush=True)
     for st in starts:
         try:
             d = get_json(api, {'action': 'query', 'prop': 'links', 'titles': st, 'plnamespace': 0, 'pllimit': 'max'})
@@ -284,6 +317,8 @@ def crawl(author, lang, starts, cap, mode):
             cont = d.get('continue')
         if ':' not in st:
             queue.append((st, 0, False))
+        if lang == 'de':
+            links = [l for l in links if re.search(r'\([^)]*' + re.escape(sn), fold(l)) or WORKS.match(l)]
         queue += [(l, 1, False) for l in links]
     t0, fetched = time.time(), 0
     while queue and fetched < cap:
@@ -307,7 +342,7 @@ def crawl(author, lang, starts, cap, mode):
                 break
         if not h:
             continue
-        ok = author_ok(h, author, parent_ok, lang)
+        ok = author_ok(h, author, parent_ok, lang, page if depth > 0 and not parent_ok else '')
         if mode == 'poems':
             poems, ex = poems_from(h, page)
             if ok:
@@ -322,7 +357,7 @@ def crawl(author, lang, starts, cap, mode):
             links = [l for l in dict.fromkeys(ex.links) if l not in seen and l != page]
             subs = [l for l in links if l.startswith(page + '/')]
             queue[0:0] = [(l, depth + 1, True) for l in subs]
-            if depth < 2 and not (mode == 'poems' and poems_found(ex)):
+            if depth < 2 and lang != 'de' and not (mode == 'poems' and poems_found(ex)):
                 others = [l for l in links if not l.startswith(page + '/')][:250]
                 queue += [(l, depth + 1, False) for l in others]
         time.sleep(0.15)

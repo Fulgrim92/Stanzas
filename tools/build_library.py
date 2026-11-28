@@ -1130,6 +1130,10 @@ def perseus():
 
 
 # ---------------------------------------------------------------- Wikisource (fetched by tools/wikisource.py)
+COLLECTION = re.compile(r'^(Gedichte|Neue Gedichte|Lieder|Balladen|Sonette|Elegien|Oden|Hymnen|Epigramme|Xenien|Zahme Xenien|West-östlicher Divan|Buch der Lieder|Romanzero|Das Stunden-?[Bb]uch|Das Buch der Bilder|Duineser Elegien|Die Sonette an Orpheus|Lyrische|Galgenlieder|Palmström|Die Nordsee|Neuer Frühling|Liebesfrühling|Kindertotenlieder|Gesänge|Hymnen an die Nacht)', re.I)
+NOT_WORKS = re.compile(r'(Anthologie|Anthology|Encyclop|Dictionary of National Biography|Essays? and Studies|^Letters?\b|Contre Sainte-Beuve|Discorso|Considerazioni|Biographie|Biography|Lebensbild|Erinnerungen|Denkmal|Memoiren|Jubel|Briefe|Brief an|Culture des idées|Livre des masques|on Kean|Sanchini)', re.I)
+PERIODICAL = re.compile(r'(Gartenlaube|/Heft \d|\bHeft \d+$|Jahrgang|Zeitung|Zeitschrift|Journal|Magazin|Revue|Illustrirte|Kalender|Volksblatt|Wochenblatt|Anthologie|Hausschatz|Deutsches Lesebuch|Lesebuch|Liederbuch|Sammlung deutscher)', re.I)
+PLAYS = re.compile(r'( – Teil \d|Iphigenie|Karlos|Carlos|Wallenstein|Die Räuber|Kabale|Fiesko|Maria Stuart|Jungfrau von Orleans|Braut von Messina|Wilhelm Tell|Demetrius|Faust|Torquato Tasso|Egmont|Götz von|Clavigo|Stella\b|Pandora|Natürliche Tochter|Nathan|Prinz von Homburg|Penthesilea|Käthchen|Hernani|Ruy Blas|Cromwell|Comus|Samson Agonistes|Remorse|Zapolya)', re.I)
 def wikisource(langs):
     d = 'sources/wikisource'
     if not os.path.isdir(d):
@@ -1159,6 +1163,14 @@ def wikisource(langs):
                 drama_pages.add(pg)
         for it in data['items']:
             page = it['page']
+            sn = fold(author.split()[-1])
+            works_only = lang != 'de' or re.search(r'\([^)]*' + re.escape(sn), fold(page)) or COLLECTION.match(page.split('/')[0])
+            if not works_only or NOT_WORKS.search(page):
+                DROPPED.append(f'{author} | {page} | {it["title"][:50]} | not a page of the author\'s own works | ')
+                continue
+            if PERIODICAL.search(page) or PLAYS.search(page):
+                DROPPED.append(f'{author} | {page} | {it["title"][:50]} | periodical or play page | ')
+                continue
             if page in drama_pages:
                 DROPPED.append(f'{author} | {page} | {it["title"][:50]} | drama page | ')
                 continue
