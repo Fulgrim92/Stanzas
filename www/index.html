@@ -577,7 +577,7 @@ function savePaste(del){
 }
 
 /* ---------- story image ---------- */
-var storyBlob = null, storyQ = null;
+var storyQ = null;
 function wrap(ctx, text, max){ var words = text.split(' '), out = [], cur = ''; words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > max && cur) { out.push(cur); cur = w; } else cur = t; }); out.push(cur); return out; }
 function storyBackground(q){
   return new Promise(function (res) {
@@ -590,42 +590,105 @@ function storyBackground(q){
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BG.svg(q.category, q.id).replace('<svg ', '<svg width="1080" height="1920" '));
   });
 }
-function drawStory(q, c){
-  var x = c.getContext('2d');
-  x.fillStyle = 'rgba(15,18,25,0.42)'; x.beginPath(); if (x.roundRect) x.roundRect(70, 230, 940, 1420, 60); else x.rect(70, 230, 940, 1420); x.fill();
-  x.strokeStyle = 'rgba(236,230,216,0.07)'; x.lineWidth = 2; x.stroke();
-  var ex = excerpt(q).lines, serif = "'Cormorant Garamond','Iowan Old Style','Noto Serif',Georgia,serif", sans = "Inter,system-ui,sans-serif", maxW = 860, fs = 76, rows, lh;
-  do {
-    x.font = '500 ' + fs + 'px ' + serif; rows = [];
-    var b0 = baseIndent(q.lines);
-    ex.forEach(function (l) { if (!l.trim()) { rows.push(['', 0]); return; } var ind = Math.min(30, Math.max(0, indentOf(l) - b0)) * fs * 0.45; wrap(x, l.trim(), maxW - 40 - ind).forEach(function (r, i) { rows.push([r, ind + (i ? 40 : 0)]); }); });
-    lh = Math.round(fs * 1.42); fs -= 3;
-  } while (rows.length * lh > 1180 && fs > 24);
-  x.fillStyle = '#D9B26A'; x.font = '600 30px ' + sans; x.fillText(q.category.toUpperCase().split('').join(' '), 110, 250);
-  var y = 300 + (1180 - rows.length * lh) / 2 + lh;
-  x.fillStyle = '#ECE6D8'; x.font = '500 ' + (fs + 3) + 'px ' + serif;
-  rows.forEach(function (r) { x.fillText(r[0], 110 + r[1], y); y += lh; });
-  y += 30; x.font = '600 40px ' + sans; x.fillText(q.author, 110, y); y += 50;
-  x.fillStyle = '#9AA0AE'; x.font = '400 30px ' + sans; wrap(x, q.source || q.title || '', maxW).slice(0, 3).forEach(function (r) { x.fillText(r, 110, y); y += 42; });
-  x.font = '600 48px ' + serif; x.textAlign = 'center'; x.fillText('Stanza', 540, 1800); x.textAlign = 'left';
+/* The whole text always goes into the story: as large as it fits, then two columns, then several images. */
+var SERIF = "'Cormorant Garamond','Iowan Old Style','Noto Serif',Georgia,serif", SANS = "Inter,system-ui,sans-serif";
+var BOX = { x: 120, top: 330, w: 840, h: 1170 };
+function storyRows(x, lines, fs, colW, b0){
+  x.font = '500 ' + fs + 'px ' + SERIF;
+  var rows = [], hang = Math.round(fs * 0.9);
+  lines.forEach(function (l) {
+    if (!l.trim()) { if (rows.length && !rows[rows.length - 1].gap) rows.push({ gap: true }); return; }
+    var ind = Math.min(30, Math.max(0, indentOf(l) - b0)) * fs * 0.45;
+    wrap(x, l.trim(), colW - ind - hang).forEach(function (r, i) { rows.push({ t: r, x: ind + (i ? hang : 0) }); });
+  });
+  while (rows.length && rows[rows.length - 1].gap) rows.pop();
+  return rows;
+}
+function splitAt(rows, n){                       // break near n rows, preferring a stanza gap
+  if (rows.length <= n) return [rows, []];
+  for (var k = n; k > n * 0.6; k--) if (rows[k] && rows[k].gap) return [rows.slice(0, k), rows.slice(k + 1)];
+  return [rows.slice(0, n), rows.slice(n)];
+}
+function storyPlan(q){
+  var x = document.createElement('canvas').getContext('2d'), b0 = baseIndent(q.lines), lines = q.lines, fs, rows, lh;
+  var verse = lines.filter(function (l) { return l.trim(); }).length, gaps = 0;
+  lines.forEach(function (l, i) { if (!l.trim() && i && lines[i - 1].trim()) gaps++; });
+  var unwrapped = function (r) { return r.filter(function (z) { return !z.gap; }).length === verse; };
+  if (!isProse(q)) {
+    for (fs = 74; fs >= 28; fs -= 2) {           // 1. one image, one column, every verse on its own line
+      rows = storyRows(x, lines, fs, BOX.w, b0); lh = Math.round(fs * 1.42);
+      if (unwrapped(rows) && rows.length * lh <= BOX.h) return { fs: fs, lh: lh, pages: [[rows]] };
+    }
+    for (fs = 34; fs >= 24; fs -= 1) {           // 2. one image, two columns, no wrapping
+      var cw = (BOX.w - 50) / 2; rows = storyRows(x, lines, fs, cw, b0); lh = Math.round(fs * 1.38);
+      var per = Math.floor(BOX.h / lh);
+      if (unwrapped(rows) && rows.length <= per * 2) { var p = splitAt(rows, Math.ceil(rows.length / 2)); if (p[0].length <= per && p[1].length <= per) return { fs: fs, lh: lh, cols: 2, pages: [[p[0], p[1]]] }; }
+    }
+  }
+  for (fs = 60; fs >= 30; fs -= 2) {             // 3. one image, one column, long lines may wrap
+    rows = storyRows(x, lines, fs, BOX.w, b0); lh = Math.round(fs * 1.42);
+    if (rows.length * lh <= BOX.h) return { fs: fs, lh: lh, pages: [[rows]] };
+  }
+  fs = 36; lh = Math.round(fs * 1.42); rows = storyRows(x, lines, fs, BOX.w, b0);   // 4. several images
+  var perPage = Math.floor(BOX.h / lh), pages = [];
+  while (rows.length) { var c = splitAt(rows, perPage); pages.push([c[0]]); rows = c[1]; }
+  return { fs: fs, lh: lh, pages: pages };
+}
+function drawStoryPage(q, bg, plan, pi){
+  var c = document.createElement('canvas'); c.width = 1080; c.height = 1920; var x = c.getContext('2d');
+  x.drawImage(bg, 0, 0);
+  var page = plan.pages[pi], cols = page.length, used = Math.max.apply(null, page.map(function (r) { return r.length; })) * plan.lh;
+  var top = BOX.top + Math.max(0, (BOX.h - used) / 2);
+  x.fillStyle = 'rgba(15,18,25,0.42)'; x.beginPath();
+  var py = top - 70, ph = used + 70 + 210;
+  if (x.roundRect) x.roundRect(70, py, 940, ph, 56); else x.rect(70, py, 940, ph);
+  x.fill(); x.strokeStyle = 'rgba(236,230,216,0.07)'; x.lineWidth = 2; x.stroke();
+  x.fillStyle = '#D9B26A'; x.font = '600 28px ' + SANS;
+  x.fillText(q.category.toUpperCase().split('').join(' ') + (plan.pages.length > 1 ? '   ' + (pi + 1) + ' / ' + plan.pages.length : ''), BOX.x, py - 30);
+  x.fillStyle = '#ECE6D8'; x.font = '500 ' + plan.fs + 'px ' + SERIF;
+  var cw = cols > 1 ? (BOX.w - 50) / 2 : BOX.w;
+  page.forEach(function (rows, ci) {
+    var y = top + plan.lh * 0.78, x0 = BOX.x + ci * (cw + 50);
+    rows.forEach(function (r) { if (!r.gap) x.fillText(r.t, x0 + r.x, y); y += plan.lh; });
+  });
+  var y2 = top + used + 70;
+  x.font = '600 38px ' + SANS; x.fillStyle = '#ECE6D8'; x.fillText(q.author, BOX.x, y2);
+  x.fillStyle = '#9AA0AE'; x.font = '400 28px ' + SANS;
+  wrap(x, q.source || q.title || '', BOX.w).slice(0, 2).forEach(function (r, i) { x.fillText(r, BOX.x, y2 + 46 + i * 38); });
+  x.font = '600 46px ' + SERIF; x.fillStyle = '#9AA0AE'; x.textAlign = 'center'; x.fillText('Stanza', 540, 1820); x.textAlign = 'left';
   return c;
 }
+var storyPages = [], storyIdx = 0;
 function openStory(id){
   storyQ = byId(id);
-  var go = function () { storyBackground(storyQ).then(function (bg) { var c = drawStory(storyQ, bg); $('storyImg').src = c.toDataURL('image/png'); c.toBlob(function (b) { storyBlob = b; }, 'image/png'); $('storyHint').textContent = longOf(storyQ) ? 'The story shows the opening lines.' : ''; $('storySheet').classList.add('show'); fxPause(); }); };
-  if (document.fonts && document.fonts.load) document.fonts.load("500 60px 'Cormorant Garamond'").then(go, go); else go();
+  var go = function () {
+    storyBackground(storyQ).then(function (bg) {
+      var plan = storyPlan(storyQ);
+      storyPages = plan.pages.map(function (_, i) { return drawStoryPage(storyQ, bg, plan, i); });
+      storyIdx = 0; showStoryPage();
+      $('storyHint').textContent = storyPages.length > 1 ? 'The whole text fills ' + storyPages.length + ' story images in order. Tap the picture to see each; all are shared together' + (storyPages.length > 10 ? ' (Instagram takes up to 10 at a time).' : '.') : 'The whole text, fitted to one story image.';
+      $('storySheet').classList.add('show'); fxPause();
+    });
+  };
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("500 60px 'Cormorant Garamond'"), document.fonts.load("600 30px Inter")]).then(go, go); else go();
 }
+function showStoryPage(){ $('storyImg').src = storyPages[storyIdx].toDataURL('image/png'); }
 function shareStory(){
-  var name = 'stanza-' + String(storyQ.id).replace(/[^\w-]/g, '') + '.png', Sh = plugin('Share'), Fs = plugin('Filesystem');
-  var fallback = function () { $('storyHint').textContent = 'Press and hold the image to save it, then add it to your story in Instagram.'; };
+  var Sh = plugin('Share'), Fs = plugin('Filesystem'), base = 'stanza-' + String(storyQ.id).replace(/[^\w-]/g, '');
+  var fallback = function () { $('storyHint').textContent = 'Press and hold the picture to save it, then add it to your story in Instagram.'; };
   if (Sh && Fs) {
-    Fs.writeFile({ path: name, data: $('storyImg').src.split(',')[1], directory: 'CACHE' }).then(function (r) { return Sh.share({ title: 'Stanza', files: [r.uri], dialogTitle: 'Share to Instagram Story' }); }).catch(fallback);
+    Promise.all(storyPages.map(function (c, i) { return Fs.writeFile({ path: base + (storyPages.length > 1 ? '-' + (i + 1) : '') + '.png', data: c.toDataURL('image/png').split(',')[1], directory: 'CACHE' }); }))
+      .then(function (rs) { return Sh.share({ title: 'Stanza', files: rs.map(function (r) { return r.uri; }), dialogTitle: 'Share to Instagram Story' }); }).catch(fallback);
     return;
   }
-  try { var f = new File([storyBlob], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: 'Stanza' }).catch(function () {}); return; } } catch (e) {}
-  fallback();
+  Promise.all(storyPages.map(function (c) { return new Promise(function (res) { c.toBlob(res, 'image/png'); }); })).then(function (blobs) {
+    try {
+      var files = blobs.map(function (b, i) { return new File([b], base + '-' + (i + 1) + '.png', { type: 'image/png' }); });
+      if (navigator.canShare && navigator.canShare({ files: files })) { navigator.share({ files: files, title: 'Stanza' }).catch(function () {}); return; }
+    } catch (e) {}
+    fallback();
+  });
 }
-
 /* ---------- events ---------- */
 function toggleSave(id){ if (S.saved[id]) delete S.saved[id]; else S.saved[id] = 1; store('saved', S.saved); refreshCard(id); }
 $('chips').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; S.author = null; renderChips(); resetFeed(); });
@@ -675,6 +738,7 @@ $('pasteSave').addEventListener('click', function () { savePaste(false); });
 $('pasteDelete').addEventListener('click', function () { savePaste(true); });
 $('storyClose').addEventListener('click', function () { $('storySheet').classList.remove('show'); fxPause(); });
 $('storyShare').addEventListener('click', shareStory);
+$('storyImg').addEventListener('click', function () { if (storyPages.length > 1) { storyIdx = (storyIdx + 1) % storyPages.length; showStoryPage(); } });
 $('nightClose').addEventListener('click', function () { $('nightSheet').classList.remove('show'); fxPause(); });
 $('bannerGo').addEventListener('click', function () { openUrl(apkUrl); toast('Open the download, then tap Update when Android asks.'); });
 $('bannerX').addEventListener('click', function () { store('skipBuild', +$('banner').dataset.build || 0); $('banner').classList.remove('show'); });
