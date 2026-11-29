@@ -1288,6 +1288,7 @@ François de La Rochefoucauld | Réflexions ou sentences et maximes morales · R
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 10 | duplicate of an earlier source | Les femmes qui aiment pardonnent plus aisément les grandes i
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 12 | duplicate of an earlier source | C'est en quelque sorte se donner part aux belles actions que
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 13 | duplicate of an earlier source | La plus véritable marque d'être né avec de grandes qualités,
+Alfred North Whitehead | Science and the modern world | I recur to the passage from Francis Bacon’s Natura | duplicate of an earlier source | “It is certain that all bodies whatsoever, though they have 
 Michel de Montaigne | Essais de Montaigne | Au lecteur | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Cette version électronique reproduit dans son intégralité la
 Michel de Montaigne | Essais de Montaigne | 1907 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | * Édition se suffisant à elle-même
 Michel de Montaigne | Essais de Montaigne | TABLE GÉNÉRALE DES CHAPITRES | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | ET
