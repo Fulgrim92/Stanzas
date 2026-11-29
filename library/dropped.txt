@@ -67,6 +67,8 @@ Philip Sidney |  | Sonnet XXXI: With How Sad Steps, O Moon | duplicate of an ear
 Philip Sidney |  | To the Sad Moon | duplicate of an earlier source | With how sad steps, O Moon, thou climb'st the skies!
 Alexander Pope |  | The Happy Life of a Country Parson | duplicate of an earlier source | IMMITATION OF ENGLISH POETS. EARL OF DORSET
 Alexander Pope |  | Phryne | duplicate of an earlier source | IMMITATION OF ENGLISH POETS. EARL OF DORSET
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper | not a page of the author's own works | 
+Albert Einstein | Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? | Ist die Trägheit eines Körpers von seinem Energiei | not a page of the author's own works | 
 Alphonse de Lamartine | Méditations poétiques | MÉDITATION PREMIÈRE | if len(verse) < 3 and len( .join(verse)) < 80: | Souvent sur la montagne, à l’ombre du vieux chêne,
 Alphonse de Lamartine | Méditations poétiques | Le Soir | if len(verse) < 3 and len( .join(verse)) < 80: | LE soir ramène le silence.
 Alphonse de Lamartine | Méditations poétiques | Le Vallon | if len(verse) < 3 and len( .join(verse)) < 80: | Mon cœur, lassé de tout, même de l’espérance,
@@ -133,6 +135,11 @@ Clemens Brentano | Romanzen vom Rosenkranz | Einleitung | if SKIP_TITLES.match(t
 Clemens Brentano | Romanzen vom Rosenkranz | Romanze IX: Apo und Moles auf dem Turme | if avg > 75 or len(verse) > 900 or prose_like(verse): | Apo und Moles auf dem Turme
 Clemens Brentano | Romanzen vom Rosenkranz | Romanze XII: Jacopone und Rosarosa | if avg > 75 or len(verse) > 900 or prose_like(verse): | Jacopone und Rosarosa
 Clemens Brentano | Romanzen vom Rosenkranz | Romanze XIII: Tod der Rosarosa | if avg > 75 or len(verse) > 900 or prose_like(verse): | Tod der Rosarosa
+Conrad Ferdinand Meyer | Abschied von Corsica | Abschied von Corsica | written by someone else | 
+Conrad Ferdinand Meyer | Der Mars von Florenz | Der Mars von Florenz | written by someone else | 
+Conrad Ferdinand Meyer | Der Mönch von Bonifazio | Der Mönch von Bonifazio | written by someone else | 
+Conrad Ferdinand Meyer | Die Rose von Newport | Die Rose von Newport | written by someone else | 
+Conrad Ferdinand Meyer | Die Schweizer des Herrn von Tremouille | Die Schweizer des Herrn von Tremouille | written by someone else | 
 Conrad Ferdinand Meyer | Der sterbende Cromwell | Der sterbende Cromwell | periodical or play page | 
 Eduard Mörike |  | Scheerschleifer, wetz, wetz, wetz! | if not verse: | 
 Eduard Mörike |  | Historie von der schönen Lau | if len(verse) < 3 and len( .join(verse)) < 80: | Wer pochet, daß einem das Herz erschrickt?
@@ -154,6 +161,7 @@ Francesco Petrarca | Canzoniere | Orso, e’ non furon mai fiumi né stagni, | i
 Francesco Petrarca | Canzoniere | S’io credesse per morte essere scarco | if not verse: | 
 Francesco Petrarca | Canzoniere | Sí è debile il filo a cui s’attene | if not verse: | 
 Friedrich Gottlieb Klopstock | Eine Nichte Klopstock’s | Eine Nichte Klopstock’s. | not a page of the author's own works | 
+Friedrich Hölderlin | Der Winkel von Hahrdt | Der Winkel von Hahrdt | written by someone else | 
 Friedrich Nietzsche |  | Die kleine Hexe | duplicate of an earlier source | So lang noch hübsch mein Leibchen,
 Friedrich Nietzsche |  | Das nächtliche Geheimniss | duplicate of an earlier source | Gestern Nachts, als Alles schlief,
 Friedrich Rückert | Der Gartenlaube! | Friedrich Rückert. | periodical or play page | 
@@ -196,6 +204,7 @@ Friedrich Schiller | Dom Karlos – Teil 4 | Siebenter Auftritt. | periodical or
 Friedrich Schiller | Dom Karlos – Teil 4 | Achter Auftritt. | periodical or play page | 
 Friedrich Schiller | Dom Karlos – Teil 4 | Neunter Auftritt. | periodical or play page | 
 Friedrich Schiller | Dom Karlos – Teil 4 | Zehnter Auftritt. | periodical or play page | 
+Friedrich Schiller | Graf Eberhard der Greiner von Wirtemberg | Kriegslied. | written by someone else | 
 Friedrich Schiller | Die Journalisten und Minos | Journalisten und Minos. | periodical or play page | 
 Friedrich Schiller |  | Das Lied von der Glocke | duplicate of an earlier source | Vivos voco. Mortuos plango. Fulgura frango.
 Friedrich Schiller | Maria Stuart | fünf Aufzügen. | periodical or play page | 
@@ -370,11 +379,14 @@ Gérard de Nerval | Voyage en Orient | IX — EN DESCENDANT LE RHIN | if len(ver
 Gérard de Nerval | Voyage en Orient | I — L’OPÉRA DE FAUST À FRANCFORT | if len(verse) < 3 and len( .join(verse)) < 80: | Il s’en allait le long de la mer retentissante.
 Giacomo Leopardi |  | Maria Antonietta | if len(verse) < 3 and len( .join(verse)) < 80: | Maria Teresa Carlotta
 Heinrich Heine | Romanzero | Romanzero | if fold(title.strip( .)) == fold(work) and len(verse) < 6: | Ich sehe die kurzen Beinchen nicht mehr,
+Heinrich Heine | Am Golfe von Biskaya | II. | written by someone else | 
 Heinrich Heine | Aus einem Briefe (Heine) | Aus einem Briefe | not a page of the author's own works | 
 Heinrich Heine |  | Ein Wintermährchen | if avg > 75 or len(verse) > 900 or prose_like(verse): | Caput I.
 Heinrich Heine |  | Frau Sorge | duplicate of an earlier source | XIV.
+Heinrich Heine | Friedrike Varnhagen von Ense (Buch der Lieder 1827) | Buch der Lieder (1827) | written by someone else | 
 Heinrich Heine |  | Der Ganges rauscht, der große Ganges schwillt | duplicate of an earlier source | III.
 Heinrich Heine |  | Der Ganges rauscht, mit klugen Augen schauen | duplicate of an earlier source | II.
+Heinrich Heine | Geoffroy Rudèl und Melisande von Tripoli | Geoffroy Rudèl und Melisande von Tripoli | written by someone else | 
 Heinrich Heine |  | Gespräch auf der Paderborner Haide | duplicate of an earlier source | Hörst du nicht die fernen Töne,
 Heinrich Heine |  | Vorwort | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Es ist kein Pfäfflein noch so klein
 Heinrich Heine | Heinrich Heine’s Memoiren über seine Jugendzeit | Einleitung. | not a page of the author's own works | 
@@ -387,9 +399,11 @@ Heinrich Heine | Heinrich Heine’s Memoiren über seine Jugendzeit | A | not a 
 Heinrich Heine |  | Ich liebe solche weiße Glieder | duplicate of an earlier source | V.
 Heinrich Heine |  | In der Frühe | duplicate of an earlier source | IX.
 Heinrich Heine |  | Jehuda ben Halevy | if avg > 75 or len(verse) > 900 or prose_like(verse): | (Fragment.)
+Heinrich Heine | Der Kaiser von China | Der Kaiser von China. | written by someone else | 
 Heinrich Heine |  | Das Lied von den Dukaten | duplicate of an earlier source | Meine güldenen Dukaten,
 Heinrich Heine |  | Lumpenthum | duplicate of an earlier source | V.
 Heinrich Heine |  | Salomo | duplicate of an earlier source | X.
+Heinrich Heine | Schelm von Bergen | Schelm von Bergen | written by someone else | 
 Heinrich Heine |  | Sie erlischt | duplicate of an earlier source | XVIII.
 Heinrich Heine |  | Sterbende | duplicate of an earlier source | IV.
 Heinrich Heine |  | Vermächtnis | duplicate of an earlier source | XIX.
@@ -401,7 +415,11 @@ Heinrich Heine |  | Wiedersehen | duplicate of an earlier source | XIII.
 Heinrich Heine |  | Wo? | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | WO WIRD EINST DES WANDERMÜDEN
 Heinrich Heine |  | Wollen Sie ihr nicht vorgestellt seyn? | duplicate of an earlier source | II.
 Heinrich Heine |  | Personen | if avg > 75 or len(verse) > 900 or prose_like(verse): | Almansor ben Abdullah
+Henri Bergson | Les Nouvelles littéraires, 15 décembre 1928/Bergson au Japon par Shūzō Kuki | Bergson au Japon par Shūzō Kuki | written by someone else | 
+Hugo von Hofmannsthal | Der Kaiser von China spricht | Der Kaiser von China spricht | written by someone else | 
 Johann Wolfgang von Goethe | Album der Poesien | Johanna Sebus | duplicate of an earlier source | Album der Poesien.
+Johann Wolfgang von Goethe | Die Braut von Corinth (1798) | Die Braut von Corinth | written by someone else | 
+Johann Wolfgang von Goethe | Die Braut von Corinth (1827) | Die Braut von Corinth | written by someone else | 
 Johann Wolfgang von Goethe | Faust - Der Tragödie erster Teil | Zueignung. | periodical or play page | 
 Johann Wolfgang von Goethe | Faust - Der Tragödie erster Teil | lustige Person | periodical or play page | 
 Johann Wolfgang von Goethe | Faust - Der Tragödie erster Teil | Mephistopheles | periodical or play page | 
@@ -579,9 +597,10 @@ Johann Wolfgang von Goethe | Faust - Der Tragödie zweiter Teil | Lemuren | peri
 Johann Wolfgang von Goethe | Faust - Der Tragödie zweiter Teil | Grablegung. | periodical or play page | 
 Johann Wolfgang von Goethe | Faust - Der Tragödie zweiter Teil | Mephistopheles | periodical or play page | 
 Johann Wolfgang von Goethe | Faust - Der Tragödie zweiter Teil | Heilige Anachoreten | periodical or play page | 
-Johann Wolfgang von Goethe | Götz von Berlichingen mit der eisernen Hand | Liebetraut | periodical or play page | 
+Johann Wolfgang von Goethe | Götz von Berlichingen mit der eisernen Hand | Liebetraut | written by someone else | 
 Johann Wolfgang von Goethe |  | Gränzen der Menschheit | duplicate of an earlier source | Wenn der uralte
-Johann Wolfgang von Goethe |  | Herzog Leopold von Braunschweig | duplicate of an earlier source | Dich ergriff mit Gewalt der alte Herrscher des Flusses,
+Johann Wolfgang von Goethe | Herzog Leopold von Braunschweig (1789) | Herzog Leopold von Braunschweig. | written by someone else | 
+Johann Wolfgang von Goethe | Herzog Leopold von Braunschweig (1827) | Herzog Leopold von Braunschweig | written by someone else | 
 Johann Wolfgang von Goethe |  | Madrigal 2 | duplicate of an earlier source | Madrigal
 Johann Wolfgang von Goethe |  | Madrigal 3 | duplicate of an earlier source | Madrigal
 Johann Wolfgang von Goethe |  | Mit einem gemahlten Band | duplicate of an earlier source | Kleine Blumen, kleine Blätter
@@ -596,6 +615,7 @@ Ludwig Uhland | Abschied (Die Gartenlaube 1878/28) | Abschied. | periodical or p
 Ludwig Uhland | Bauernregel (Die Gartenlaube 1886/7) | 7) | periodical or play page | 
 Ludwig Uhland |  | Gedichte von Ludwig Uhland | if fold(title.strip( .)) in (fold(author), fold(author.spl | Vorwort.
 Ludwig Uhland |  | Graf Eberhard der Rauschebart | if not verse: | 
+Ludwig Uhland | Die Jagd von Winchester | Die Jagd von Winchester | written by someone else | 
 Ludwig Uhland |  | Liebesklagen | if not verse: | 
 Ludwig Uhland |  | Noch einen Trunk, mein Gast! Beginne dann! | if not verse: | 
 Ludwig Uhland |  | Ein rosenrother Stein im goldnen Reif, | if len(verse) < 3 and len( .join(verse)) < 80: | Das war des Mädchens Schmuck? verstand ich’s wohl?
@@ -762,7 +782,11 @@ Rainer Maria Rilke |  | DER AUSZUG DES VERLORENEN SOHNES | duplicate of an earli
 Rainer Maria Rilke |  | DAVID SINGT VOR SAUL | duplicate of an earlier source | I
 Rainer Maria Rilke |  | DER GEFANGENE | duplicate of an earlier source | I
 Rainer Maria Rilke |  | DIE GRUPPE | duplicate of an earlier source | PARIS
+Rainer Maria Rilke | Im Kreuzgang von Loretto | Im Kreuzgang von Loretto | written by someone else | 
+Rainer Maria Rilke | Karl der Zwölfte von Schweden reitet in der Ukraine | Karl der Zwölfte von Schweden reitet in der Ukrain | written by someone else | 
 Rainer Maria Rilke | Klage um Jonathan | Klage um Jonathan | periodical or play page | 
+Rainer Maria Rilke | Der König von Münster | Der König von Münster | written by someone else | 
+Rainer Maria Rilke | Der letzte Graf von Brederode entzieht sich türkischer Gefangenschaft | Der letzte Graf von Brederode entzieht sich türkis | written by someone else | 
 Rainer Maria Rilke |  | DER MARMOR-KARREN | duplicate of an earlier source | PARIS
 Rainer Maria Rilke | Nathan Sulzberger (Rilke) | Nathan Sulzberger | periodical or play page | 
 Rainer Maria Rilke |  | PAPAGEIENPARK | duplicate of an earlier source | PARIS
@@ -1195,6 +1219,8 @@ Theodor Fontane |  | John Gilpin | duplicate of an earlier source | (Nach Willia
 Theodor Fontane |  | John Maynard. Von Theodor Fontane | if fold(title.strip( .)) in (fold(author), fold(author.spl | John Maynard.
 Theodor Fontane |  | Junker Dampf | duplicate of an earlier source | Aus einem edlen Stamme
 Theodor Fontane |  | Erster Akt | drama scene | 
+Theodor Fontane | König Johann und der Bischof von Canterbury | König Johann und der Bischof von Canterbury | written by someone else | 
+Theodor Fontane | König Karl der Zweite von Engelland | König Karl der Zweite von Engelland | written by someone else | 
 Theodor Fontane |  | Der Kranich | duplicate of an earlier source | Rauh ging der Wind, der Regen troff,
 Theodor Fontane | Maria Stuart (Fontane) | Maria Stuart | periodical or play page | 
 Theodor Fontane | Maria Stuart (Fontane) | 2. | periodical or play page | 
@@ -1208,6 +1234,8 @@ Theodor Fontane |  | Sonette | duplicate of an earlier source | 1.
 Theodor Fontane | Der Stechlin | Fünfundvierzigstes Kapitel | if len(verse) < 3 and len( .join(verse)) < 80: | Tre giorno son che Nina, che Nina,
 Theodor Fontane |  | Die Stuarts | duplicate of an earlier source | (Puritaner-Lied.)
 Theodor Fontane |  | Sylvester-Nacht | duplicate of an earlier source | Das Dorf ist still, still ist die Nacht,
+Theodor Fontane | Der Tag von Hemmingstedt | Der Tag von Hemmingstedt | written by someone else | 
+Theodor Fontane | Der Tod des letzten Grafen von Ruppin | Der Tod des letzten Grafen von Ruppin | written by someone else | 
 Theodor Fontane |  | Der Tower-Brand | duplicate of an earlier source | Wenn’s im Tower Nacht geworden, wenn die Höfe leer und stumm
 Theodor Fontane |  | Treu-Lischen | duplicate of an earlier source | „Mein Lischen, stell das Weinen ein,
 Theodor Fontane |  | „Nicht mal seiner eignen Frau, | if len(verse) < 3 and len( .join(verse)) < 80: | Kätzchen weiß es ganz genau.
@@ -1317,7 +1345,6 @@ Heinrich Heine | Buch der Lieder | Der Hirtenknabe | duplicate of an earlier sou
 Heinrich Heine | Buch der Lieder | Auf dem Brocken | duplicate of an earlier source | Heller wird es schon im Osten
 Heinrich Heine | Buch der Lieder | X | if re.search(rgutenberg|e-?texts?\b|small print, joined, r | Epilog
 Heinrich Heine | Romanzero | Heinrich Heine | if fold(title.strip( .)) in (fold(author), fold(author.spl | ROMANZERO
-Heinrich Heine | Romanzero | Schelm von Bergen | duplicate of an earlier source | Im Schloß zu Düsseldorf am Rhein
 Heinrich Heine | Romanzero | Valkyren | duplicate of an earlier source | Unten Schlacht. Doch oben schossen
 Heinrich Heine | Romanzero | Kleines Volk | duplicate of an earlier source | In einem Pißpott kam er geschwommen,
 Heinrich Heine | Romanzero | Das goldne Kalb | duplicate of an earlier source | Doppelflöten, Hörner, Geigen
@@ -2213,6 +2240,7 @@ Alfred North Whitehead | The Organisation of Thought, Educational and Scientific
 Andrew Marvell |  | Andrew Marvell | if fold(title.strip( .)) in (fold(author), fold(author.spl | SPIRIT, that lookest from the starry fold
 Andrew Marvell | Dictionary of National Biography, 1885-1900/Marvell, Andrew (1621-1678) | MARVELL | not a page of the author's own works | 
 John Keats | Keats on Kean's Shakespearean Acting | Keats on Kean's Shakespearean Acting | not a page of the author's own works | 
+John Keats | The House of Mourning written by Mr. Scott | The House of Mourning written by Mr. Scott | written by someone else | 
 John Keats | The Poetical Works of John Keats | Isabella | duplicate of an earlier source | I
 John Keats | Keats; poems published in 1820 | Isabella | duplicate of an earlier source | I.
 John Keats |  | La Belle Dame sans Merci | duplicate of an earlier source | ;1
@@ -2261,6 +2289,7 @@ Samuel Taylor Coleridge | Letter to Charles Augustus Tulk, 12 February 1818 | o 
 William Wordsworth | 1911 Encyclopædia Britannica/Wordsworth, William | WORDSWORTH, WILLIAM | not a page of the author's own works | 
 William Wordsworth | 1911 Encyclopædia Britannica/Wordsworth, William | “Bent overmuch on superficial things | not a page of the author's own works | 
 William Wordsworth | 1911 Encyclopædia Britannica/Wordsworth, William | “Sorrow, that is not sorrow, but delight | not a page of the author's own works | 
+William Wordsworth | Littell's Living Age/Volume 144/Issue 1865/Surprised by Joy, Impatient as the Wind | Surprised by Joy, Impatient as the Wind | written by someone else | 
 William Wordsworth |  | Old Man Travelling | duplicate of an earlier source | The little hedge-row birds,
 William Wordsworth | The Lives of the Poets-Laureate | William Wordsworth | if fold(title.strip( .)) in (fold(author), fold(author.spl | "The moon hung naked in a firmament
 William Wordsworth |  | The White Doe of Rylstone: Or, the Fate of the Nor | if avg > 75 or len(verse) > 900 or prose_like(verse): | The Harp in lowliness obeyed:
