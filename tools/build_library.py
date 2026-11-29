@@ -376,6 +376,8 @@ G = [
     ('Alfred North Whitehead', '', 'en', 'paragraphs', 'Philosophy', 'Passage', None, {'n': 8}),
     ('Henri Bergson', '', 'fr', 'paragraphs', 'Philosophy', 'Passage', None, {'n': 8}),
     ('Albert Einstein', '', 'de', 'paragraphs', 'Nature', 'Abschnitt', None, {'n': 4}),
+    ('Albert Einstein', 'relativity', 'en', 'paragraphs', 'Nature', 'Passage', None, {'n': 2, 'fallback': True}),
+    ('Albert Einstein', 'sidelights', 'en', 'paragraphs', 'Nature', 'Passage', None, {'n': 1, 'fallback': True}),
     ('Johann Wolfgang von Goethe', 'maximen', 'de', 'aphorisms', 'Philosophy', 'Maxime', None, {'work': 'Maximen und Reflexionen'}),
     ('Georg Christoph Lichtenberg', 'aphorismen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Aphorismen'}),
     ('Marie von Ebner-Eschenbach', 'aphorismen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Aphorismen'}),
@@ -1011,7 +1013,7 @@ def split_paragraphs(text, author, work, src, lang, cat, kind):
             if paras:
                 kept += explode_paragraphs(author, work, chapter, paras, src, lang, cat, kind)
             chapter, paras = head, []
-            if SKIP_TITLES.match(chapter):
+            if SKIP_TITLES.match(chapter) or re.search(r'(rights of translation|all rights|^by\b|f\.r\.s|printed|copyright)', chapter, re.I):
                 chapter = ''
             continue
         paras.append(' '.join(l.strip() for l in lines))
@@ -1608,6 +1610,12 @@ def main():
     wikisource({'en'})
     log('== Translations')
     translations()
+    ein = ITEMS.get('Albert Einstein', [])
+    if any(x['l'] == 'de' for x in ein):
+        ITEMS['Albert Einstein'] = [x for x in ein if x['l'] == 'de']
+    elif ein:
+        for x in ein:
+            x['w'] = (x['w'] + ' (English translation; the German original is not in the library yet)').strip()
     shards, total = [], 0
     for f in os.listdir(OUT):
         if f.endswith('.json') and f != 'index.json':
