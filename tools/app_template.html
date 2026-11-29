@@ -188,12 +188,48 @@ function guessLang(q){
   return '';
 }
 var LANGNAME = { de: 'German', en: 'English', fr: 'French', it: 'Italian', la: 'Latin', grc: 'Greek', zh: 'Chinese', ja: 'Japanese', da: 'Danish' };
+/* ---------- translations ----------
+   1. a published translation matched passage by passage (library),
+   2. otherwise an on-device machine translation (ML Kit), made line by line so the
+      translation keeps exactly the lines, stanzas and indents of the original. */
+var MT_LANGS = ['af','ar','be','bg','bn','ca','cs','cy','da','de','el','en','eo','es','et','fa','fi','fr','ga','gl','gu','he','hi','hr','ht','hu','id','is','it','ja','ka','kn','ko','lt','lv','mk','mr','ms','mt','nl','no','pl','pt','ro','ru','sk','sl','sq','sv','sw','ta','te','th','tl','tr','uk','ur','vi','zh'];
+var MTC = {};
+function mtKey(q){ return 'mt:' + q.id + ':' + S.set.trLang; }
+function mtOk(q){ return !!plugin('Translation') && q.lang && q.lang !== S.set.trLang && MT_LANGS.indexOf(q.lang) >= 0 && MT_LANGS.indexOf(S.set.trLang) >= 0; }
 function trFor(q){
-  if (!q.tr || !q.tr.length) return null;
-  var want = S.set.trLang;
-  return q.tr.filter(function (t) { return t.l === want; })[0] || q.tr.filter(function (t) { return t.l !== q.lang; })[0] || null;
+  var want = S.set.trLang, pub = q.tr || [];
+  var t = pub.filter(function (x) { return x.l === want; })[0];
+  if (t) return t;
+  if (MTC[mtKey(q)]) return MTC[mtKey(q)];
+  return pub.filter(function (x) { return x.l !== q.lang; })[0] || null;
 }
-function needsTr(q){ return q.lang && q.lang !== S.set.trLang && !(S.set.trLang === 'de' && q.lang === 'en' && false); }
+var mtBusy = {};
+function machineTranslate(q){
+  var T = plugin('Translation'), k = mtKey(q);
+  if (!T || mtBusy[k]) return Promise.resolve(null);
+  mtBusy[k] = 1;
+  var src = q.lang, tgt = S.set.trLang, models = load('mtModels', {});
+  var first = !models[src] || !models[tgt];
+  if (first) toast('Downloading the ' + (LANGNAME[models[src] ? tgt : src] || '') + ' language pack once (about 30 MB)…');
+  else toast('Translating on this phone…');
+  var ready = first ? Promise.all([T.downloadModel({ language: src }), T.downloadModel({ language: tgt })]).then(function () { models[src] = models[tgt] = 1; store('mtModels', models); }) : Promise.resolve();
+  return ready.then(function () {
+    var out = [], i = 0;
+    function next(){
+      if (i >= q.lines.length) return Promise.resolve();
+      var l = q.lines[i++];
+      if (!l.trim()) { out.push(''); return next(); }
+      var lead = l.match(/^\s*/)[0];
+      return T.translate({ text: l.trim(), sourceLanguage: src, targetLanguage: tgt }).then(function (r) { out.push(lead + String((r && r.text) || '').replace(/\s+/g, ' ').trim()); return next(); });
+    }
+    return next().then(function () {
+      var t = { l: tgt, n: 'Machine translation, made on this phone line by line (ML Kit)', x: out, mt: 1 };
+      MTC[k] = t; dbPut(k, t); delete mtBusy[k]; return t;
+    });
+  }).catch(function () { delete mtBusy[k]; toast('The translation could not be made. Check the connection for the first download.'); return null; });
+}
+function loadMt(q){ var k = mtKey(q); if (MTC[k] || !idb) return Promise.resolve(MTC[k] || null); return dbGet(k).then(function (t) { if (t) MTC[k] = t; return t; }); }
+function needsTr(q){ return q.lang && q.lang !== S.set.trLang; }
 function webTranslate(q){
   var text = q.lines.join('\n'), cut = false;
   if (text.length > 1400) { text = text.slice(0, 1400); text = text.slice(0, text.lastIndexOf('\n') > 600 ? text.lastIndexOf('\n') : text.lastIndexOf(' ')); cut = true; }
@@ -370,7 +406,7 @@ function cardHtml(q){
         '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div></div>' +
         '<div class="acts">' +
         (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
-        (tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : (!ph && needsTr(q) ? '<button class="pill" data-act="web">Translate ↗</button>' : '')) +
+        (tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : (!ph && mtOk(q) ? '<button class="pill" data-act="mt">Translate</button>' : (!ph && needsTr(q) ? '<button class="pill" data-act="web">Translate ↗</button>' : ''))) +
         (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
         '</div></article>';
     });
@@ -474,7 +510,7 @@ function openReader(id){
     '<div class="sub" style="margin-top:6px">' + esc(q.author) + (q.work && q.work !== q.title ? ' · ' + esc(q.work) : '') + '</div>' +
     readerText(q.lines, prose, q.lang) +
     (tr ? '<div style="margin-top:20px">' + (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose ? ' prose' : '') + '">' + readerText(tr.x, prose, tr.l, true) + '</div></div>' : '') + '<button class="pill" id="rTr" style="margin-top:12px">' + (showTr ? 'Hide translation' : 'Show translation (' + esc(LANGNAME[tr.l] || tr.l) + ')') + '</button></div>'
-      : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : '')) +
+      : (readable(q) && mtOk(q) ? '<button class="pill" id="rMt" style="margin-top:20px">Translate</button>' : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : ''))) +
     '<div class="source" style="margin-top:24px">' + esc(q.edition || q.source || '') + '</div>';
   $('rSave').textContent = S.saved[id] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[id]);
   var wasHidden = !$('reader').classList.contains('show');
@@ -777,6 +813,7 @@ $('feed').addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b) return; var id = b.closest('.card').dataset.id, a = b.dataset.act;
   if (a === 'save') toggleSave(id);
   if (a === 'tr') { S.tr[id] = !S.tr[id]; refreshCard(id); }
+  if (a === 'mt') { b.disabled = true; b.textContent = 'Translating…'; loadMt(byId(id)).then(function (t) { return t || machineTranslate(byId(id)); }).then(function (t) { if (t) S.tr[id] = true; refreshCard(id); }); }
   if (a === 'share') openStory(id);
   if (a === 'paste') openPaste(id);
   if (a === 'read') openReader(id);
@@ -786,6 +823,7 @@ $('feed').addEventListener('click', function (e) {
 $('rBody').addEventListener('click', function (e) {
   if (e.target.id === 'rTr') { S.tr[readerId] = !S.tr[readerId]; var top = $('rBody').scrollTop; openReader(readerId); $('rBody').scrollTop = top; refreshCard(readerId); }
   if (e.target.id === 'rWeb') webTranslate(byId(readerId));
+  if (e.target.id === 'rMt') { var rid = readerId; e.target.disabled = true; e.target.textContent = 'Translating…'; loadMt(byId(rid)).then(function (t) { return t || machineTranslate(byId(rid)); }).then(function (t) { if (t) S.tr[rid] = true; openReader(rid); refreshCard(rid); }); }
 });
 $('shuffle').addEventListener('click', function () { S.cat = 'All'; S.author = null; renderChips(); show('feed'); resetFeed(); });
 document.querySelector('nav').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) show(b.dataset.v); });
