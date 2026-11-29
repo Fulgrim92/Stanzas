@@ -375,6 +375,7 @@ G = [
     ('Blaise Pascal', 'pensées', 'fr', 'aphorisms', 'Philosophy', 'Pensée', None, {'work': 'Pensées'}),
     ('Alfred North Whitehead', '', 'en', 'paragraphs', 'Philosophy', 'Passage', None, {'n': 8}),
     ('Henri Bergson', '', 'fr', 'paragraphs', 'Philosophy', 'Passage', None, {'n': 8}),
+    ('Henri Bergson', '', 'en', 'paragraphs', 'Philosophy', 'Passage', None, {'n': 6, 'fallback': True}),
     ('Albert Einstein', '', 'de', 'paragraphs', 'Nature', 'Abschnitt', None, {'n': 4}),
     ('Albert Einstein', 'relativity', 'en', 'paragraphs', 'Nature', 'Passage', None, {'n': 2, 'fallback': True}),
     ('Albert Einstein', 'sidelights', 'en', 'paragraphs', 'Nature', 'Passage', None, {'n': 1, 'fallback': True}),
@@ -1336,6 +1337,11 @@ def wikisource(langs):
             if not works_only or NOT_WORKS.search(page):
                 DROPPED.append(f'{author} | {page} | {it["title"][:50]} | not a page of the author\'s own works | ')
                 continue
+            last = page.split('/')[-1]
+            mby = re.search(r'\b(par|von|by|di)\s+([A-ZÉÄÖÜŌŪ][^/]{2,60})$', last)
+            if mby and sn not in fold(mby.group(2)):
+                DROPPED.append(f'{author} | {page} | {it["title"][:50]} | written by someone else | ')
+                continue
             if PERIODICAL.search(page) or PLAYS.search(page):
                 DROPPED.append(f'{author} | {page} | {it["title"][:50]} | periodical or play page | ')
                 continue
@@ -1610,12 +1616,16 @@ def main():
     wikisource({'en'})
     log('== Translations')
     translations()
-    ein = ITEMS.get('Albert Einstein', [])
-    if any(x['l'] == 'de' for x in ein):
-        ITEMS['Albert Einstein'] = [x for x in ein if x['l'] == 'de']
-    elif ein:
-        for x in ein:
-            x['w'] = (x['w'] + ' (English translation; the German original is not in the library yet)').strip()
+    # English translations stand in only while too little of the original is in the library
+    for who, orig, name in (('Albert Einstein', 'de', 'German'), ('Henri Bergson', 'fr', 'French')):
+        its = ITEMS.get(who, [])
+        if sum(1 for x in its if x['l'] == orig) >= 100:
+            ITEMS[who] = [x for x in its if x['l'] == orig]
+        else:
+            for x in its:
+                if x['l'] == 'en':
+                    x['w'] = (x['w'] + f' (English translation; the {name} original is not in the library yet)').strip()
+                    x['k'] = 'Translation'
     shards, total = [], 0
     for f in os.listdir(OUT):
         if f.endswith('.json') and f != 'index.json':
