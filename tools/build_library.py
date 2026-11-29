@@ -982,9 +982,15 @@ def author_ok(raw, author):
     return sn in fold(head)
 
 
+NOT_AUTHOR_PART = re.compile(r"(translator|traducteur|übersetzer|preface|préface|vorwort des|foreword|introduction by|editor|herausgeber|note on the|bibliograph|index|contents|table des|inhalt)", re.I)
+
+
 def explode_paragraphs(author, work, chapter, paras, src, lang, cat, kind):
     """One passage per paragraph of a prose work, titled by its chapter, so each keeps its place."""
     kept, k = 0, 0
+    if chapter and NOT_AUTHOR_PART.search(chapter):
+        DROPPED.append(f'{author} | {work} | {chapter[:50]} | front matter by someone else | ')
+        return 0
     for p in paras:
         p = p.strip()
         if len(p) < 220 or len(p) > 3500:
@@ -1333,7 +1339,7 @@ def wikisource(langs):
         for it in data['items']:
             page = it['page']
             sn = fold(author.split()[-1])
-            works_only = lang != 'de' or it.get('cat') or re.search(r'\([^)]*' + re.escape(sn), fold(page)) or COLLECTION.match(page.split('/')[0])
+            works_only = lang != 'de' or it.get('cat') or page in data.get('starts', []) or page.split('/')[0] in data.get('starts', []) or re.search(r'\([^)]*' + re.escape(sn), fold(page)) or COLLECTION.match(page.split('/')[0])
             if not works_only or NOT_WORKS.search(page):
                 DROPPED.append(f'{author} | {page} | {it["title"][:50]} | not a page of the author\'s own works | ')
                 continue
@@ -1366,7 +1372,7 @@ def wikisource(langs):
             if re.search(r'(auftritt|aufzug|\bszene\b|\bscene\b|\bakt\b|\bact\b|\bacte\b|scène|personen:|dramatis)', fold(title + ' ' + work + ' ' + ' '.join(lines[:2]))):
                 DROPPED.append(f'{author} | {work} | {title[:50]} | drama scene | ')
                 continue
-            why = drop_reason('', title, lines, author, work, prose)
+            why = '' if prose else drop_reason('', title, lines, author, work, prose)
             if why:
                 DROPPED.append(f'{author} | {work} | {title[:50]} | {why} | {next((l.strip() for l in lines if l.strip()), "")[:60]}')
                 continue
