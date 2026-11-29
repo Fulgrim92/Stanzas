@@ -194,7 +194,7 @@ var LANGNAME = { de: 'German', en: 'English', fr: 'French', it: 'Italian', la: '
       translation keeps exactly the lines, stanzas and indents of the original. */
 var MT_LANGS = ['af','ar','be','bg','bn','ca','cs','cy','da','de','el','en','eo','es','et','fa','fi','fr','ga','gl','gu','he','hi','hr','ht','hu','id','is','it','ja','ka','kn','ko','lt','lv','mk','mr','ms','mt','nl','no','pl','pt','ro','ru','sk','sl','sq','sv','sw','ta','te','th','tl','tr','uk','ur','vi','zh'];
 var MTC = {};
-function mtKey(q){ return 'mt:' + q.id + ':' + S.set.trLang; }
+function mtKey(q){ return 'mt2:' + q.id + ':' + S.set.trLang; }
 function mtOk(q){ return !!plugin('Translation') && q.lang && q.lang !== S.set.trLang && MT_LANGS.indexOf(q.lang) >= 0 && MT_LANGS.indexOf(S.set.trLang) >= 0; }
 function trFor(q){
   var want = S.set.trLang, pub = q.tr || [];
@@ -214,16 +214,22 @@ function machineTranslate(q){
   else toast('Translating on this phone…');
   var ready = first ? Promise.all([T.downloadModel({ language: src }), T.downloadModel({ language: tgt })]).then(function () { models[src] = models[tgt] = 1; store('mtModels', models); }) : Promise.resolve();
   return ready.then(function () {
+    // translate each stanza or paragraph as a whole, so the sense carries across line ends
+    var blocks = [], cur = [];
+    q.lines.forEach(function (l) { if (l.trim()) cur.push(l.trim()); else if (cur.length) { blocks.push(cur.join(' ')); cur = []; } });
+    if (cur.length) blocks.push(cur.join(' '));
     var out = [], i = 0;
     function next(){
-      if (i >= q.lines.length) return Promise.resolve();
-      var l = q.lines[i++];
-      if (!l.trim()) { out.push(''); return next(); }
-      var lead = l.match(/^\s*/)[0];
-      return T.translate({ text: l.trim(), sourceLanguage: src, targetLanguage: tgt }).then(function (r) { out.push(lead + String((r && r.text) || '').replace(/\s+/g, ' ').trim()); return next(); });
+      if (i >= blocks.length) return Promise.resolve();
+      var b = blocks[i++];
+      return T.translate({ text: b, sourceLanguage: src, targetLanguage: tgt }).then(function (r) {
+        if (out.length) out.push('');
+        out.push(String((r && r.text) || '').replace(/\s+/g, ' ').trim());
+        return next();
+      });
     }
     return next().then(function () {
-      var t = { l: tgt, n: 'Machine translation, made on this phone line by line (ML Kit)', x: out, mt: 1 };
+      var t = { l: tgt, n: 'Machine translation, made on this phone (ML Kit)', x: out, mt: 1, free: 1 };
       MTC[k] = t; dbPut(k, t); delete mtBusy[k]; return t;
     });
   }).catch(function () { delete mtBusy[k]; toast('The translation could not be made. Check the connection for the first download.'); return null; });
@@ -385,15 +391,15 @@ function cardBox(){
   return BOXC;
 }
 var LAYC = {};
-function layoutFor(q, lines, which){
+function layoutFor(q, lines, which, prose){
   var b = cardBox(), k = q.id + '|' + which + '|' + b.key;
-  if (!LAYC[k]) LAYC[k] = fitText(lines, b.W, b.H, isProse(q));
+  if (!LAYC[k]) LAYC[k] = fitText(lines, b.W, b.H, prose == null ? isProse(q) : prose);
   return LAYC[k];
 }
 function cardHtml(q){
   var tr = trFor(q), showTr = tr && S.tr[q.id], ph = q.needsText && !q.filled, prose = isProse(q);
   var parts = [{ lay: layoutFor(q, q.lines, 'o'), lang: q.lang, label: '' }];
-  if (showTr) parts.push({ lay: layoutFor(q, tr.x, 'tr-' + tr.l), lang: tr.l, label: tr.n, tr: true });
+  if (showTr) parts.push({ lay: layoutFor(q, tr.x, 'tr-' + tr.l + (tr.free ? '-free' : ''), tr.free ? true : null), lang: tr.l, label: tr.n, tr: true });
   var total = parts.reduce(function (n, p) { return n + p.lay.pages.length; }, 0), idx = 0, html = '';
   parts.forEach(function (part) {
     part.lay.pages.forEach(function (page) {
@@ -509,7 +515,7 @@ function openReader(id){
     '<div class="rtitle" style="margin-top:8px">' + esc(q.title || q.author) + '</div>' +
     '<div class="sub" style="margin-top:6px">' + esc(q.author) + (q.work && q.work !== q.title ? ' · ' + esc(q.work) : '') + '</div>' +
     readerText(q.lines, prose, q.lang) +
-    (tr ? '<div style="margin-top:20px">' + (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose ? ' prose' : '') + '">' + readerText(tr.x, prose, tr.l, true) + '</div></div>' : '') + '<button class="pill" id="rTr" style="margin-top:12px">' + (showTr ? 'Hide translation' : 'Show translation (' + esc(LANGNAME[tr.l] || tr.l) + ')') + '</button></div>'
+    (tr ? '<div style="margin-top:20px">' + (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose || tr.free ? ' prose' : '') + '">' + readerText(tr.x, prose || !!tr.free, tr.l, true) + '</div></div>' : '') + '<button class="pill" id="rTr" style="margin-top:12px">' + (showTr ? 'Hide translation' : 'Show translation (' + esc(LANGNAME[tr.l] || tr.l) + ')') + '</button></div>'
       : (readable(q) && mtOk(q) ? '<button class="pill" id="rMt" style="margin-top:20px">Translate</button>' : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : ''))) +
     '<div class="source" style="margin-top:24px">' + esc(q.edition || q.source || '') + '</div>';
   $('rSave').textContent = S.saved[id] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[id]);
