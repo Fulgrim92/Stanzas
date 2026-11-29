@@ -57,6 +57,8 @@ AUTHORS = [
     ('George Herbert', 'en', ['Author:George Herbert'], 300, 'poems', 'Philosophy', 'Poem'),
     ('Andrew Marvell', 'en', ['Author:Andrew Marvell'], 200, 'poems', 'Love', 'Poem'),
     ('Seneca', 'en-tr', ['Moral letters to Lucilius'], 200, 'prose', 'Philosophy', 'Epistula'),
+    ('Albert Einstein', 'de', ['Albert Einstein'], 200, 'prose', 'Nature', 'Abschnitt'),
+    ('Alfred North Whitehead', 'en', ['Author:Alfred North Whitehead'], 150, 'prose', 'Philosophy', 'Passage'),
 ]
 
 SKIP_CLASS = re.compile(r'(pagenum|pagenumber|page-?num|seitenzahl|reference|noprint|editsection|ws-noexport|linenum|zeilennummer|verszahl|lineno|mw-cite|sisitem|ws-summary|navbox|metadata|textdaten|header|footer|toc)', re.I)
@@ -357,7 +359,7 @@ def crawl(author, lang, starts, cap, mode):
                     items.append({'page': page, 'revid': p.get('revid'), 'title': po['title'], 'lines': po['lines'], 'cat': page in FROM_CAT or parent_ok})
         else:
             paras, ex = prose_from(h, page)
-            if ok and len(paras) >= 1 and '/' in page:
+            if ok and len(paras) >= 1 and ('/' in page or page in FROM_CAT):
                 items.append({'page': page, 'revid': p.get('revid'), 'title': page.split('/')[-1], 'lines': [x for para in paras for x in (para, '')][:-1]})
         # follow subpages of index pages, and work pages linked from the author page
         if depth < 3 and ok:

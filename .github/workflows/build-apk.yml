@@ -22,6 +22,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm install
+      - name: Bundle fonts for offline use
+        run: python3 tools/bundle_fonts.py
       - run: npx cap add android
       - name: Fixed signing key and version ${{ github.run_number }}
         run: |

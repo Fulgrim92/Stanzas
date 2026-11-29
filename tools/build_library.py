@@ -173,6 +173,10 @@ FAMOUS = {
     'Horace': ['i.11', 'iii.30', 'i.9', 'ii.10', 'ii.14', 'i.38', 'iii.2', 'iv.7', 'i.4'],
     'Virgil': ['ecloga 1', 'ecloga 4', 'ecloga 10'],
     'Plato': ['38a', '29d', '40c', '21d', '30a'],
+    'Ludwig Wittgenstein': ['1', '1.1', '2.1', '4.0031', '4.112', '5.6', '5.62', '6.4311', '6.44', '6.45', '6.52', '6.521', '6.54', '7'],
+    'Alfred North Whitehead': ['civilisation advances by extending', 'civilization advances by extending', 'the utmost abstractions are the true weapons', 'fallacy of misplaced concreteness'],
+    'Henri Bergson': ['exister consiste à changer', 'la durée', 'élan vital', 'le rire'],
+    'Albert Einstein': ['raum und zeit', 'gleichzeitigkeit', 'relativitätsprinzip'],
 }
 
 
@@ -369,6 +373,9 @@ G = [
     ('Friedrich Nietzsche', 'morgenröthe', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Morgenröthe'}),
     ('François de La Rochefoucauld', 'maximes', 'fr', 'aphorisms', 'Philosophy', 'Maxime', 14913, {'work': 'Réflexions ou sentences et maximes morales'}),
     ('Blaise Pascal', 'pensées', 'fr', 'aphorisms', 'Philosophy', 'Pensée', None, {'work': 'Pensées'}),
+    ('Alfred North Whitehead', '', 'en', 'paragraphs', 'Philosophy', 'Passage', None, {'n': 8}),
+    ('Henri Bergson', '', 'fr', 'paragraphs', 'Philosophy', 'Passage', None, {'n': 8}),
+    ('Albert Einstein', '', 'de', 'paragraphs', 'Nature', 'Abschnitt', None, {'n': 4}),
     ('Johann Wolfgang von Goethe', 'maximen', 'de', 'aphorisms', 'Philosophy', 'Maxime', None, {'work': 'Maximen und Reflexionen'}),
     ('Georg Christoph Lichtenberg', 'aphorismen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Aphorismen'}),
     ('Marie von Ebner-Eschenbach', 'aphorismen', 'de', 'aphorisms', 'Philosophy', 'Aphorismus', None, {'work': 'Aphorismen'}),
@@ -972,6 +979,47 @@ def author_ok(raw, author):
     return sn in fold(head)
 
 
+def explode_paragraphs(author, work, chapter, paras, src, lang, cat, kind):
+    """One passage per paragraph of a prose work, titled by its chapter, so each keeps its place."""
+    kept, k = 0, 0
+    for p in paras:
+        p = p.strip()
+        if len(p) < 220 or len(p) > 3500:
+            continue
+        letters = sum(1 for ch in p if ch.isalpha())
+        if letters < 0.72 * len(p):          # formulas, tables, indexes
+            continue
+        if re.search(r'gutenberg|e-?text|transcriber|copyright', p, re.I):
+            continue
+        k += 1
+        t = f'{chapter} · {k}' if chapter else f'{work} · {k}'
+        if add(author, work, t, [p], src, lang, cat, kind):
+            kept += 1
+    return kept
+
+
+def split_paragraphs(text, author, work, src, lang, cat, kind):
+    chapter, buf, paras, kept = '', [], [], 0
+    blocks = blocks_of(text)
+    for gap, lines in blocks:
+        first = lines[0].strip()
+        if len(lines) <= 2 and len(first) < 80 and not first.endswith((',', ';')) and (gap >= 2 or first.isupper() or re.match(r'^(chapter|chapitre|kapitel|lecture|leçon|part|partie|teil|§|[IVXLC]+\.?\s)', first, re.I)):
+            head = ' '.join(l.strip() for l in lines).strip(' .')
+            if not paras and chapter and len(chapter) < 40:
+                chapter = f'{chapter}: {head}'            # "CHAPTER I" followed by its title
+                continue
+            if paras:
+                kept += explode_paragraphs(author, work, chapter, paras, src, lang, cat, kind)
+            chapter, paras = head, []
+            if SKIP_TITLES.match(chapter):
+                chapter = ''
+            continue
+        paras.append(' '.join(l.strip() for l in lines))
+    if paras:
+        kept += explode_paragraphs(author, work, chapter, paras, src, lang, cat, kind)
+    return kept
+
+
 def gutenberg():
     done = set()
     for author, words, lang, parser, cat, kind, gid, opt in G:
@@ -1009,12 +1057,123 @@ def gutenberg():
                 k = split_dante(text, author, work, src, lang, cat, kind)
             elif parser == 'daodejing':
                 k = split_daodejing(text, author, work, src, lang, cat, kind)
+            elif parser == 'paragraphs':
+                k = split_paragraphs(text, author, work, src, lang, cat, kind)
             else:
                 k = 0
             items = [x for x in ITEMS.get(author, []) if x['src'] == src]
             sample = ' || '.join(f"{x['t'][:40]}: {next((l for l in x['x'] if l.strip()), '')[:50].strip()}" for x in (items[:3] + items[len(items) // 2:len(items) // 2 + 1]))
             dropped = sum(1 for d in DROPPED if d.startswith(f'{author} | {work} |'))
             log(f'  + {author} / "{title[:60]}" (#{bid}, {via}): {k} kept, {dropped} dropped, {ORPHANS.get(work, 0)} untitled lines ({time.time() - t0:.0f}s)  e.g. {sample}')
+
+
+# ---------------------------------------------------------------- Wittgenstein's Tractatus (wittgensteinproject.org)
+from html.parser import HTMLParser
+
+
+class Blocks(HTMLParser):
+    """Text of each block element in order; footnotes, edit links and tables of contents left out."""
+    BLOCK = ('p', 'dd', 'dt', 'li', 'h2', 'h3', 'h4', 'div', 'td', 'tr', 'blockquote')
+    VOID = ('br', 'img', 'hr', 'wbr', 'input', 'meta', 'link')
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.cur, self.stack = [], '', []
+
+    def skipping(self):
+        return any(f for _, f in self.stack)
+
+    def flush(self):
+        if self.cur.strip() and not self.skipping():
+            self.out.append(self.cur)
+        self.cur = ''
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.VOID:
+            if tag == 'br' and not self.skipping():
+                self.cur += '\n'
+            return
+        cls = dict(attrs).get('class', '') or ''
+        if tag in self.BLOCK:
+            self.flush()
+        self.stack.append((tag, tag in ('sup', 'style', 'script') or bool(re.search(r'(reference|noprint|editsection|\btoc\b|navbox|mw-cite|catlinks)', cls))))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID or not any(t == tag for t, _ in self.stack):
+            return
+        if tag in self.BLOCK:
+            self.flush()
+        while self.stack:
+            t, _ = self.stack.pop()
+            if t == tag:
+                break
+
+    def handle_data(self, data):
+        if not self.skipping():
+            self.cur += data
+
+
+TRACTATUS = re.compile(r'^\s*(\d(?:\.\d{1,7})?)\s+(\S.*)$', re.S)
+
+
+def mw_page(api, page):
+    d = get(api + '?' + urllib.parse.urlencode({'action': 'parse', 'page': page, 'prop': 'text', 'format': 'json', 'formatversion': 2, 'redirects': 1}), as_json=True, timeout=90)
+    return (d.get('parse') or {}).get('text', '')
+
+
+def propositions(html_text):
+    b = Blocks()
+    b.feed(html_text)
+    props, cur = {}, None
+    for blk in b.out:
+        t = re.sub(r'[ \t]+', ' ', blk).strip()
+        m = TRACTATUS.match(t)
+        if m and (cur is None or m.group(1) not in props):
+            cur = m.group(1)
+            props[cur] = [m.group(2).strip()]
+        elif cur and t and not re.match(r'^(\d+|[IVX]+)$', t):
+            props[cur].append(t)
+    return props
+
+
+def tractatus():
+    api = 'https://www.wittgensteinproject.org/w/api.php'
+    try:
+        de = mw_page(api, 'Logisch-philosophische Abhandlung')
+    except Exception as e:  # noqa: BLE001
+        log(f'  ! Wittgenstein Project: {e}')
+        return
+    os.makedirs('library/debug-tr', exist_ok=True)
+    open('library/debug-tr/tractatus-de.html', 'w', encoding='utf-8').write(de[:40000])
+    props = propositions(de)
+    kept = 0
+    for num, paras in props.items():
+        lines = []
+        for p in paras:
+            lines += [x.strip() for x in p.split('\n') if x.strip()] + ['']
+        if add('Ludwig Wittgenstein', 'Logisch-philosophische Abhandlung (Tractatus, 1921)', num, lines[:-1], 'Wittgenstein Project: Logisch-philosophische Abhandlung', 'de', 'Philosophy', 'Satz'):
+            ITEMS['Ludwig Wittgenstein'][-1]['_k'] = ('t', num)
+            kept += 1
+    log(f'  + Ludwig Wittgenstein / Tractatus (German): {kept} propositions')
+    try:
+        en = mw_page(api, 'Tractatus Logico-Philosophicus (English)')
+        tp = propositions(en)
+    except Exception as e:  # noqa: BLE001
+        log(f'  ! Tractatus English: {e}')
+        tp = {}
+    n = 0
+    for it in ITEMS.get('Ludwig Wittgenstein', []):
+        k = it.get('_k')
+        if k and k[0] == 't' and k[1] in tp:
+            x = []
+            for p in tp[k[1]]:
+                x += [y.strip() for y in p.split('\n') if y.strip()] + ['']
+            it.setdefault('tr', []).append({'l': 'en', 'n': 'Tr. C. K. Ogden and F. P. Ramsey (1922), Wittgenstein Project', 'x': x[:-1]})
+            n += 1
+    log(f'  + Ludwig Wittgenstein [en] Ogden/Ramsey: {n} propositions matched')
 
 
 # ---------------------------------------------------------------- Perseus (TEI)
@@ -1204,6 +1363,9 @@ def wikisource(langs):
                 DROPPED.append(f'{author} | {work} | {title[:50]} | {why} | {next((l.strip() for l in lines if l.strip()), "")[:60]}')
                 continue
             src = f'Wikisource ({lang}): {page}'
+            if prose:
+                kept += explode_paragraphs(author, work or title, title, [l for l in lines if l.strip()], src, lang, cat, kind)
+                continue
             if add(author, work, title, lines, src, lang, cat, kind):
                 kept += 1
         log(f'  + {author} ({lang}, Wikisource {data.get("fetched", "")}): {kept} kept, {len(DROPPED) - before} dropped of {len(data["items"])}')
@@ -1440,6 +1602,8 @@ def main():
     wikisource({'de', 'it', 'fr'})
     log('== Project Gutenberg')
     gutenberg()
+    log('== Wittgenstein')
+    tractatus()
     log('== Wikisource (en)')
     wikisource({'en'})
     log('== Translations')

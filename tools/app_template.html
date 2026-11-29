@@ -40,6 +40,11 @@ main{flex:1;min-height:0;position:relative}
 .body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:16px 0;overflow:hidden}
 .text{font-family:var(--serif);font-weight:500}
 .text div,.tr div,.rtext div{padding-left:1.1em;text-indent:-1.1em;white-space:normal;overflow-wrap:anywhere}
+.text .r,.tr .r,.rtext .r{padding-left:0;text-indent:0;white-space:nowrap;overflow-wrap:normal}
+.text .cols{display:flex;gap:20px}.text .cols>div{flex:1;min-width:0}
+.feed{position:relative}
+.pg{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;padding:0;min-height:24px}
+.pg b{color:var(--brass);font-weight:600}
 .text.prose div,.rtext.prose div,.tr.prose div{padding-left:0;text-indent:0;hyphens:auto}
 .text.ph{color:var(--mute);font-style:italic}
 .more{align-self:flex-start;background:none;border:0;padding:6px 0;color:var(--brass);font-size:14px;font-weight:600}
@@ -263,20 +268,114 @@ function lineHtml(a, ref){
   }).join('');
 }
 function countLabel(q){ var n = q.lines.filter(function (l) { return l.trim(); }).length; return isProse(q) ? n + (n > 1 ? ' paragraphs' : ' paragraph') : n + ' lines'; }
+
+/* ---------- exact layout: the same rules as the story image ----------
+   Every verse keeps its own line, indents and stanza breaks are kept, the type is as
+   large as fits. If one column is not enough: two columns (only when nothing wraps),
+   otherwise the text continues on the next card. Rows are measured here and drawn
+   exactly as measured, so the browser never re-wraps a line. */
+var SERIF_CSS = "'Cormorant Garamond','Iowan Old Style','Noto Serif',Georgia,serif";
+var mctx = null;
+function measurer(){ if (!mctx) mctx = document.createElement('canvas').getContext('2d'); return mctx; }
+function layRows(lines, fs, colW, prose){
+  var x = measurer(); x.font = '500 ' + fs + 'px ' + SERIF_CSS;
+  var b0 = baseIndent(lines), rows = [], hang = Math.round(fs * 1.1), wrapped = false;
+  lines.forEach(function (l) {
+    if (!l.trim()) { if (rows.length && !rows[rows.length - 1].gap) rows.push({ gap: true }); return; }
+    var ind = prose ? 0 : Math.min(30, Math.max(0, indentOf(l) - b0)) * fs * 0.45;
+    var parts = wrap(x, l.trim(), colW - ind);
+    if (parts.length > 1 && !prose) parts = [parts[0]].concat(wrap(x, parts.slice(1).join(' '), colW - ind - hang));
+    if (parts.length > 1) wrapped = true;
+    parts.forEach(function (r, i) { rows.push({ t: r, x: Math.round(ind + (i && !prose ? hang : 0)) }); });
+  });
+  while (rows.length && rows[rows.length - 1].gap) rows.pop();
+  return { rows: rows, wrapped: wrapped };
+}
+var GAP = 0.7;                                   // a stanza break is a clear empty line, slightly shorter than a verse
+function hOf(rows, lh){ var h = 0; rows.forEach(function (r) { h += r.gap ? GAP : 1; }); return h * lh; }
+function cut(rows, H, lh){                       // fill one card up to H, preferring to break at a stanza gap
+  var h = 0, n = 0;
+  while (n < rows.length && h + (rows[n].gap ? GAP : 1) * lh <= H) { h += (rows[n].gap ? GAP : 1) * lh; n++; }
+  if (n >= rows.length) return [rows, []];
+  for (var k = n; k > n * 0.6; k--) if (rows[k] && rows[k].gap) return [rows.slice(0, k), rows.slice(k + 1)];
+  return [rows.slice(0, Math.max(1, n)), rows.slice(Math.max(1, n))];
+}
+function fitText(lines, W, H, prose, maxFs, minFs){
+  var fs, r, lh, LH = 1.42;
+  maxFs = maxFs || 26; minFs = minFs || 14;
+  if (!prose) {
+    // 1. one card, one column, every verse on its own line
+    for (fs = maxFs; fs >= minFs; fs--) { r = layRows(lines, fs, W, false); lh = Math.round(fs * LH); if (!r.wrapped && hOf(r.rows, lh) <= H) return { fs: fs, lh: lh, pages: [[r.rows]] }; }
+    // 2. one card, two columns, still no verse wrapped
+    for (fs = Math.min(maxFs, 20); fs >= minFs; fs--) {
+      var cw = (W - 20) / 2; r = layRows(lines, fs, cw, false); lh = Math.round(fs * LH);
+      if (!r.wrapped && hOf(r.rows, lh) <= H * 2) { var c = cut(r.rows, H, lh); if (hOf(c[1], lh) <= H) return { fs: fs, lh: lh, cols: 2, pages: [[c[0], c[1]]] }; }
+    }
+    // 3. the text goes on over several cards, at the largest size where no verse wraps
+    for (fs = Math.min(maxFs, 21); fs > minFs; fs--) { if (!layRows(lines, fs, W, false).wrapped) break; }
+  } else {
+    for (fs = Math.min(maxFs, 20); fs >= 15; fs--) { r = layRows(lines, fs, W, true); lh = Math.round(fs * LH); if (hOf(r.rows, lh) <= H) return { fs: fs, lh: lh, pages: [[r.rows]] }; }
+    fs = 17;
+  }
+  r = layRows(lines, fs, W, prose); lh = Math.round(fs * LH);
+  var rows = r.rows, pages = [];
+  while (rows.length) { var cc = cut(rows, H, lh); pages.push([cc[0]]); rows = cc[1]; }
+  return { fs: fs, lh: lh, pages: pages };
+}
+function rowsHtml(rows, lh){
+  return rows.map(function (r) { return r.gap ? '<div class="gap" style="height:' + Math.round(lh * GAP) + 'px" aria-hidden="true"></div>' : '<div class="r"' + (r.x ? ' style="margin-left:' + r.x + 'px"' : '') + '>' + esc(r.t) + '</div>'; }).join('');
+}
+function pageHtml(page, lay){
+  if (page.length > 1) return '<div class="cols">' + page.map(function (col) { return '<div>' + rowsHtml(col, lay.lh) + '</div>'; }).join('') + '</div>';
+  return rowsHtml(page[0], lay.lh);
+}
+/* the space a card leaves for text, measured once per screen size from a hidden probe card */
+var BOXC = null;
+function cardBox(){
+  var feed = $('feed'), key = feed.clientWidth + 'x' + feed.clientHeight;
+  if (BOXC && BOXC.key === key) return BOXC;
+  if (!feed.clientHeight || !feed.appendChild) return { key: key, W: 300, H: 380 };
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:' + feed.clientHeight + 'px;visibility:hidden;pointer-events:none';
+  probe.innerHTML = '<article class="card" style="height:100%"><div class="meta"><span class="cat">X</span><span class="kind">X</span></div><div class="body"><div class="glass"><div class="text" style="font-size:20px;line-height:29px"><div class="r">x</div></div><div><div class="author">X</div><div class="source">X<br>X</div></div></div></div><div class="acts"><button class="pill">Save</button><button class="pill">Share</button><button class="pill">Translate</button></div></article>';
+  feed.appendChild(probe);
+  var card = probe.firstChild, text = card.querySelector('.text'), glass = card.querySelector('.glass'), body = card.querySelector('.body');
+  var used = 0; Array.prototype.forEach.call(card.children, function (c) { if (c !== body) used += c.offsetHeight; });
+  var cs = getComputedStyle(card), bcs = getComputedStyle(body);
+  var H = card.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - used - parseFloat(bcs.paddingTop) - parseFloat(bcs.paddingBottom) - (glass.offsetHeight - text.offsetHeight) - 6;
+  var W = text.clientWidth - 2;
+  feed.removeChild(probe);
+  BOXC = { key: key, W: Math.max(120, W), H: Math.max(120, H) };
+  return BOXC;
+}
+var LAYC = {};
+function layoutFor(q, lines, which){
+  var b = cardBox(), k = q.id + '|' + which + '|' + b.key;
+  if (!LAYC[k]) LAYC[k] = fitText(lines, b.W, b.H, isProse(q));
+  return LAYC[k];
+}
 function cardHtml(q){
-  var tr = trFor(q), showTr = tr && S.tr[q.id], ph = q.needsText && !q.filled, ex = excerpt(q), fs = ph ? 20 : size(ex.lines, showTr), prose = isProse(q);
-  var trEx = showTr ? (longOf(q) ? excerpt({ lines: tr.x }).lines : tr.x) : null;
-  return '<article class="card" data-id="' + esc(q.id) + '" data-cat="' + esc(q.category) + '"><div class="lines">' + BG.svg(q.category, q.id) + '</div>' +
-    '<div class="meta"><span class="cat">' + esc(q.category) + '</span><span class="kind">' + esc(q.kind || '') + '</span></div>' +
-    '<div class="body"><div class="glass"><div class="text' + (ph ? ' ph' : '') + (prose ? ' prose' : '') + '" lang="' + esc(q.lang || '') + '" style="font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.5) + 'px">' + lineHtml(ex.lines, q.lines) + '</div>' +
-    (ex.cut ? '<button class="more" data-act="read">Read all · ' + countLabel(q) + '</button>' : '') +
-    (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose ? ' prose' : '') + '">' + lineHtml(trEx, tr.x) + '</div></div>' : '') +
-    '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div></div>' +
-    '<div class="acts">' +
-    (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
-    (tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : (!ph && needsTr(q) ? '<button class="pill" data-act="web">Translate ↗</button>' : '')) +
-    (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
-    '</div></article>';
+  var tr = trFor(q), showTr = tr && S.tr[q.id], ph = q.needsText && !q.filled, prose = isProse(q);
+  var parts = [{ lay: layoutFor(q, q.lines, 'o'), lang: q.lang, label: '' }];
+  if (showTr) parts.push({ lay: layoutFor(q, tr.x, 'tr-' + tr.l), lang: tr.l, label: tr.n, tr: true });
+  var total = parts.reduce(function (n, p) { return n + p.lay.pages.length; }, 0), idx = 0, html = '';
+  parts.forEach(function (part) {
+    part.lay.pages.forEach(function (page) {
+      idx++;
+      html += '<article class="card" data-id="' + esc(q.id) + '" data-cat="' + esc(q.category) + '" data-page="' + idx + '"><div class="lines">' + BG.svg(q.category, q.id) + '</div>' +
+        '<div class="meta"><span class="cat">' + esc(q.category) + (part.tr ? ' · ' + esc(LANGNAME[part.lang] || part.lang) : '') + '</span>' +
+        (total > 1 ? '<button class="pg" data-act="skip" aria-label="Page ' + idx + ' of ' + total + ', skip to the next text">' + esc(q.kind || '') + ' · <b>' + idx + ' / ' + total + '</b>' + (idx < total ? ' ↓' : '') + '</button>' : '<span class="kind">' + esc(q.kind || '') + '</span>') + '</div>' +
+        '<div class="body"><div class="glass">' + (part.tr ? '<div class="trnote" style="margin:0">' + esc(part.label) + '</div>' : '') +
+        '<div class="text' + (ph ? ' ph' : '') + (prose ? ' prose' : '') + '" lang="' + esc(part.lang || '') + '" style="font-size:' + part.lay.fs + 'px;line-height:' + part.lay.lh + 'px">' + pageHtml(page, part.lay) + '</div>' +
+        '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div></div>' +
+        '<div class="acts">' +
+        (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
+        (tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : (!ph && needsTr(q) ? '<button class="pill" data-act="web">Translate ↗</button>' : '')) +
+        (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
+        '</div></article>';
+    });
+  });
+  return html;
 }
 var sentinelIO = null;
 function renderChips(){
@@ -321,10 +420,27 @@ function watchCards(){
   Array.prototype.forEach.call(document.querySelectorAll('.card[data-id]:not([data-w])'), function (c) { c.dataset.w = 1; cardIO.observe(c); });
 }
 function refreshCard(id){
-  var el = document.querySelector('.card[data-id="' + CSS.escape(id) + '"]'); if (!el) return;
+  var els = document.querySelectorAll('.card[data-id="' + CSS.escape(id) + '"]'); if (!els.length) return;
   var q = byId(id); if (!q) return;
-  var tmp = document.createElement('div'); tmp.innerHTML = cardHtml(q); el.replaceWith(tmp.firstChild); watchCards();
+  var feed = $('feed'), first = els[0], keep = Array.prototype.some.call(els, function (e) { return Math.abs(e.offsetTop - feed.scrollTop) < 4; });
+  first.insertAdjacentHTML('beforebegin', cardHtml(q));
+  Array.prototype.forEach.call(els, function (e) { e.remove(); });
+  if (keep) { var n = feed.querySelector('.card[data-id="' + CSS.escape(id) + '"]'); if (n) feed.scrollTop = n.offsetTop; }
+  watchCards();
 }
+/* lay the feed out again when the screen size or the font changes, staying on the same text */
+function relayout(){
+  BOXC = null; LAYC = {};
+  var feed = $('feed'); if (!feed.clientHeight) return;
+  var cards = feed.querySelectorAll('.card[data-id]'), cur = null;
+  for (var i = 0; i < cards.length; i++) if (cards[i].offsetTop + cards[i].offsetHeight / 2 > feed.scrollTop) { cur = cards[i].dataset.id; break; }
+  var html = ''; for (var j = 0; j < shown; j++) { var q = byId(ORDER[j]); if (q) html += cardHtml(q); }
+  feed.innerHTML = html + (shown < ORDER.length ? '<div class="sentinel" style="height:1px"></div>' : '');
+  if (cur) { var n = feed.querySelector('.card[data-id="' + CSS.escape(cur) + '"]'); if (n) feed.scrollTop = n.offsetTop; }
+  watchSentinel(); watchCards();
+}
+var rlT; window.addEventListener('resize', function () { clearTimeout(rlT); rlT = setTimeout(relayout, 250); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { relayout(); });
 var FX = null;
 function startFx(){
   if (S.set.fx === 'off' || typeof SHADER === 'undefined') { document.body.classList.add('nofx'); $('fx').style.display = 'none'; return; }
@@ -342,6 +458,13 @@ function show(v){
 }
 
 /* ---------- reader ---------- */
+function readerText(lines, prose, lang, inner){
+  var W = Math.max(200, ($('rBody').clientWidth || (window.innerWidth - 44)) - 8), fs, r;
+  if (!prose) { for (fs = 24; fs >= 15; fs--) { r = layRows(lines, fs, W, false); if (!r.wrapped) break; } if (r.wrapped) { fs = 17; r = layRows(lines, fs, W, false); } }
+  else { fs = 18; r = layRows(lines, fs, W, true); }
+  var lh = Math.round(fs * 1.5), body = rowsHtml(r.rows, lh);
+  return inner ? '<div style="font-size:' + fs + 'px;line-height:' + lh + 'px">' + body + '</div>' : '<div class="rtext' + (prose ? ' prose' : '') + '" lang="' + esc(lang || '') + '" style="font-size:' + fs + 'px;line-height:' + lh + 'px">' + body + '</div>';
+}
 var readerId = null;
 function openReader(id){
   var q = byId(id); if (!q) return; readerId = id;
@@ -349,12 +472,14 @@ function openReader(id){
   $('rBody').innerHTML = '<div class="eyebrow">' + esc(q.category) + ' · ' + esc(q.kind || '') + '</div>' +
     '<div class="rtitle" style="margin-top:8px">' + esc(q.title || q.author) + '</div>' +
     '<div class="sub" style="margin-top:6px">' + esc(q.author) + (q.work && q.work !== q.title ? ' · ' + esc(q.work) : '') + '</div>' +
-    '<div class="rtext' + (prose ? ' prose' : '') + '" lang="' + esc(q.lang || '') + '">' + lineHtml(q.lines) + '</div>' +
-    (tr ? '<div style="margin-top:20px">' + (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose ? ' prose' : '') + '">' + lineHtml(tr.x) + '</div></div>' : '') + '<button class="pill" id="rTr" style="margin-top:12px">' + (showTr ? 'Hide translation' : 'Show translation (' + esc(LANGNAME[tr.l] || tr.l) + ')') + '</button></div>'
+    readerText(q.lines, prose, q.lang) +
+    (tr ? '<div style="margin-top:20px">' + (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose ? ' prose' : '') + '">' + readerText(tr.x, prose, tr.l, true) + '</div></div>' : '') + '<button class="pill" id="rTr" style="margin-top:12px">' + (showTr ? 'Hide translation' : 'Show translation (' + esc(LANGNAME[tr.l] || tr.l) + ')') + '</button></div>'
       : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : '')) +
     '<div class="source" style="margin-top:24px">' + esc(q.edition || q.source || '') + '</div>';
   $('rSave').textContent = S.saved[id] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[id]);
+  var wasHidden = !$('reader').classList.contains('show');
   $('reader').classList.add('show'); $('rBody').scrollTop = 0; fxPause();
+  if (wasHidden && $('rBody').clientWidth) { readerId = null; openReader(id); }
 }
 
 /* ---------- daily ---------- */
@@ -655,6 +780,7 @@ $('feed').addEventListener('click', function (e) {
   if (a === 'share') openStory(id);
   if (a === 'paste') openPaste(id);
   if (a === 'read') openReader(id);
+  if (a === 'skip') { var c = b.closest('.card'), n = c.nextElementSibling; while (n && n.dataset && n.dataset.id === id) n = n.nextElementSibling; if (n) $('feed').scrollTo({ top: n.offsetTop, behavior: 'smooth' }); }
   if (a === 'web') webTranslate(byId(id));
 });
 $('rBody').addEventListener('click', function (e) {

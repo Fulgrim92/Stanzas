@@ -6,6 +6,10 @@ on:
         description: 'Save sample HTML for these authors (comma-separated) instead of fetching'
         required: false
         default: ''
+      only:
+        description: 'Fetch only these authors (comma-separated)'
+        required: false
+        default: ''
   schedule:
     - cron: '17 3 1 * *'
 permissions:
@@ -25,8 +29,30 @@ jobs:
           for a in "${A[@]}"; do python tools/wikisource.py --only "$a" --debug 2; done
           git config user.name "stanza-library-bot"; git config user.email "actions@users.noreply.github.com"
           git add sources/wikisource/debug && git commit -m "Wikisource debug samples" && git pull --rebase origin main && git push origin HEAD:main || true
+  only:
+    if: ${{ inputs.only != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          IFS=',' read -ra A <<< "${{ inputs.only }}"
+          for a in "${A[@]}"; do python tools/wikisource.py --only "$a"; done
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "stanza-library-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sources/wikisource
+          if ! git diff --cached --quiet; then
+            git commit -m "Wikisource texts (${{ inputs.only }})"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 10; done
+          fi
+          gh workflow run build-library.yml -R ${{ github.repository }}
   fetch:
-    if: ${{ inputs.debug == '' }}
+    if: ${{ inputs.debug == '' && inputs.only == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -54,7 +80,7 @@ jobs:
           exit 1
   rebuild:
     needs: fetch
-    if: ${{ always() && inputs.debug == '' }}
+    if: ${{ always() && inputs.debug == '' && inputs.only == '' }}
     runs-on: ubuntu-latest
     steps:
       - env:
