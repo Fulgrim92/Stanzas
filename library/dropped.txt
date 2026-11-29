@@ -67,8 +67,7 @@ Philip Sidney |  | Sonnet XXXI: With How Sad Steps, O Moon | duplicate of an ear
 Philip Sidney |  | To the Sad Moon | duplicate of an earlier source | With how sad steps, O Moon, thou climb'st the skies!
 Alexander Pope |  | The Happy Life of a Country Parson | duplicate of an earlier source | IMMITATION OF ENGLISH POETS. EARL OF DORSET
 Alexander Pope |  | Phryne | duplicate of an earlier source | IMMITATION OF ENGLISH POETS. EARL OF DORSET
-Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper | not a page of the author's own works | 
-Albert Einstein | Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? | Ist die Trägheit eines Körpers von seinem Energiei | not a page of the author's own works | 
+Albert Einstein | Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? | Ist die Trägheit eines Körpers von seinem Energiei | front matter by someone else | 
 Alphonse de Lamartine | Méditations poétiques | MÉDITATION PREMIÈRE | if len(verse) < 3 and len( .join(verse)) < 80: | Souvent sur la montagne, à l’ombre du vieux chêne,
 Alphonse de Lamartine | Méditations poétiques | Le Soir | if len(verse) < 3 and len( .join(verse)) < 80: | LE soir ramène le silence.
 Alphonse de Lamartine | Méditations poétiques | Le Vallon | if len(verse) < 3 and len( .join(verse)) < 80: | Mon cœur, lassé de tout, même de l’espérance,
@@ -1316,7 +1315,15 @@ François de La Rochefoucauld | Réflexions ou sentences et maximes morales · R
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 10 | duplicate of an earlier source | Les femmes qui aiment pardonnent plus aisément les grandes i
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 12 | duplicate of an earlier source | C'est en quelque sorte se donner part aux belles actions que
 François de La Rochefoucauld | Réflexions ou sentences et maximes morales · Réflexions diverses | Réflexions diverses 13 | duplicate of an earlier source | La plus véritable marque d'être né avec de grandes qualités,
+Alfred North Whitehead | The Concept of Nature | Alfred North Whitehead: PREFACE | front matter by someone else | 
 Alfred North Whitehead | Science and the modern world | I recur to the passage from Francis Bacon’s Natura | duplicate of an earlier source | “It is certain that all bodies whatsoever, though they have 
+Alfred North Whitehead |  | I have to thank the Syndics of the Cambridge Unive | front matter by someone else | 
+Henri Bergson | Laughter | TRANSLATORS' PREFACE | front matter by someone else | 
+Henri Bergson | The Meaning of the War | WITH AN INTRODUCTION BY H. WILDON CARR | front matter by someone else | 
+Henri Bergson | Creative Evolution | TRANSLATOR'S NOTE | front matter by someone else | 
+Henri Bergson | Time and Free Will | PLOTINUS: TRANSLATOR'S PREFACE | front matter by someone else | 
+Henri Bergson | Time and Free Will | BIBLIOGRAPHY: I. WORKS BY BERGSON: (a) Books | front matter by someone else | 
+Henri Bergson | Time and Free Will | AUTHOR'S PREFACE | front matter by someone else | 
 Michel de Montaigne | Essais de Montaigne | Au lecteur | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | Cette version électronique reproduit dans son intégralité la
 Michel de Montaigne | Essais de Montaigne | 1907 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | * Édition se suffisant à elle-même
 Michel de Montaigne | Essais de Montaigne | TABLE GÉNÉRALE DES CHAPITRES | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | ET
@@ -2040,9 +2047,8 @@ Alfred Lord Tennyson | In memoriam | In memoriam LXXVI | duplicate of an earlier
 Alfred Lord Tennyson | In memoriam | In memoriam LXXX | duplicate of an earlier source | I wage not any feud with Death
 Alfred Lord Tennyson | In memoriam | THE END. | if len(verse) < 12 and BOILER.search(joined): | LONDON:
 Alfred North Whitehead | 1911 Encyclopædia Britannica/Mathematics | Mathematics | not a page of the author's own works | 
-Alfred North Whitehead | An Enquiry Concerning the Principles of Natural Knowledge | Preface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | There are three main streams of thought which are relevant t
-Alfred North Whitehead | Religion in the Making | Preface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | This book consists of four lectures on religion  delivered i
-Alfred North Whitehead | Religion in the Making | Chapter 2 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | I. THE RELIGIOUS CONSCIOUSNESS IN HISTORY
+Alfred North Whitehead | An Enquiry Concerning the Principles of Natural Knowledge | Preface | front matter by someone else | 
+Alfred North Whitehead | Religion in the Making | Preface | front matter by someone else | 
 Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 1 | duplicate of an earlier source | The slightest survey of different epochs of civilization dis
 Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 2 | duplicate of an earlier source | There are deeper types of symbolism, in a sense artificial, 
 Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 3 | duplicate of an earlier source | There is also another sort of language, purely a written lan
@@ -2126,8 +2132,38 @@ Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 41 | d
 Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 42 | duplicate of an earlier source | The bonds of causal efficacy arise from without us. They dis
 Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 43 | duplicate of an earlier source | Our experience arises out of the past: it enriches with emot
 Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 44 | duplicate of an earlier source | In this chapter, and in the former chapter, the general char
-Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | The attitude of mankind towards symbolism exhibits an unstab
-Alfred North Whitehead | The Concept of Nature | Preface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | The contents of this book were originally delivered at  Trin
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 1 | duplicate of an earlier source | The attitude of mankind towards symbolism exhibits an unstab
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 2 | duplicate of an earlier source | No account of the uses of symbolism is complete without this
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 3 | duplicate of an earlier source | There is, however, a Latin proverb upon which, in our youth,
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 4 | duplicate of an earlier source | When the public ceremonial of the State has been reduced to 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 5 | duplicate of an earlier source | In a discussion of instances of symbolism, our first difficu
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 6 | duplicate of an earlier source | It seems probable that in any ceremonial which has lasted th
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 7 | duplicate of an earlier source | In order to appreciate the necessary function of symbolism i
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 8 | duplicate of an earlier source | The emergence of living beings cannot be ascribed to the sup
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 9 | duplicate of an earlier source | Among the particular kinds of symbolism which serve this pur
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 10 | duplicate of an earlier source | for an Englishman. Of course anyone, American or English, wi
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 11 | duplicate of an earlier source | I must not be misunderstood to mean that this example has an
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 12 | duplicate of an earlier source | Burke surveys the standing miracle of the existence of an or
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 13 | duplicate of an earlier source | Now, when we examine how a society bends its individual memb
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 14 | duplicate of an earlier source | The contrast between a state and an army illustrates this pr
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 15 | duplicate of an earlier source | For the greater number of citizens of a state there is in pr
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 16 | duplicate of an earlier source | When a revolution has sufficiently destroyed this common sym
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 17 | duplicate of an earlier source | One difficulty of explaining my meaning is that the intimate
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 18 | duplicate of an earlier source | The doctrine of symbolism developed in these lectures enable
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 19 | duplicate of an earlier source | According to this definition, pure instinct is the most prim
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 20 | duplicate of an earlier source | Reflex action is a relapse towards a more complex type of in
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 21 | duplicate of an earlier source | Symbolically conditioned action is action which is thus cond
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 22 | duplicate of an earlier source | Reflex action is that organic functioning which is wholly de
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 23 | duplicate of an earlier source | Reflex action arises when by the operation of symbolism the 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 25 | duplicate of an earlier source | The more developed type of living communities requires the s
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 26 | duplicate of an earlier source | Finally mankind also uses a more artificial symbolism, obtai
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 27 | duplicate of an earlier source | This derivative symbolism, employed by mankind, is not in ge
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 28 | duplicate of an earlier source | The same principle holds for all the more artificial sorts o
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 29 | duplicate of an earlier source | This consideration of the symbolic transference of emotion r
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 30 | duplicate of an earlier source | Thus symbolism, including the symbolic transference by which
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 31 | duplicate of an earlier source | Thus, mankind by means of its elaborate system of symbolic t
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 · 32 | duplicate of an earlier source | It is the first step in sociological wisdom, to recognize th
+Alfred North Whitehead | The Concept of Nature | Preface | front matter by someone else | 
 Alfred North Whitehead | The Concept of Nature | Chapter 1 · 2 | duplicate of an earlier source | We are justified, I think, in taking the second clause  of t
 Alfred North Whitehead | The Concept of Nature | Chapter 1 · 3 | duplicate of an earlier source | The mention of these vast systems and of the age-long contro
 Alfred North Whitehead | The Concept of Nature | Chapter 1 · 4 | duplicate of an earlier source | Again I will make a further simplification, and confine atte
@@ -2233,10 +2269,7 @@ Alfred North Whitehead | The Concept of Nature | Chapter 2 · 48 | duplicate of 
 Alfred North Whitehead | The Concept of Nature | Chapter 2 · 49 | duplicate of an earlier source | But in so doing, are we not in fact endeavouring to solve a 
 Alfred North Whitehead | The Concept of Nature | Chapter 2 · 50 | duplicate of an earlier source | The other quotation is from a paper read by the Dean of St P
 Alfred North Whitehead | The Concept of Nature | Chapter 2 · 51 | duplicate of an earlier source | I have cited these statements because both of them deal with
-Alfred North Whitehead | The Function of Reason | Chapter 1 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | The topic here considered — The Function of Reason — is one 
-Alfred North Whitehead | The Function of Reason | Chapter 2 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | In the preceding chapter, two aspects of the  function of Re
-Alfred North Whitehead | The Function of Reason | Chapter 3 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | The speculative Reason is in its essence  untrammelled by me
-Alfred North Whitehead | The Organisation of Thought, Educational and Scientific | Preface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | The discourses included in this volume have  been delivered 
+Alfred North Whitehead | The Organisation of Thought, Educational and Scientific | Preface | front matter by someone else | 
 Andrew Marvell |  | Andrew Marvell | if fold(title.strip( .)) in (fold(author), fold(author.spl | SPIRIT, that lookest from the starry fold
 Andrew Marvell | Dictionary of National Biography, 1885-1900/Marvell, Andrew (1621-1678) | MARVELL | not a page of the author's own works | 
 John Keats | Keats on Kean's Shakespearean Acting | Keats on Kean's Shakespearean Acting | not a page of the author's own works | 

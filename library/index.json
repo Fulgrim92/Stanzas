@@ -1,7 +1,7 @@
 {
- "version": "04d0b3a53ce5",
- "built": "2026-11-29T14:55:17Z",
- "total": 14935,
+ "version": "876778df3db1",
+ "built": "2026-11-29T15:19:15Z",
+ "total": 15194,
  "shards": [
   {
    "author": "Dante Alighieri",
@@ -65,12 +65,12 @@
   {
    "author": "Henri Bergson",
    "file": "henri-bergson.json",
-   "count": 888,
+   "count": 877,
    "famous": 1,
-   "hash": "5e29c3ce4dfc",
-   "bytes": 1456338,
+   "hash": "4fe1a9a93c01",
+   "bytes": 1444279,
    "cats": {
-    "Philosophy": 873,
+    "Philosophy": 862,
     "Nature": 14,
     "Love": 1
    },
@@ -375,14 +375,15 @@
   {
    "author": "Albert Einstein",
    "file": "albert-einstein.json",
-   "count": 316,
-   "famous": 0,
-   "hash": "176682bf3864",
-   "bytes": 307593,
+   "count": 383,
+   "famous": 7,
+   "hash": "be56ee2d41a7",
+   "bytes": 354969,
    "cats": {
-    "Nature": 316
+    "Nature": 383
    },
    "langs": [
+    "de",
     "en"
    ]
   },
@@ -1347,14 +1348,14 @@
   {
    "author": "Alfred North Whitehead",
    "file": "alfred-north-whitehead.json",
-   "count": 1692,
+   "count": 1895,
    "famous": 2,
-   "hash": "1ed1640cad06",
-   "bytes": 1706755,
+   "hash": "4194bc08b370",
+   "bytes": 1879841,
    "cats": {
-    "Philosophy": 1639,
-    "Nature": 50,
-    "Love": 3
+    "Philosophy": 1837,
+    "Nature": 54,
+    "Love": 4
    },
    "langs": [
     "en"
