@@ -2012,6 +2012,204 @@ Alfred Lord Tennyson | In memoriam | In memoriam LXV | duplicate of an earlier s
 Alfred Lord Tennyson | In memoriam | In memoriam LXXVI | duplicate of an earlier source | Again at Christmas did we weave
 Alfred Lord Tennyson | In memoriam | In memoriam LXXX | duplicate of an earlier source | I wage not any feud with Death
 Alfred Lord Tennyson | In memoriam | THE END. | if len(verse) < 12 and BOILER.search(joined): | LONDON:
+Alfred North Whitehead | 1911 Encyclopædia Britannica/Mathematics | Mathematics | not a page of the author's own works | 
+Alfred North Whitehead | An Enquiry Concerning the Principles of Natural Knowledge | Preface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | There are three main streams of thought which are relevant t
+Alfred North Whitehead | Religion in the Making | Preface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | This book consists of four lectures on religion  delivered i
+Alfred North Whitehead | Religion in the Making | Chapter 2 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | I. THE RELIGIOUS CONSCIOUSNESS IN HISTORY
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 1 | duplicate of an earlier source | The slightest survey of different epochs of civilization dis
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 2 | duplicate of an earlier source | There are deeper types of symbolism, in a sense artificial, 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 3 | duplicate of an earlier source | There is also another sort of language, purely a written lan
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 4 | duplicate of an earlier source | There is still another symbolism more fundamental than any o
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 5 | duplicate of an earlier source | Thus coloured shapes seem to be symbols for some other eleme
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 6 | duplicate of an earlier source | In fact symbolism is very largely concerned with the use of 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 7 | duplicate of an earlier source | Of course, as a second approximation to elicit the full swee
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 8 | duplicate of an earlier source | The nineteenth century exaggerated the power of the historic
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 9 | duplicate of an earlier source | There is one great difference between symbolism and direct k
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 10 | duplicate of an earlier source | An adequate account of human mentality requires an explanati
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 11 | duplicate of an earlier source | I shall maintain that the first type of functioning is prope
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 12 | duplicate of an earlier source | After this prefatory explanation, we must start from a forma
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 13 | duplicate of an earlier source | This symbolic reference is the active synthetic element cont
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 14 | duplicate of an earlier source | In defence of this notion of self-production arising out of 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 15 | duplicate of an earlier source | In this way we assign to the percipient an activity in the p
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 16 | duplicate of an earlier source | In analysis the total activity involved in perception of the
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 17 | duplicate of an earlier source | This statement is the foundation of a thorough-going realism
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 18 | duplicate of an earlier source | To exemplify the inversion of symbol and meaning, consider l
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 19 | duplicate of an earlier source | But often the written word effects its purpose without the i
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 20 | duplicate of an earlier source | Further, why do we say that the word ‘tree’—spoken or writte
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 21 | duplicate of an earlier source | This is certainly true, and human nature sometimes works tha
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 22 | duplicate of an earlier source | But most of us are not poets, though we read their lyrics wi
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 23 | duplicate of an earlier source | When in an act of human experience there is a symbolic refer
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 24 | duplicate of an earlier source | The most fundamental exemplification of symbolism has alread
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 25 | duplicate of an earlier source | The familiar language which I have used in speaking of the ‘
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 26 | duplicate of an earlier source | I say that the wall contributes itself under this guise, in 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 27 | duplicate of an earlier source | The word ‘experience’ is one of the most deceitful in philos
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 28 | duplicate of an earlier source | Our experience, so far as it is primarily concerned with our
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 29 | duplicate of an earlier source | Of the two distinct perceptive modes, one mode ‘objectifies’
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 30 | duplicate of an earlier source | Symbolic reference may be, in many respects, erroneous. By t
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 31 | duplicate of an earlier source | By way of being as intelligible as possible we might tacitly
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 32 | duplicate of an earlier source | It will be necessary later on to make some slight reference 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 33 | duplicate of an earlier source | Presentational immediacy is our immediate perception of the 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 34 | duplicate of an earlier source | This appearance is effected by the mediation of qualities, s
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 35 | duplicate of an earlier source | Thus the disclosure of a contemporary world by presentationa
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 36 | duplicate of an earlier source | In this explanation of Presentational Immediacy, I am confor
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 37 | duplicate of an earlier source | Thus ‘objectification’ itself is abstraction; since no actua
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 38 | duplicate of an earlier source | With this conception of the world, in speaking of any actual
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 39 | duplicate of an earlier source | This doctrine of the nature of the life-history of an enduri
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 1 · 40 | duplicate of an earlier source | This lecture has maintained the doctrine of a direct experie
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 1 | duplicate of an earlier source | It is the thesis of this work that human symbolism has its o
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 2 | duplicate of an earlier source | I have termed one perceptive mode ‘Presentational Immediacy,
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 3 | duplicate of an earlier source | The whole force of this passage depends upon the tacit presu
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 4 | duplicate of an earlier source | But then, what is the force of the last clause of the last s
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 5 | duplicate of an earlier source | It is unnecessary to cite Hume on Causation; for the precedi
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 6 | duplicate of an earlier source | This passage is concerned with a notion of ‘substance,’ whic
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 7 | duplicate of an earlier source | He discusses this question later in his ‘Treatise’ under the
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 8 | duplicate of an earlier source | Time is known to us as the succession of our acts of experie
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 10 | duplicate of an earlier source | The school of transcendental idealists, derived from Kant, a
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 11 | duplicate of an earlier source | The general Kantian reason for this position is that direct 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 12 | duplicate of an earlier source | I directly deny this doctrine of ‘simple occurrence.’ There 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 13 | duplicate of an earlier source | The followers of Hume and the followers of Kant have thus th
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 14 | duplicate of an earlier source | If either Hume or Kant gives a proper account of the status 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 15 | duplicate of an earlier source | The logical difficulties attending the direct perception of 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 16 | duplicate of an earlier source | According to both schools, the importance of causal efficacy
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 17 | duplicate of an earlier source | My point is that this conformation of present fact to immedi
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 18 | duplicate of an earlier source | Certain emotions, such as anger and terror, are apt to inhib
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 19 | duplicate of an earlier source | The perception of conformation to realities in the environme
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 20 | duplicate of an earlier source | Anger, hatred, fear, terror, attraction, love, hunger, eager
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 21 | duplicate of an earlier source | These primitive emotions are accompanied by the clearest rec
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 22 | duplicate of an earlier source | In practice we never doubt the fact of the conformation of t
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 23 | duplicate of an earlier source | The fact that our consciousness is confined to an analysis o
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 24 | duplicate of an earlier source | Here ‘Pereunt’ refers to the world disclosed in immediate pr
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 25 | duplicate of an earlier source | There the pathos of the lapse of time arises from the imagin
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 26 | duplicate of an earlier source | But sometimes men are overstrained by their undivided attent
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 27 | duplicate of an earlier source | His mind had suddenly lost the sense of causal efficacy, and
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 28 | duplicate of an earlier source | The world, given in sense-presentation, is not the aborigina
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 29 | duplicate of an earlier source | There cannot be symbolic reference between percepts derived 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 30 | duplicate of an earlier source | There are two elements of common structure, which can be sha
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 31 | duplicate of an earlier source | The sense-data are ‘given’ for presentational immediacy. Thi
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 32 | duplicate of an earlier source | This double reference is the basis of the whole physiologica
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 33 | duplicate of an earlier source | The conclusion of this argument is that the intervention of 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 34 | duplicate of an earlier source | The partial community of structure, whereby the two percepti
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 35 | duplicate of an earlier source | Our judgments on causal efficacy are almost inextricably war
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 36 | duplicate of an earlier source | So far as concerns the causal efficacy of the world external
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 37 | duplicate of an earlier source | Thus in the intersection of the two modes, the spatial and t
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 38 | duplicate of an earlier source | The reason why the projected sense-data are in general used 
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 39 | duplicate of an earlier source | But for all their vagueness, for all their lack of definitio
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 40 | duplicate of an earlier source | We enjoy the symbol, but we also penetrate to the meaning. T
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 41 | duplicate of an earlier source | Our relationships to these bodies are precisely our reaction
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 42 | duplicate of an earlier source | The bonds of causal efficacy arise from without us. They dis
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 43 | duplicate of an earlier source | Our experience arises out of the past: it enriches with emot
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 2 · 44 | duplicate of an earlier source | In this chapter, and in the former chapter, the general char
+Alfred North Whitehead | Symbolism, Its Meaning and Effect | Chapter 3 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | The attitude of mankind towards symbolism exhibits an unstab
+Alfred North Whitehead | The Concept of Nature | Preface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | The contents of this book were originally delivered at  Trin
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 2 | duplicate of an earlier source | We are justified, I think, in taking the second clause  of t
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 3 | duplicate of an earlier source | The mention of these vast systems and of the age-long contro
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 4 | duplicate of an earlier source | Again I will make a further simplification, and confine atte
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 5 | duplicate of an earlier source | Nature is that which we observe in perception through the se
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 6 | duplicate of an earlier source | Thus in a sense nature is independent of thought. By this st
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 7 | duplicate of an earlier source | Of course it is possible to think of nature in conjunction w
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 8 | duplicate of an earlier source | But sense-perception has in it an element which is not thoug
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 9 | duplicate of an earlier source | Thought about nature is different from the sense-perception 
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 10 | duplicate of an earlier source | This closure of nature does not carry with it any metaphysic
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 11 | duplicate of an earlier source | I also take the homogeneity of thought about nature as exclu
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 12 | duplicate of an earlier source | I have said that nature is disclosed in sense-perception as 
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 13 | duplicate of an earlier source | By a demonstrative phrase I mean a phrase which makes the re
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 14 | duplicate of an earlier source | Thus a demonstrative phrase demonstrates an entity speculati
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 15 | duplicate of an earlier source | A demonstrative phrase is a gesture. It is not itself a cons
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 16 | duplicate of an earlier source | This doctrine is obscured by the fact that in most cases wha
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 17 | duplicate of an earlier source | Note that the recipient’s answer accepts the speculative dem
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 18 | duplicate of an earlier source | We confine ourselves to entities disclosed in sense-awarenes
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 19 | duplicate of an earlier source | The chances are that the dialogue as to the college building
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 20 | duplicate of an earlier source | Here the demonstrative phrase or the gesture, which  demonst
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 21 | duplicate of an earlier source | But it will be found that in the above discussion we can rep
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 22 | duplicate of an earlier source | Here the recipient assumes that the phrase ‘That  criminal’ 
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 23 | duplicate of an earlier source | The recipient knows Regent’s Park well. The phrase  ‘A colle
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 24 | duplicate of an earlier source | Thus whereas in the first dialogue the recipient merely quar
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 25 | duplicate of an earlier source | Language is usually ambiguous and it is rash to make  genera
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 26 | duplicate of an earlier source | The descriptive character of the phrase ‘The college buildin
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 27 | duplicate of an earlier source | ‘The Iliad’ for a classical scholar is usually a demonstrati
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 28 | duplicate of an earlier source | This discussion illustrates that thought places before itsel
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 29 | duplicate of an earlier source | To sum up: the termini for thought are entities, primarily w
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 30 | duplicate of an earlier source | No characteristic of nature which is immediately  posited fo
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 31 | duplicate of an earlier source | Thus there are three components in our knowledge of  nature,
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 32 | duplicate of an earlier source | When we speak of nature as a complex of related  entities, t
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 33 | duplicate of an earlier source | The question as to whether sense-perception involves thought
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 34 | duplicate of an earlier source | The process of discrimination in sense-awareness has two dis
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 35 | duplicate of an earlier source | Sense-awareness also yields to us other factors in nature wh
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 36 | duplicate of an earlier source | Among the examples of entities in addition to ‘events’ which
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 37 | duplicate of an earlier source | The history of the doctrine of matter has yet to be written.
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 38 | duplicate of an earlier source | Plato and Aristotle found Greek thought preoccupied with the
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 39 | duplicate of an earlier source | In Plato the forms of thought are more fluid than in Aristot
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 40 | duplicate of an earlier source | This is however a digression. I am now concerned with the or
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 41 | duplicate of an earlier source | The unquestioned acceptance of the Aristotelian logic has le
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 42 | duplicate of an earlier source | Accordingly ether has been invented by modern science as the
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 43 | duplicate of an earlier source | Accordingly ‘substance,’ which is a correlative term to ‘pre
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 44 | duplicate of an earlier source | Matter, in its modern scientific sense, is a return to the I
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 45 | duplicate of an earlier source | Earth, water, air, fire, and matter, and finally ether are r
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 46 | duplicate of an earlier source | The succession of ideas starting from the crude guesses of t
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 47 | duplicate of an earlier source | Thus the origin of the doctrine of matter is the outcome of 
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 48 | duplicate of an earlier source | This is surely a muddle. The whole being of substance is as 
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 49 | duplicate of an earlier source | Thus even if you admit that the adherents of substance can b
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 50 | duplicate of an earlier source | The above argument has been expressed in terms of the relati
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 51 | duplicate of an earlier source | The scientific doctrine of matter is held in conjunction wit
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 52 | duplicate of an earlier source | Space is not merely an ordering of material entities so that
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 53 | duplicate of an earlier source | Time (in the current philosophy) does not exert the same dis
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 54 | duplicate of an earlier source | The philosophy of nature took a wrong turn during its develo
+Alfred North Whitehead | The Concept of Nature | Chapter 1 · 55 | duplicate of an earlier source | I will conclude by guarding myself against a mis apprehensio
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 1 | duplicate of an earlier source | In my previous lecture I criticised the concept of matter as
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 2 | duplicate of an earlier source | In the seventeenth century the sweet simplicity of this aspe
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 3 | duplicate of an earlier source | The result completely destroyed the simplicity of the substa
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 4 | duplicate of an earlier source | Why should we perceive secondary qualities? It seems an extr
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 5 | duplicate of an earlier source | Berkeley's polemic against matter was based on this confusio
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 6 | duplicate of an earlier source | Percipience in itself is taken for granted. We consider inde
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 7 | duplicate of an earlier source | The immediate thesis for discussion is that any meta physica
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 8 | duplicate of an earlier source | In other words, the ground taken is this: sense-awareness is
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 9 | duplicate of an earlier source | The recourse to metaphysics is like throwing a match into th
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 10 | duplicate of an earlier source | In making this demand I conceive myself as adopting our imme
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 11 | duplicate of an earlier source | This means a refusal to countenance any theory of psychic ad
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 12 | duplicate of an earlier source | What I am essentially protesting against is the bifurcation 
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 13 | duplicate of an earlier source | Another way of phrasing this theory which I am arguing again
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 14 | duplicate of an earlier source | There are four questions which at once suggest themselves fo
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 15 | duplicate of an earlier source | Causal nature is the influence on the mind which is the caus
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 16 | duplicate of an earlier source | The bifurcation theory is an attempt to exhibit natural scie
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 17 | duplicate of an earlier source | However, we must admit that the causality theory of nature h
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 18 | duplicate of an earlier source | Time and space would appear to provide these all-embracing r
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 19 | duplicate of an earlier source | It is hardly more than a pardonable exaggeration to say that
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 20 | duplicate of an earlier source | First, consider the absolute theories of time and space. We 
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 21 | duplicate of an earlier source | This is the absolute theory of time. Frankly, I confess that
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 22 | duplicate of an earlier source | Meanwhile, returning to the absolute theory, we are to suppo
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 23 | duplicate of an earlier source | There are two considerations which lend powerful support to 
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 24 | duplicate of an earlier source | The absolute theory of space is analogous to the correspondi
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 25 | duplicate of an earlier source | This theory lacks the two main supports of the corresponding
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 26 | duplicate of an earlier source | Thus whereas the relations of a relative theory of time are 
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 27 | duplicate of an earlier source | Again the irrevocableness of time does not seem to have any 
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 28 | duplicate of an earlier source | The absolute theory of space is not now generally popular. T
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 29 | duplicate of an earlier source | Suppose now we assume absolute time and absolute space. What
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 30 | duplicate of an earlier source | Furthermore definite causal events produce for the mind defi
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 31 | duplicate of an earlier source | The whole theory is perfectly logical. In these discussions 
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 32 | duplicate of an earlier source | Let me summarise the previously stated objections to this th
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 33 | duplicate of an earlier source | Some light is thrown on the artificial status of causal natu
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 34 | duplicate of an earlier source | The transcendence of time beyond nature gives some slight re
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 35 | duplicate of an earlier source | Now I assume as an axiom that science is not a fairy tale. I
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 36 | duplicate of an earlier source | The fact that the bifurcation of nature into causal and appa
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 37 | duplicate of an earlier source | So far I have discussed the bifurcation of nature in connexi
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 38 | duplicate of an earlier source | For instance, suppose we adopt the relational theory of spac
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 39 | duplicate of an earlier source | I have however been discussing an extreme form of the bifurc
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 40 | duplicate of an earlier source | This theory of psychic additions is a sound  common-sense th
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 41 | duplicate of an earlier source | The theory is the outcome of common-sense in retreat. It aro
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 42 | duplicate of an earlier source | Evidently a distinction in quality has been  presupposed sep
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 43 | duplicate of an earlier source | Thus the attempted bifurcation of apparent nature into two p
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 44 | duplicate of an earlier source | The bifurcation theory however dies hard. The reason is that
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 45 | duplicate of an earlier source | Another favourite solution, the most attenuated form which t
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 46 | duplicate of an earlier source | But what is a formula of calculation? It is  presumably a st
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 47 | duplicate of an earlier source | Thus at the end of this somewhat complex discussion, we retu
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 48 | duplicate of an earlier source | The third requisite, namely that of adequacy, is the one ove
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 49 | duplicate of an earlier source | But in so doing, are we not in fact endeavouring to solve a 
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 50 | duplicate of an earlier source | The other quotation is from a paper read by the Dean of St P
+Alfred North Whitehead | The Concept of Nature | Chapter 2 · 51 | duplicate of an earlier source | I have cited these statements because both of them deal with
+Alfred North Whitehead | The Function of Reason | Chapter 1 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | The topic here considered — The Function of Reason — is one 
+Alfred North Whitehead | The Function of Reason | Chapter 2 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | In the preceding chapter, two aspects of the  function of Re
+Alfred North Whitehead | The Function of Reason | Chapter 3 | if len(re.findall(r\b(price|cloth|crown 8vo|8vo|12mo|post f | The speculative Reason is in its essence  untrammelled by me
+Alfred North Whitehead | The Organisation of Thought, Educational and Scientific | Preface | if SKIP_TITLES.match(title.strip(_ )) or SKIP_TITLES.match | The discourses included in this volume have  been delivered 
 Andrew Marvell |  | Andrew Marvell | if fold(title.strip( .)) in (fold(author), fold(author.spl | SPIRIT, that lookest from the starry fold
 Andrew Marvell | Dictionary of National Biography, 1885-1900/Marvell, Andrew (1621-1678) | MARVELL | not a page of the author's own works | 
 John Keats | Keats on Kean's Shakespearean Acting | Keats on Kean's Shakespearean Acting | not a page of the author's own works | 

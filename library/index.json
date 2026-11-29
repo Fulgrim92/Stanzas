@@ -1,7 +1,7 @@
 {
- "version": "2c4255d4a34a",
- "built": "2026-11-29T14:16:18Z",
- "total": 13485,
+ "version": "6bc53d9a6ad3",
+ "built": "2026-11-29T14:35:47Z",
+ "total": 13757,
  "shards": [
   {
    "author": "Dante Alighieri",
@@ -1316,13 +1316,13 @@
   {
    "author": "Alfred North Whitehead",
    "file": "alfred-north-whitehead.json",
-   "count": 1420,
+   "count": 1692,
    "famous": 2,
-   "hash": "e98ca8f93bf2",
-   "bytes": 1489316,
+   "hash": "0e5367c2f4a1",
+   "bytes": 1706874,
    "cats": {
-    "Philosophy": 1371,
-    "Nature": 46,
+    "Philosophy": 1639,
+    "Nature": 50,
     "Love": 3
    },
    "langs": [
