@@ -1206,6 +1206,10 @@ Stéphane Mallarmé | Poésies | Victorieusement fui le suicide beau | duplicate
 Stéphane Mallarmé | Poésies | LE TOMBEAU D’EDGAR POE | duplicate of an earlier source | Tel qu’en Lui-même enfin l’éternité le change,
 Stéphane Mallarmé | Poésies | LE TOMBEAU DE CHARLES BAUDELAIRE | duplicate of an earlier source | Le temple enseveli divulgue par la bouche
 Stéphane Mallarmé | Poésies | TOMBEAU | duplicate of an earlier source | Le noir roc courroucé que la bise le roule
+Stéphane Mallarmé | Vathek | Édition Mallarmé 1893 | if caps >= 0.5 or (len(verse) <= 4 and caps >= 0.25): | BECKFORD
+Stéphane Mallarmé |  | APPARITION | duplicate of an earlier source | La lune s’attristait. Des séraphins en pleurs
+Stéphane Mallarmé |  | SOUPIR | duplicate of an earlier source | Mon âme vers ton front où rêve, ô calme sœur,
+Stéphane Mallarmé | Vus du dehors | II STÉPHANE MALLARMÉ | if fold(title.strip( .)) in (fold(author), fold(author.spl | Et tu fis la blancheur sanglotante des lys
 Theodor Fontane |  | Alles still! | duplicate of an earlier source | Alles still! es tanzt den Reigen
 Theodor Fontane |  | Der alte Derffling | duplicate of an earlier source | Es haben alle Stände
 Theodor Fontane |  | Bekenntniß | duplicate of an earlier source | Ich bin ein unglückselig Rohr:
