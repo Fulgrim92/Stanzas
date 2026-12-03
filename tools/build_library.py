@@ -17,6 +17,7 @@ Output
 """
 import hashlib, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
+from tidy import tidy
 
 OUT = 'library'
 UA = {'User-Agent': 'StanzaLibraryBuilder/1.0 (private reading app; github.com/Fulgrim92/Stanzas)'}
@@ -1367,8 +1368,21 @@ def wikisource(langs):
             if first is not None:
                 fl = re.sub(r'\W+', '', fold(lines[first]))
                 if fl and fl in (re.sub(r'\W+', '', fold(title)), re.sub(r'\W+', '', fold(base))):
-                    title = lines[first].strip().rstrip('.')
-                    lines = lines[first + 1:]
+                    nxt = next((l for l in lines[first + 1:first + 2]), '')
+                    # an untitled poem is named by its first line: keep that line in the poem when the verse runs on
+                    runs_on = bool(nxt.strip()) and re.match(r'^\s*[a-zäöüßàâçéèêëîïôûù]', nxt) and re.search(r'[,;:–—-]\s*$|[^\W\d_]\s*$', lines[first])
+                    after = lines[first + 2] if first + 2 < len(lines) else ''
+                    if runs_on and not after.strip() and len(nxt.strip()) <= 45:
+                        runs_on = False   # "Lyde," / "eine Erzählung." / blank: a title with its subtitle
+                    title = lines[first].strip().rstrip('.,;:')
+                    if not runs_on:
+                        lines = lines[first + 1:]
+                # a short lower-case line after the title, set off by a blank line, is a subtitle ("eine Romanze.", "am 3. September 1783.")
+                f2 = next((i for i, l in enumerate(lines) if l.strip()), None)
+                if f2 is not None and f2 + 1 < len(lines) and not lines[f2 + 1].strip() and len(lines[f2].strip()) <= 45 and re.match(r'^\s*[a-zäöüàâçéèêëîïôûù]', lines[f2]):
+                    sub = lines[f2].strip().rstrip('.')
+                    title = (title.rstrip(',') + ', ' + sub) if title.endswith(',') else f'{title} ({sub})'
+                    lines = lines[f2 + 2:]
             if re.search(r'(auftritt|aufzug|\bszene\b|\bscene\b|\bakt\b|\bact\b|\bacte\b|scène|personen:|dramatis)', fold(title + ' ' + work + ' ' + ' '.join(lines[:2]))):
                 DROPPED.append(f'{author} | {work} | {title[:50]} | drama scene | ')
                 continue
@@ -1632,6 +1646,8 @@ def main():
                 if x['l'] == 'en':
                     x['w'] = (x['w'] + f' (English translation; the {name} original is not in the library yet)').strip()
                     x['k'] = 'Translation'
+    log('== Tidy')
+    tidy(ITEMS, DROPPED, log)
     shards, total = [], 0
     for f in os.listdir(OUT):
         if f.endswith('.json') and f != 'index.json':
