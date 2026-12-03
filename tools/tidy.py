@@ -112,8 +112,13 @@ def tidy(ITEMS, DROPPED, log):
             if TOC.match(t) or len(re.findall(r'=[^=\s][^=]{0,60}=', t)) >= 4 or re.search(r'(\.\s?){6,}\s*\d+', t):
                 drop(it, 'table of contents or index')
                 continue
-            if re.search(r'\bfootnotes?\b|\banmerkungen\b|^notes\b', it['t'] + ' ' + it['w'], re.I):
+            # a chapter heading that picked up the end of the section before ("FOOTNOTES:: CHAPTER II", "]: CHAPTER IV")
+            it['t'] = re.sub(r'^\s*(?:(?:foot)?notes?\s*:+\s*|\]\s*:+\s*)+(?=\S)', '', it['t'], flags=re.I) or it['t']
+            if re.match(r'^\s*(foot)?notes?\W*(·\s*\d+)?\s*$|^\s*anmerkungen\W*(·\s*\d+)?\s*$', it['t'], re.I):
                 drop(it, 'footnotes')
+                continue
+            if len(re.findall(r'\b\d{1,4}(?:\s*(?:note|n\.|f\.|ff\.))?\s*[,;.]', t)) >= 3 and len(re.findall(r'\b\d{1,4}\b', t)) * 9 > len(t.split()):
+                drop(it, 'table of contents or index')
                 continue
             if not prose and NOT_AUTHOR.search(t[:160]):
                 drop(it, 'editorial note: not by the author')
