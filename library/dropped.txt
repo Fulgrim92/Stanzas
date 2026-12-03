@@ -143,10 +143,10 @@ Conrad Ferdinand Meyer | Der sterbende Cromwell | Der sterbende Cromwell | perio
 Eduard Mörike |  | Scheerschleifer, wetz, wetz, wetz! | if not verse: | 
 Eduard Mörike |  | Historie von der schönen Lau | if len(verse) < 3 and len( .join(verse)) < 80: | Wer pochet, daß einem das Herz erschrickt?
 Eduard Mörike |  | Der König schickt! | if len(verse) < 3 and len( .join(verse)) < 80: | Gebt uns wahrhaftigen Bescheid,
-Eduard Mörike |  | Zeigt eure Professionen an, | if len(verse) < 3 and len( .join(verse)) < 80: | Daß wir nach Sitten stoßen an!
+Eduard Mörike |  | Zeigt eure Professionen an | if len(verse) < 3 and len( .join(verse)) < 80: | Daß wir nach Sitten stoßen an!
 Eduard Mörike |  | Ich glaub’s ihm schon, das wird man satt etc | if not verse: | 
-Eduard Mörike |  | Und gilt es wider Feindsgewalt, | if len(verse) < 3 and len( .join(verse)) < 80: | Ein Spieß und Schwert uns auch gefallt.
-Eduard Mörike |  | Ei, Bruder Leipziger, bessr’ Er sich, | if len(verse) < 3 and len( .join(verse)) < 80: | Denn, sieht Er, das ist liederlich.
+Eduard Mörike |  | Und gilt es wider Feindsgewalt | if len(verse) < 3 and len( .join(verse)) < 80: | Ein Spieß und Schwert uns auch gefallt.
+Eduard Mörike |  | Ei, Bruder Leipziger, bessr’ Er sich | if len(verse) < 3 and len( .join(verse)) < 80: | Denn, sieht Er, das ist liederlich.
 Eduard Mörike |  | Zwar führt er nicht etc | if not verse: | 
 Eduard Mörike |  | Klöster bauen kost’t halt viel Geld | if not verse: | 
 Eduard Mörike |  | Hast du das G’schrift auch bei der Hand? | if not verse: | 
@@ -155,8 +155,8 @@ Eduard Mörike |  | Ich dacht nur, weil sie in Latein | if not verse: |
 Eduard Mörike |  | Wohl! daß nit jed’s Vieh stört hinein | if not verse: | 
 Francesco Petrarca | Canzoniere | Apollo, s’anchor vive il bel desio | if not verse: | 
 Francesco Petrarca | Canzoniere | Gentil mia donna, i' veggio | if not verse: | 
-Francesco Petrarca | Canzoniere | Mente mia, che presaga de’ tuoi damni, | if not verse: | 
-Francesco Petrarca | Canzoniere | Orso, e’ non furon mai fiumi né stagni, | if not verse: | 
+Francesco Petrarca | Canzoniere | Mente mia, che presaga de’ tuoi damni | if not verse: | 
+Francesco Petrarca | Canzoniere | Orso, e’ non furon mai fiumi né stagni | if not verse: | 
 Francesco Petrarca | Canzoniere | S’io credesse per morte essere scarco | if not verse: | 
 Francesco Petrarca | Canzoniere | Sí è debile il filo a cui s’attene | if not verse: | 
 Friedrich Gottlieb Klopstock | Eine Nichte Klopstock’s | Eine Nichte Klopstock’s. | not a page of the author's own works | 
@@ -214,7 +214,7 @@ Friedrich Schiller | Maria Stuart/Vierter Aufzug | Vierter Aufzug | periodical o
 Friedrich Schiller | Maria Stuart/Fünfter Aufzug | Fünfter Aufzug | periodical or play page | 
 Friedrich Schiller |  | Pegasus in der Dienstbarkeit | duplicate of an earlier source | Auf einen Pferdemarkt – vielleicht zu Haymarket,
 Friedrich Schiller | Prolog zu Wallensteins Lager | Prolog zu Wallensteins Lager | periodical or play page | 
-Friedrich Schiller |  | Die Göttinn abortirt hernach: | if len(verse) < 3 and len( .join(verse)) < 80: | Kam ’raus ein neuer – Allmanach.
+Friedrich Schiller |  | Die Göttinn abortirt hernach | if len(verse) < 3 and len( .join(verse)) < 80: | Kam ’raus ein neuer – Allmanach.
 Friedrich Schiller | Die Räuber/2. Akt | Amalia | periodical or play page | 
 Friedrich Schiller | Die Räuber/2. Akt | Amalia. | periodical or play page | 
 Friedrich Schiller | Die Räuber/2. Akt | Amalia | periodical or play page | 
@@ -406,8 +406,8 @@ Heinrich Heine | Schelm von Bergen | Schelm von Bergen | written by someone else
 Heinrich Heine |  | Sie erlischt | duplicate of an earlier source | XVIII.
 Heinrich Heine |  | Sterbende | duplicate of an earlier source | IV.
 Heinrich Heine |  | Vermächtnis | duplicate of an earlier source | XIX.
-Heinrich Heine |  | Ich grolle nicht, und wenn das Herz auch bricht, | duplicate of an earlier source | Ewig verlor’nes Lieb, ich grolle nicht.
-Heinrich Heine |  | Ja, du bist elend, und ich grolle nicht; | duplicate of an earlier source | Mein Lieb, wir sollen beide elend seyn!
+Heinrich Heine |  | Ich grolle nicht, und wenn das Herz auch bricht | duplicate of an earlier source | Ewig verlor’nes Lieb, ich grolle nicht.
+Heinrich Heine |  | Ja, du bist elend, und ich grolle nicht | duplicate of an earlier source | Mein Lieb, wir sollen beide elend seyn!
 Heinrich Heine |  | Warnung | duplicate of an earlier source | III.
 Heinrich Heine |  | Wie Merlin, der eitle Weise | duplicate of an earlier source | III.
 Heinrich Heine |  | Wiedersehen | duplicate of an earlier source | XIII.
@@ -617,10 +617,10 @@ Ludwig Uhland |  | Graf Eberhard der Rauschebart | if not verse: |
 Ludwig Uhland | Die Jagd von Winchester | Die Jagd von Winchester | written by someone else | 
 Ludwig Uhland |  | Liebesklagen | if not verse: | 
 Ludwig Uhland |  | Noch einen Trunk, mein Gast! Beginne dann! | if not verse: | 
-Ludwig Uhland |  | Ein rosenrother Stein im goldnen Reif, | if len(verse) < 3 and len( .join(verse)) < 80: | Das war des Mädchens Schmuck? verstand ich’s wohl?
+Ludwig Uhland |  | Ein rosenrother Stein im goldnen Reif | if len(verse) < 3 and len( .join(verse)) < 80: | Das war des Mädchens Schmuck? verstand ich’s wohl?
 Ludwig Uhland |  | Armes Kind! | if len(verse) < 3 and len( .join(verse)) < 80: | Die heil’gen Engel mögen dich umschweben!
 Ludwig Uhland |  | Was stört dich in der Rede, werther Gast? | if len(verse) < 3 and len( .join(verse)) < 80: | Du stockst, du athmest tief.
-Ludwig Uhland |  | Fast wie das deine drunten in der Bucht, | if len(verse) < 3 and len( .join(verse)) < 80: | Nicht wahr, mein wackrer Seemann?
+Ludwig Uhland |  | Fast wie das deine drunten in der Bucht | if len(verse) < 3 and len( .join(verse)) < 80: | Nicht wahr, mein wackrer Seemann?
 Ludwig Uhland |  | Du weißt geschickt ein Mährchen auszuspinnen | if len(verse) < 3 and len( .join(verse)) < 80: | So laß nun deines hören, wenn’s beliebt!
 Ludwig Uhland |  | Der Pilger | duplicate of an earlier source | Es wallt ein Pilger hohen Dranges,
 Ludwig Uhland |  | Des Sängers Fluch | duplicate of an earlier source | Es stand in alten Zeiten ein Schloß, so hoch und hehr,
@@ -631,26 +631,26 @@ Ludwig Uhland |  | Der alte Eckart, dieses Schlosses Vogt | if not verse: |
 Ludwig Uhland |  | Wie ist er grau geworden und gebeugt! | if not verse: | 
 Ludwig Uhland |  | Willkommen, treuer Eckart! | if not verse: | 
 Ludwig Uhland |  | Wie kennst du plötzlich, den du nie gesehn? | if not verse: | 
-Ludwig Uhland |  | Ist’s möglich? Seyd Ihr nicht mein junger Herr, | if len(verse) < 3 and len( .join(verse)) < 80: | Der Herzog Wolf?
-Ludwig Uhland |  | Du sprichst von meinem Vater, | if len(verse) < 3 and len( .join(verse)) < 80: | Der vor drei Monden zu den Ahnen ging.
+Ludwig Uhland |  | Ist’s möglich? Seyd Ihr nicht mein junger Herr | if len(verse) < 3 and len( .join(verse)) < 80: | Der Herzog Wolf?
+Ludwig Uhland |  | Du sprichst von meinem Vater | if len(verse) < 3 and len( .join(verse)) < 80: | Der vor drei Monden zu den Ahnen ging.
 Ludwig Uhland |  | Das hör’ ich gern, mein alter Jagdgesell! | if not verse: | 
 Ludwig Uhland |  | Ihr habt wohl manches Jährlein hinter Euch? | if not verse: | 
 Ludwig Uhland |  | Ein Sechzig | if not verse: | 
 Ludwig Uhland |  | Es liegt ja doch am Ende wenig dran | if not verse: | 
 Ludwig Uhland |  | Ganz recht! ich hab’ es niemals so bedacht | if not verse: | 
 Ludwig Uhland |  | Der Prediger in der Wüste hier hat wohl | if len(verse) < 3 and len( .join(verse)) < 80: | Seit langer Zeit sich nicht mehr ausgesprochen.
-Ludwig Uhland |  | Kaum tretet Ihr in diese Wildniß ein, | if len(verse) < 3 and len( .join(verse)) < 80: | Und habt schon so tiefsinnige Gedanken.
+Ludwig Uhland |  | Kaum tretet Ihr in diese Wildniß ein | if len(verse) < 3 and len( .join(verse)) < 80: | Und habt schon so tiefsinnige Gedanken.
 Ludwig Uhland |  | So ziehn wir denn zur neuen Hofburg ein! | if not verse: | 
 Ludwig Uhland |  | Wir sollten eine schwärzre Nacht erwarten | if len(verse) < 3 and len( .join(verse)) < 80: | Mit unsrem Frevel gegen die Musik;
 Ludwig Uhland |  | Hier ist kein Frevel! Meiner Dame Herz | if len(verse) < 3 and len( .join(verse)) < 80: | Möcht’ ich ersteigen auf der Töne Leiter.
 Ludwig Uhland |  | O trauet Eurer Leiter nicht zu sehr! | if len(verse) < 3 and len( .join(verse)) < 80: | Es krachen, brechen alle Stufen.
 Ludwig Uhland |  | Schweig! | if len(verse) < 3 and len( .join(verse)) < 80: | Was murrst du ewig, du undankbarer,
 Ludwig Uhland |  | Ha! stammt nicht mein tonliebendes Geschlecht | if len(verse) < 3 and len( .join(verse)) < 80: | Vom König David her, der Harfner erstem?
-Ludwig Uhland |  | Von König David und Bathseba wohl, | if len(verse) < 3 and len( .join(verse)) < 80: | Drum blieb zum Fluch Euch der unsel’ge Hang.
-Ludwig Uhland |  | So sucht’ ich dich umsonst mir zu verbinden, | if len(verse) < 3 and len( .join(verse)) < 80: | Da ich den Namen Absalon dir gab
+Ludwig Uhland |  | Von König David und Bathseba wohl | if len(verse) < 3 and len( .join(verse)) < 80: | Drum blieb zum Fluch Euch der unsel’ge Hang.
+Ludwig Uhland |  | So sucht’ ich dich umsonst mir zu verbinden | if len(verse) < 3 and len( .join(verse)) < 80: | Da ich den Namen Absalon dir gab
 Ludwig Uhland |  | Halt ein! Zum Werk, ihr Leute! Flugs gestimmt! | if not verse: | 
 Ludwig Uhland |  | Verruchter Lästerer! | if len(verse) < 3 and len( .join(verse)) < 80: | Verhöhnest du des eignen Herrn Gestalt?
-Ludwig Uhland |  | Nun weiß ich, wie dem Absalon es war, | if len(verse) < 3 and len( .join(verse)) < 80: | Als an den Haaren er vom Baume hieng
+Ludwig Uhland |  | Nun weiß ich, wie dem Absalon es war | if len(verse) < 3 and len( .join(verse)) < 80: | Als an den Haaren er vom Baume hieng
 Ludwig Uhland |  | O Undank! wahrhaft zweiter Absalon! | if not verse: | 
 Ludwig Uhland |  | Was zeigt sich Weisses dort am Fenster? seht | if len(verse) < 3 and len( .join(verse)) < 80: | Die Feueraugen! Merket auf, sie spricht!
 Ludwig Uhland |  | Nur Eines noch, so wird sie selbst erscheinen! | if not verse: | 
@@ -705,7 +705,7 @@ Paul Verlaine | Œuvres posthumes | « Vers trois heures souvent j’aime à vou
 Paul Verlaine | Œuvres posthumes | CHEZ SOI À L’HÔPITAL | if len(verse) < 3 and len( .join(verse)) < 80: | … bouts de fumée en forme de cinq,
 Paul Verlaine | Œuvres posthumes | Scène I | drama scene | 
 Paul Verlaine | Œuvres posthumes | …De Condé-sur-Noireau, Monsieur | if not verse: | 
-Paul Verlaine | Œuvres posthumes | Mon bon monsieur, éclairez-nous, | if len(verse) < 3 and len( .join(verse)) < 80: | Regardez. Ma famille embrasse vos genoux.
+Paul Verlaine | Œuvres posthumes | Mon bon monsieur, éclairez-nous | if len(verse) < 3 and len( .join(verse)) < 80: | Regardez. Ma famille embrasse vos genoux.
 Paul Verlaine | Œuvres posthumes | Nous avons cinq cents francs pour quatre | if not verse: | 
 Paul Verlaine | Œuvres posthumes | Mais… | if len(verse) < 3 and len( .join(verse)) < 80: | Pas un mot de plus, ma femme.
 Paul Verlaine | Œuvres posthumes | Patatras !!! | if not verse: | 
@@ -714,7 +714,7 @@ Paul Verlaine | Œuvres posthumes | Heureux qui né | if len(verse) < 3 and len(
 Paul Verlaine | Œuvres posthumes | Ah ! maman ! j’ai mal à la… | if not verse: | 
 Paul Verlaine | Œuvres posthumes | Taisez-vous, Lucile ! | if not verse: | 
 Paul Verlaine | Œuvres posthumes | Scène II | drama scene | 
-Paul Verlaine | Œuvres posthumes | Joli cocher, | if len(verse) < 3 and len( .join(verse)) < 80: | Cent sous pour vous !
+Paul Verlaine | Œuvres posthumes | Joli cocher | if len(verse) < 3 and len( .join(verse)) < 80: | Cent sous pour vous !
 Paul Verlaine | Œuvres posthumes | Du flan ! | if not verse: | 
 Paul Verlaine | Œuvres posthumes | Ne peut-on vous toucher ? | if len(verse) < 3 and len( .join(verse)) < 80: | N’avez-vous pas de cœur ?
 Paul Verlaine | Œuvres posthumes | Non. J’ai la quinte à trèfles | if not verse: | 
@@ -729,7 +729,7 @@ Paul Verlaine | Œuvres posthumes | Vieillard stupide ! | if not verse: |
 Paul Verlaine | Œuvres posthumes | Scène VI | drama scene | 
 Paul Verlaine | Œuvres posthumes | Pourtant… | if len(verse) < 3 and len( .join(verse)) < 80: | Pas un de plus, j’ai dit.
 Paul Verlaine | Œuvres posthumes | Quel entêté | if len(verse) < 3 and len( .join(verse)) < 80: | Vous faites ! Des bijoux exotiques…
-Paul Verlaine | Œuvres posthumes | Soit, au comptant, et vingt pour cent d’escompte, | if not verse: | 
+Paul Verlaine | Œuvres posthumes | Soit, au comptant, et vingt pour cent d’escompte | if not verse: | 
 Paul Verlaine | Œuvres posthumes | Tope là, vieux voleur ! | if not verse: | 
 Paul Verlaine | Œuvres posthumes | Bonjour, monsieur le comte | if not verse: | 
 Paul Verlaine | Œuvres posthumes | Scène VII | drama scene | 
@@ -759,7 +759,7 @@ Paul Verlaine | Œuvres posthumes | Une noisette à surprise | if not verse: |
 Paul Verlaine | Œuvres posthumes | Un potin… | if not verse: | 
 Paul Verlaine | Œuvres posthumes | Scène IX | drama scene | 
 Paul Verlaine | Œuvres posthumes | Tiens, ce caleçon porte écrit : Gare la bombe ! | if not verse: | 
-Paul Verlaine | Œuvres posthumes | S’ils portaient aussi bien que Dumaine le frac, | if len(verse) < 3 and len( .join(verse)) < 80: | Ce serait un bonheur inexprimable…
+Paul Verlaine | Œuvres posthumes | S’ils portaient aussi bien que Dumaine le frac | if len(verse) < 3 and len( .join(verse)) < 80: | Ce serait un bonheur inexprimable…
 Paul Verlaine | Œuvres posthumes | Scène X | drama scene | 
 Paul Verlaine | Œuvres posthumes | Scène XI | drama scene | 
 Paul Verlaine | Œuvres posthumes | Veuf d’aujourd’hui… | if not verse: | 
@@ -770,7 +770,7 @@ Paul Verlaine | Œuvres posthumes | On ne veut pas de nous dans les boulangeries
 Paul Verlaine | Œuvres posthumes | Les lunettes de la grand’mère | if len(verse) < 3 and len( .join(verse)) < 80: | Et son nez long
 Paul Verlaine | Œuvres posthumes | LA DÉCORATION ET L’ART INDUSTRIEL | if len(verse) < 3 and len( .join(verse)) < 80: | … le meilleur témoignage
 Paul Verlaine | Œuvres posthumes | Pour imiter François Villon | if len(verse) < 3 and len( .join(verse)) < 80: | Un « lingue » dans son pantalon…
-Paul Verlaine | Œuvres posthumes | On fait de la dentelle à Bruges, | if len(verse) < 3 and len( .join(verse)) < 80: | Mais on fait risette à Paris.
+Paul Verlaine | Œuvres posthumes | On fait de la dentelle à Bruges | if len(verse) < 3 and len( .join(verse)) < 80: | Mais on fait risette à Paris.
 Paul Verlaine | Œuvres posthumes | IX | if len(verse) < 3 and len( .join(verse)) < 80: | C’est sur toi que je me repose
 Paul Verlaine |  | PAUL VERLAINE’S | if fold(title.strip( .)) in (fold(author), fold(author.spl | Dans ce hall trois fois séculaire,
 Paul Verlaine |  | ACTE DE FOI | drama scene | 
@@ -791,11 +791,11 @@ Rainer Maria Rilke | Nathan Sulzberger (Rilke) | Nathan Sulzberger | periodical 
 Rainer Maria Rilke |  | PAPAGEIENPARK | duplicate of an earlier source | PARIS
 Rainer Maria Rilke |  | SAN MARCO | duplicate of an earlier source | VENEDIG
 Rainer Maria Rilke |  | SPANISCHE TÄNZERIN | duplicate of an earlier source | Wie in der Hand ein Schwefelzündholz, weiß,
-Rainer Maria Rilke | Das Stundenbuch | Ich war bei den ältesten Mönchen, den Malern und M | if avg > 75 or len(verse) > 900 or prose_like(verse): | die schrieben ruhig Geschichten und zeichneten Runen des Ruh
-Rainer Maria Rilke | Das Stundenbuch | O Herr, gib jedem seinen eignen Tod, | if len(verse) < 3 and len( .join(verse)) < 80: | das Sterben, das aus jenem Leben geht,
+Rainer Maria Rilke | Das Stundenbuch | Ich war bei den ältesten Mönchen, den Malern und M | if avg > 75 or len(verse) > 900 or prose_like(verse): | Ich war bei den ältesten Mönchen, den Malern und Mythenmelde
 Rainer Maria Rilke |  | DER TRÄUMER | duplicate of an earlier source | I
 Rainer Maria Rilke |  | EINE VON DEN ALTEN | duplicate of an earlier source | PARIS
 Rainer Maria Rilke |  | Von den Mädchen | duplicate of an earlier source | I.
+Rainer Maria Rilke |  | DAS Wetter war grau und grell | duplicate of an earlier source | DAS Wetter war grau und grell;
 Stéphane Mallarmé | La Culture des idées/Stéphane Mallarmé et l’idée de décadence | STÉPHANE MALLARMÉ ET L’IDÉE DE DÉCADENCE | not a page of the author's own works | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en lui-même enfin l’éternité le change | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE III LE GOÛT DE L’INTÉRIEUR | duplicate of an earlier source | La chair est triste, hélas! et j’ai lu tous les livres.
@@ -803,7 +803,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | la clarté déserte de
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À nous qui ciselons les mots comme des coupes | if len(verse) < 3 and len( .join(verse)) < 80: | Moi, sylphe de ce froid plafond.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ô la berceuse, avec la fille et l’innocence | if len(verse) < 3 and len( .join(verse)) < 80: | De vos pieds froids,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | De maint riche, mais chu trophée | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Sous ce marbre lourd qu’elle isole, | if len(verse) < 3 and len( .join(verse)) < 80: | Ne s’allume pas d’autre feu
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Sous ce marbre lourd qu’elle isole | if len(verse) < 3 and len( .join(verse)) < 80: | Ne s’allume pas d’autre feu
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Pour n’avoir pas connu la région où vivre | if len(verse) < 3 and len( .join(verse)) < 80: | Quand du stérile hiver a resplendi l’ennui,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Blonde dont les coiffeurs divins sont les orfèvres | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE VI LES SOURCES DE L’OBSCURITÉ | if len(verse) < 3 and len( .join(verse)) < 80: | Le secret d’ennuyer est celui de tout dire.
@@ -816,13 +816,13 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le transparent glacier
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Un jet d’eau qui montait n’est pas redescendu | if len(verse) < 3 and len( .join(verse)) < 80: | Rien, cette écume, vierge vers
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Prends l’éloquence et tords lui son cou | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Dans l’Orient désert quel devint mon ennui ! | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en lui même enfin l’éternité le change, | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en lui même enfin l’éternité le change | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE PREMIER LES IMAGES | if len(verse) < 3 and len( .join(verse)) < 80: | La Pénultième
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Princesse, nommez-nous berger de vos sourires | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ne murmure point d’eau que ne verse ma flûte | if len(verse) < 3 and len( .join(verse)) < 80: | Au bosquet arrosé d’accords.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Basse de basalte et de laves, | duplicate of an earlier source | Dans la considérable touffe
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Basse de basalte et de laves | duplicate of an earlier source | Dans la considérable touffe
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Rouge comme la peau d’un taureau qu’on écorche | if len(verse) < 3 and len( .join(verse)) < 80: | La ville semble un rêve aux lueurs de ma torche
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une sonore, vaine et monotone ligne, | if len(verse) < 3 and len( .join(verse)) < 80: | Les quatre pieds posés sur un caillou tremblant
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une sonore, vaine et monotone ligne | if len(verse) < 3 and len( .join(verse)) < 80: | Les quatre pieds posés sur un caillou tremblant
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Pégase | if len(verse) < 3 and len( .join(verse)) < 80: | Allonger sur la mer sa grande ombre d’azur.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Prends ta foudre, Louis, et va comme un lion… | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Centaure impétueux tu pris sa chevelure | if len(verse) < 3 and len( .join(verse)) < 80: | Miroir
@@ -835,7 +835,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À des glaciers attent
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La nuit de l’eau dans l’ombre argente la surface | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Imiter le Chinois au cœur limpide et fin | if len(verse) < 3 and len( .join(verse)) < 80: | Des avalanches d’or s’écroulaient dans l’azur,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des avalanches d’or du vieil azur, au jour | if len(verse) < 3 and len( .join(verse)) < 80: | Premier.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des dormeuses parmi leurs seuls bras hasardeux, | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des dormeuses parmi leurs seuls bras hasardeux | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ses purs ongles très haut dédiant leur onyx | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Par son chant reflété jusqu’au | if len(verse) < 3 and len( .join(verse)) < 80: | Sourire du pâle Vasco.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Non, il n’est rien que Nanine n’honore | if not verse: | 
@@ -843,7 +843,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une sonore, vaine et m
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ce ne sera jamais que Ninette et Ninon | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Aboli bibelot d’inanité sonore | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quel feuillage séché dans les cités sans soir | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tison de gloire, sang par écume, or, tempête, | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tison de gloire, sang par écume, or, tempête | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Se traîner le soleil jaune d’un long rayon | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La plupart râla dans les défilés nocturnes | if len(verse) < 3 and len( .join(verse)) < 80: | Quand en face tous leur ont craché leur dédain.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Mais horreur ! des soirs, dans ta sévère fontaine | if not verse: | 
@@ -864,7 +864,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Il neigeait. Les bless
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des séraphins en pleurs | if len(verse) < 3 and len( .join(verse)) < 80: | Rêvant, l’archet aux doigts, dans le calme de fleurs
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une gloire pour qui jadis j’ai fui l’enfance | if len(verse) < 3 and len( .join(verse)) < 80: | Adorable des bois de roses sous l’azur
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | En vain ! l’Azur triomphe et je l’entends qui chan | if len(verse) < 3 and len( .join(verse)) < 80: | Dans les cloches.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le blond torrent de mes cheveux immaculés, | if len(verse) < 3 and len( .join(verse)) < 80: | Quand il baigne mon corps solitaire le glace
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le blond torrent de mes cheveux immaculés | if len(verse) < 3 and len( .join(verse)) < 80: | Quand il baigne mon corps solitaire le glace
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des calices | if len(verse) < 3 and len( .join(verse)) < 80: | De mes robes, arôme aux farouches délices
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Pour, le soir, retirée en ma couche, reptile | if len(verse) < 3 and len( .join(verse)) < 80: | Inviolé.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Vous mentez, ô fleur nue | if len(verse) < 3 and len( .join(verse)) < 80: | De mes lèvres
@@ -876,14 +876,14 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une ligne d’azur min
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Un Satyre habitait l’Olympe, retiré | if len(verse) < 3 and len( .join(verse)) < 80: | Dans le grand bois sauvage au pied du mont sacré.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand jusqu’aux profondeurs les plus mornes, j’écl | if len(verse) < 3 and len( .join(verse)) < 80: | L’immense tremblement de l’horizon confus,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | L’azur | if len(verse) < 3 and len( .join(verse)) < 80: | Séraphique sourit dans les vitres profondes
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Si clair, | if len(verse) < 3 and len( .join(verse)) < 80: | Leur incarnat léger, qu’il voltige dans l’air
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Si clair | if len(verse) < 3 and len( .join(verse)) < 80: | Leur incarnat léger, qu’il voltige dans l’air
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Mais proche la croisée au nord vacante, un or | if len(verse) < 3 and len( .join(verse)) < 80: | Agonise.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des pâles lys qui sont en moi, tandis qu’épris | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À me peigner nonchalamment dans un miroir | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Dans les clartés et les frissons, ô pierreries | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Toujours avec l’espoir de rencontrer la mer, | duplicate of an earlier source | Ils voyageaient sans pain, sans bâtons et sans urnes,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le sel pareil des pleurs ronge leur douce joue, | duplicate of an earlier source | Ils mangent de la cendre avec le même amour,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Grâce à lui, si l’un souffle à son buccin bizarre, | duplicate of an earlier source | Des enfants nous tordront en un rire obstiné,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Toujours avec l’espoir de rencontrer la mer | duplicate of an earlier source | Ils voyageaient sans pain, sans bâtons et sans urnes,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le sel pareil des pleurs ronge leur douce joue | duplicate of an earlier source | Ils mangent de la cendre avec le même amour,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Grâce à lui, si l’un souffle à son buccin bizarre | duplicate of an earlier source | Des enfants nous tordront en un rire obstiné,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand on est jeune on a des matins triomphants | if len(verse) < 3 and len( .join(verse)) < 80: | Le jour sort de la nuit comme d’une victoire.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Prends garde à Marchangy : la prose poétique… | if len(verse) < 3 and len( .join(verse)) < 80: | … Tu te crois Ariel et tu n’es que Vestris.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE VII LE STYLE | duplicate of an earlier source | Calme bloc ici-bas chu d’un désastre obscur.
@@ -898,11 +898,11 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | (meurtries | if len(ve
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Couple, adieu ; je vais voir l’ombre que tu devins | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Lys ! et l’un de vous tous par l’ingénuité | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Sans que nous en devisions | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | De grandes fleurs avec la balsamique Mort, | if len(verse) < 3 and len( .join(verse)) < 80: | Pour le poète las que la vie étiole.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | D’un lucide contour, lacune, | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Gloire du long désir, Idées, | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | De grandes fleurs avec la balsamique Mort | if len(verse) < 3 and len( .join(verse)) < 80: | Pour le poète las que la vie étiole.
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | D’un lucide contour, lacune | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Gloire du long désir, Idées | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je mets mon exotique soin | if len(verse) < 3 and len( .join(verse)) < 80: | Droit et pur, sous un flot antique de lumière.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Comme pleure la rive, | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Comme pleure la rive | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Par le flot même qui s’écarte | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le transparent glacier des vols qui n’ont pas fui | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le transparent glacier des vols qui n’ont pas fui | if not verse: | 
@@ -913,7 +913,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en lui-même 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE II L’INTELLIGENCE DE LA RARETÉ | duplicate of an earlier source | Ô mon Dieu, donnez-moi la force nécessaire
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le printemps maladif a chassé tristement | duplicate of an earlier source | L’hiver, saison de l’art serein, l’hiver lucide,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je demande à ton lit le lourd sommeil sans songes | duplicate of an earlier source | Planant sous des rideaux inconnus du remords,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Donne, ô matière, | duplicate of an earlier source | L’oubli de l’Idéal cruel et du péché,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Donne, ô matière | duplicate of an earlier source | L’oubli de l’Idéal cruel et du péché,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et pour qui, dévorée | duplicate of an earlier source | D’angoisses, gardez-vous la splendeur ignorée
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Triste fleur qui croît seule et n’a pas d’autre ém | duplicate of an earlier source | Que son ombre dans l’eau vue avec atonie !
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE III LE GOÛT DE L’INTÉRIEUR | duplicate of an earlier source | La chair est triste, hélas! et j’ai lu tous les livres.
@@ -921,7 +921,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | la clarté déserte de
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À nous qui ciselons les mots comme des coupes | if len(verse) < 3 and len( .join(verse)) < 80: | Moi, sylphe de ce froid plafond.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ô la berceuse, avec la fille et l’innocence | if len(verse) < 3 and len( .join(verse)) < 80: | De vos pieds froids,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | De maint riche, mais chu trophée | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Sous ce marbre lourd qu’elle isole, | if len(verse) < 3 and len( .join(verse)) < 80: | Ne s’allume pas d’autre feu
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Sous ce marbre lourd qu’elle isole | if len(verse) < 3 and len( .join(verse)) < 80: | Ne s’allume pas d’autre feu
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quelle soie aux baumes de temps | duplicate of an earlier source | Dans la considérable touffe,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | D’enfoncer le cristal pour le monstre insulté | duplicate of an earlier source | Et de m’enfuir avec mes deux ailes sans plume
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Pour n’avoir pas connu la région où vivre | if len(verse) < 3 and len( .join(verse)) < 80: | Quand du stérile hiver a resplendi l’ennui,
@@ -929,7 +929,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE IV LE POÈTE 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE V LA PASSION DE L’ARTIFICIEL | duplicate of an earlier source | Mon œil trouant les joncs dardait chaque encolure
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Blonde dont les coiffeurs divins sont les orfèvres | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je veux que mes cheveux qui ne sont pas des fleurs | duplicate of an earlier source | À répandre l’oubli des humaines douleurs,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et je chéris, ô bête implacable et cruelle, | duplicate of an earlier source | Jusqu’à cette froideur par où tu m’es plus belle.
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et je chéris, ô bête implacable et cruelle | duplicate of an earlier source | Jusqu’à cette froideur par où tu m’es plus belle.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE VI LES SOURCES DE L’OBSCURITÉ | if len(verse) < 3 and len( .join(verse)) < 80: | Le secret d’ennuyer est celui de tout dire.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ne suit point un auteur qu’il faut toujours cherch | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | On cherche ce qu’il dit après qu’il a parlé | if not verse: | 
@@ -949,12 +949,12 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ce siècle est grand e
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE XI LA VIE IDÉALISTE | duplicate of an earlier source | Je sais que la douleur est la noblesse unique
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | L’espace, à soi pareil, qu’il s’accroisse ou se ni | duplicate of an earlier source | Éprouve, avec l’ennui des feux vils pour témoins,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ainsi quand des raisins j’ai sucé la clarté | duplicate of an earlier source | Pour bannir un regret par ma feinte écarté,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tu sais, ma passion, que pourpre et déjà mûre, | duplicate of an earlier source | Chaque grenade éclate et d’abeilles murmure,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tu sais, ma passion, que pourpre et déjà mûre | duplicate of an earlier source | Chaque grenade éclate et d’abeilles murmure,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le transparent glacier des vols qui n’ont pas fui | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et ce divin laurier des âmes exilées, | duplicate of an earlier source | Vermeil comme le pur orteil du séraphin,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et ce divin laurier des âmes exilées | duplicate of an earlier source | Vermeil comme le pur orteil du séraphin,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE XII LES PUISSANCES DE SUGGESTION | duplicate of an earlier source | Ô rêveuse, pour que je plonge
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Un jet d’eau qui montait n’est pas redescendu | if len(verse) < 3 and len( .join(verse)) < 80: | Rien, cette écume, vierge vers
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Solitude, récif, étoile, | duplicate of an earlier source | À n’importe ce qui valut
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Solitude, récif, étoile | duplicate of an earlier source | À n’importe ce qui valut
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Aimez donc la raison, que toujours vos écrits | duplicate of an earlier source | Empruntent d’elle seule et leur lustre et leur prix...
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Prends l’éloquence et tords lui son cou | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Indomptablement a dû | duplicate of an earlier source | Comme mon espoir s’y lance
@@ -966,20 +966,20 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en lui-même 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE XVI LA FIGURE DE LA MORT | duplicate of an earlier source | Le rite est pour les mains d’éteindre le flambeau
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À ne surprendre que naïvement d’accord | duplicate of an earlier source | La lèvre sans y boire ou tarir son haleine
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE XVII LA RECHERCHE DE L’ABSOLU | duplicate of an earlier source | Gloire du long désir, Idées ;
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils tâchent de saisir quelque chose de nu, | duplicate of an earlier source | Mais chez qui du rêve se dore
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils tâchent de saisir quelque chose de nu | duplicate of an earlier source | Mais chez qui du rêve se dore
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE XVIII L’EXISTENCE DU POÈTE | duplicate of an earlier source | Apollon à portes ouvertes…
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en lui même enfin l’éternité le change, | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en lui même enfin l’éternité le change | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE PREMIER LES IMAGES | if len(verse) < 3 and len( .join(verse)) < 80: | La Pénultième
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Est morte | duplicate of an earlier source | Si clair
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Princesse, nommez-nous berger de vos sourires | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Un trésor présomptueux de tête | duplicate of an earlier source | Verse son caressé nonchaloir sans flambeau ;
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | … L’Azur triomphe et je l’entends qui chante | duplicate of an earlier source | Dans les cloches Mon âme, il se fait voix pour plus
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ne murmure point d’eau que ne verse ma flûte | if len(verse) < 3 and len( .join(verse)) < 80: | Au bosquet arrosé d’accords.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Basse de basalte et de laves, | duplicate of an earlier source | Dans la considérable touffe
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Basse de basalte et de laves | duplicate of an earlier source | Dans la considérable touffe
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Rouge comme la peau d’un taureau qu’on écorche | if len(verse) < 3 and len( .join(verse)) < 80: | La ville semble un rêve aux lueurs de ma torche
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Blanc comme Églé qui dort auprès d’un ami sien, | duplicate of an earlier source | Surgi de la croupe et du bond
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Blanc comme Églé qui dort auprès d’un ami sien | duplicate of an earlier source | Surgi de la croupe et du bond
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une dentelle s’abolit | duplicate of an earlier source | Dans le doute du Jeu suprême
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une sonore, vaine et monotone ligne, | if len(verse) < 3 and len( .join(verse)) < 80: | Les quatre pieds posés sur un caillou tremblant
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une sonore, vaine et monotone ligne | if len(verse) < 3 and len( .join(verse)) < 80: | Les quatre pieds posés sur un caillou tremblant
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Pégase | if len(verse) < 3 and len( .join(verse)) < 80: | Allonger sur la mer sa grande ombre d’azur.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La chevelure vol d’une flamme à l’extrême | duplicate of an earlier source | Occident de désirs pour la tout déployer
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE II LES MÉTAPHORES | duplicate of an earlier source | Jeté comme la graine au gré de l’air qui vole,
@@ -999,18 +999,18 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Oh sache l’esprit de
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À des glaciers attentatoire | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Car le mot, qu’on le sache, est un être vivant | duplicate of an earlier source | Salut,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Les cerfs s’en sont allés, la flèche emmi les corn | duplicate of an earlier source | Aux durs accords des cors les cerfs s’en sont allés.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en Lui-même enfin l’éternité le change, | duplicate of an earlier source | Le Poète suscite avec un glaive nu
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tel qu’en Lui-même enfin l’éternité le change | duplicate of an earlier source | Le Poète suscite avec un glaive nu
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La nuit de l’eau dans l’ombre argente la surface | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Imiter le Chinois au cœur limpide et fin | if len(verse) < 3 and len( .join(verse)) < 80: | Des avalanches d’or s’écroulaient dans l’azur,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des avalanches d’or du vieil azur, au jour | if len(verse) < 3 and len( .join(verse)) < 80: | Premier.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Avec le doigt fané presseras-tu le sein | duplicate of an earlier source | Par qui coule en blancheur sibylline la femme,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des dormeuses parmi leurs seuls bras hasardeux, | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Figurent un souhait de tes sens fabuleux, | duplicate of an earlier source | S’il ne fait ton princier amant
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des dormeuses parmi leurs seuls bras hasardeux | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Figurent un souhait de tes sens fabuleux | duplicate of an earlier source | S’il ne fait ton princier amant
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE V LE VERS | duplicate of an earlier source | Le soleil, sur le sable, ô lutteuse endormie,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ses purs ongles très haut dédiant leur onyx | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Par son chant reflété jusqu’au | if len(verse) < 3 and len( .join(verse)) < 80: | Sourire du pâle Vasco.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À toutes jambes, Facteur, chez l’ | duplicate of an earlier source | Éditeur de la décadence,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Clermont-Ferrand du Puy-de-Dôme, | duplicate of an earlier source | Matin, discrètement mets-l’y,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Clermont-Ferrand du Puy-de-Dôme | duplicate of an earlier source | Matin, discrètement mets-l’y,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le sceptre des rivages roses | duplicate of an earlier source | Stagnant sur les soirs d’or, ce l’est,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je brochais des ballades, l’une | duplicate of an earlier source | À la lune,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je crois bien que deux bouches n’ont | duplicate of an earlier source | Bu ni son amant ni sa mère,
@@ -1020,7 +1020,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ce ne sera jamais que 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Aboli bibelot d’inanité sonore | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quel feuillage séché dans les cités sans soir | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | N’a fait de chez Sercy qu’un saut chez l’épicier | duplicate of an earlier source | Le visible et serein souffle artificiel.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tison de gloire, sang par écume, or, tempête, | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tison de gloire, sang par écume, or, tempête | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Soupirs de sang, or meurtrier, pâmoison, fête ! | duplicate of an earlier source | Que se dévêt pli selon pli la pierre veuve
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Se traîner le soleil jaune d’un long rayon | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des calices | duplicate of an earlier source | De mes robes, arôme aux farouches délices,
@@ -1033,7 +1033,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Cet immatériel deuil 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La plupart ont râlé dans des ravins nocturnes | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand chacun a sur eux craché tous ses dédains | duplicate of an earlier source | et le seul vent
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Considération ! considération ! | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À l’heure où ce bois d’or et de cendres se teinte, | duplicate of an earlier source | Fais sculpter sur ton arc, Imperator illustre,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À l’heure où ce bois d’or et de cendres se teinte | duplicate of an earlier source | Fais sculpter sur ton arc, Imperator illustre,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Les poils blancs et les os de la maigre figure | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Non loin de trois grands cils d’émeraude, roseaux | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Nuit blanche de glaçons et de neige cruelle | if not verse: | 
@@ -1049,7 +1049,7 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des séraphins en pleu
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Une gloire pour qui jadis j’ai fui l’enfance | if len(verse) < 3 and len( .join(verse)) < 80: | Adorable des bois de roses sous l’azur
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je veux délaisser l’art vorace d’un pays | duplicate of an earlier source | Cruel.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | En vain ! l’Azur triomphe et je l’entends qui chan | if len(verse) < 3 and len( .join(verse)) < 80: | Dans les cloches.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le blond torrent de mes cheveux immaculés, | if len(verse) < 3 and len( .join(verse)) < 80: | Quand il baigne mon corps solitaire le glace
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le blond torrent de mes cheveux immaculés | if len(verse) < 3 and len( .join(verse)) < 80: | Quand il baigne mon corps solitaire le glace
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des calices | if len(verse) < 3 and len( .join(verse)) < 80: | De mes robes, arôme aux farouches délices
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Pour, le soir, retirée en ma couche, reptile | if len(verse) < 3 and len( .join(verse)) < 80: | Inviolé.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Vous mentez, ô fleur nue | if len(verse) < 3 and len( .join(verse)) < 80: | De mes lèvres
@@ -1063,51 +1063,51 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Un Satyre habitait l�
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand jusqu’aux profondeurs les plus mornes, j’écl | if len(verse) < 3 and len( .join(verse)) < 80: | L’immense tremblement de l’horizon confus,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Se traînent va, moins pour chauffer sa pourriture | duplicate of an earlier source | Que pour voir du soleil sur les pierres, coller
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | L’azur | if len(verse) < 3 and len( .join(verse)) < 80: | Séraphique sourit dans les vitres profondes
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Si clair, | if len(verse) < 3 and len( .join(verse)) < 80: | Leur incarnat léger, qu’il voltige dans l’air
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Si clair | if len(verse) < 3 and len( .join(verse)) < 80: | Leur incarnat léger, qu’il voltige dans l’air
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Mais proche la croisée au nord vacante, un or | if len(verse) < 3 and len( .join(verse)) < 80: | Agonise.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Qui cherche, parcourant le solitaire bond | duplicate of an earlier source | Tantôt extérieur de notre vagabond
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Serein, je vais choisir un jeune paysage | duplicate of an earlier source | Que je peindrais encore sur les tasses, distrait.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des pâles lys qui sont en moi, tandis qu’épris | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | À me peigner nonchalamment dans un miroir | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Dans les clartés et les frissons, ô pierreries | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je m’arrête, rêvant aux exils, et j’effeuille, | duplicate of an earlier source | Comme près d’un bassin dont le jet d’eau m’accueille,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je m’arrête, rêvant aux exils, et j’effeuille | duplicate of an earlier source | Comme près d’un bassin dont le jet d’eau m’accueille,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Au-dessus du bétail ahuri des humains | duplicate of an earlier source | Bondissaient en clartés les sauvages crinières
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Un vent mêlé de cendre effarait leurs bannières | duplicate of an earlier source | Où passe le divin gonflement de la mer
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Un noir vent sur leur marche éployé pour bannières | duplicate of an earlier source | La flagellait de froid tel jusque dans la chair
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La tête dans l’orage ils défiaient l’Enfer | duplicate of an earlier source | Ils voyageaient sans pain, sans bâtons et sans urnes,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Toujours avec l’espoir de rencontrer la mer, | duplicate of an earlier source | Ils voyageaient sans pain, sans bâtons et sans urnes,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La plupart ont râlé dans des ravins nocturnes, | duplicate of an earlier source | S’enivrant du plaisir de voir couler son sang.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La plupart râla dans les défilés nocturnes, | duplicate of an earlier source | S’enivrant du bonheur de voir couler son sang,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Toujours avec l’espoir de rencontrer la mer | duplicate of an earlier source | Ils voyageaient sans pain, sans bâtons et sans urnes,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La plupart ont râlé dans des ravins nocturnes | duplicate of an earlier source | S’enivrant du plaisir de voir couler son sang.
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | La plupart râla dans les défilés nocturnes | duplicate of an earlier source | S’enivrant du bonheur de voir couler son sang,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Leur défaite c’est par un ange très puissant | duplicate of an earlier source | Debout à l’horizon dans le nu de son glaive :
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils tettent la douleur comme ils tétaient le rêve | duplicate of an earlier source | Et quand ils vont rythmant leurs pleurs voluptueux,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils tettent la douleur comme ils tétaient le rêve, | duplicate of an earlier source | Et quand ils vont rythmant des pleurs voluptueux
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils tettent la douleur comme ils tétaient le rêve | duplicate of an earlier source | Et quand ils vont rythmant des pleurs voluptueux
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ceux-là sont consolés étant majestueux | duplicate of an earlier source | Mais ils ont sous les pieds des frères qu’on bafoue,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ceux-là sont consolés, sûrs et majestueux ; | duplicate of an earlier source | Mais traînent à leurs pas cent frères qu’on bafoue,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des pleurs aussi salés rongent leur pâle joue, | duplicate of an earlier source | Ils mangent de la cendre avec le même amour ;
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le sel pareil des pleurs ronge leur douce joue, | duplicate of an earlier source | Ils mangent de la cendre avec le même amour,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ceux-là sont consolés, sûrs et majestueux  | duplicate of an earlier source | Mais traînent à leurs pas cent frères qu’on bafoue,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des pleurs aussi salés rongent leur pâle joue | duplicate of an earlier source | Ils mangent de la cendre avec le même amour ;
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le sel pareil des pleurs ronge leur douce joue | duplicate of an earlier source | Ils mangent de la cendre avec le même amour,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils pouvaient exciter aussi comme un tambour | duplicate of an earlier source | La servile pitié de races à voix ternes,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Non. Vieux et fréquentant des déserts sans citerne | duplicate of an earlier source | Ils marchent sous le fouet d’un squelette rageur,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Non, vils et fréquentant les déserts sans citerne, | duplicate of an earlier source | Ils courent sous le fouet d’un monarque rageur,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Non, vils et fréquentant les déserts sans citerne | duplicate of an earlier source | Ils courent sous le fouet d’un monarque rageur,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | S’ils vont, il grimpe en croupe et se fait voyageu | duplicate of an earlier source | Puis, le torrent franchi, les plonge en une mare,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Amants, il saute en croupe à trois, le partageur ! | duplicate of an earlier source | Puis le torrent franchi, vous plonge en une mare
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Grâce à lui, si l’un chante en son buccin bizarre, | duplicate of an earlier source | Des enfants nous tordront en un rire obstiné,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Grâce à lui, si l’un souffle à son buccin bizarre, | duplicate of an earlier source | Des enfants nous tordront en un rire obstiné,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Grâce à lui, si l’un chante en son buccin bizarre | duplicate of an earlier source | Des enfants nous tordront en un rire obstiné,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Grâce à lui, si l’un souffle à son buccin bizarre | duplicate of an earlier source | Des enfants nous tordront en un rire obstiné,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Grâce à lui, s’ils s’en vont tenter un sein fané | duplicate of an earlier source | Avec des fleurs par qui l’impureté s’allume,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et ce squelette nain coiffé d’un feutre à plume | duplicate of an earlier source | Et botté, dont l’aisselle a pour poils de longs vers,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et ce squelette nain coiffé d’un feutre à plume | duplicate of an earlier source | Et botté, dont l’aisselle a pour poils vrais des vers,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et si rossés, ils ont provoqué le pervers, | duplicate of an earlier source | Leur rapière en grinçant suit le rayon de lune
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Vexés ne vont-ils pas provoquer le pervers, | duplicate of an earlier source | Leur rapière grinçant suit le rayon de lune
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Malheureux sans l’orgueil d’une austère infortune, | duplicate of an earlier source | Dédaigneux de venger leurs os de coups de bec
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et si rossés, ils ont provoqué le pervers | duplicate of an earlier source | Leur rapière en grinçant suit le rayon de lune
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Vexés ne vont-ils pas provoquer le pervers | duplicate of an earlier source | Leur rapière grinçant suit le rayon de lune
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Malheureux sans l’orgueil d’une austère infortune | duplicate of an earlier source | Dédaigneux de venger leurs os de coups de bec
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Désolés sans l’orgueil qui sacre l’infortune | duplicate of an earlier source | Et tristes de venger leurs os de coups de bec,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils sont l’amusement des râcleurs de rebec, | duplicate of an earlier source | Des femmes, des enfants et de la vieille engeance
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils sont l’amusement des râcleurs de rebec, | duplicate of an earlier source | Des marmots, des putains et de la vieille engeance
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Les poètes bons pour l’aumône ou la vengeance, | duplicate of an earlier source | Ne connaissant le mal de ces dieux effacés
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils sont l’amusement des râcleurs de rebec | duplicate of an earlier source | Des femmes, des enfants et de la vieille engeance
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ils sont l’amusement des râcleurs de rebec | duplicate of an earlier source | Des marmots, des putains et de la vieille engeance
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Les poètes bons pour l’aumône ou la vengeance | duplicate of an earlier source | Ne connaissant le mal de ces dieux effacés
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | « Ils peuvent sans quêter quelques soupirs gueusés | duplicate of an earlier source | Comme un buffle se cabre aspirant la tempête,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | « Ils peuvent fuir ayant de chaque exploit assez, | duplicate of an earlier source | « Comme un vierge cheval écume de tempête
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | « Ils peuvent fuir ayant de chaque exploit assez | duplicate of an earlier source | « Comme un vierge cheval écume de tempête
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | « Nous soûlerons d’encens les Forts qui tiennent t | duplicate of an earlier source | Aux fauves séraphins du mal ! Ces baladins
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | « Nous soûlerons d’encens le vainqueur dans la fêt | duplicate of an earlier source | « Mais eux, pourquoi n’endosser pas, ces baladins,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand chacun a sur eux craché tous ses dédains, | duplicate of an earlier source | Nus, ensoiffés de grand et priant le tonnerre,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand en face tous leur ont craché les dédains, | duplicate of an earlier source | Nuls et la barbe à mots bas priant le tonnerre,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand chacun a sur eux craché tous ses dédains | duplicate of an earlier source | Nus, ensoiffés de grand et priant le tonnerre,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand en face tous leur ont craché les dédains | duplicate of an earlier source | Nuls et la barbe à mots bas priant le tonnerre,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Victorieusement fui le suicide beau | duplicate of an earlier source | Tison de gloire, sang par écume, or, tempête !
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand on est jeune on a des matins triomphants | if len(verse) < 3 and len( .join(verse)) < 80: | Le jour sort de la nuit comme d’une victoire.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Voici des fruits, des fleurs, des feuilles et des  | duplicate of an earlier source | Et puis voici mon cœur qui ne bat que pour vous.
@@ -1115,15 +1115,15 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Prends garde à Marcha
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | VI | duplicate of an earlier source | Des avalanches d’or du vieil azur, au jour
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Comme mourir pourpre la roue | duplicate of an earlier source | Du seul vespéral de mes chars.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | L’hyacinthe, le myrte à l’adorable éclair | duplicate of an earlier source | Et, pareille à la chair de la femme, la rose
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ô Mère, qui créas en ton sein juste et fort, | duplicate of an earlier source | Calices balançant la future fiole,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ô Mère, qui créas en ton sein juste et fort | duplicate of an earlier source | Calices balançant la future fiole,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Et l’opium puissant brise la pharmacie | duplicate of an earlier source | Enfouissez le moi plutôt dans une armoire.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Toujours à respirer si nous en périssons, | duplicate of an earlier source | Rien, cette écume, vierge vers
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Toujours à respirer si nous en périssons | duplicate of an earlier source | Rien, cette écume, vierge vers
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE VII LE STYLE | duplicate of an earlier source | Calme bloc ici-bas chu d’un désastre obscur.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Mais chez qui du rêve se dore | duplicate of an earlier source | Tristement dort une mandore
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Dût le ciel égaler le supplice à l’offense ! | if len(verse) < 3 and len( .join(verse)) < 80: | Nous immémoriaux quelques uns si contents
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Accomplit par son chef fulgurante l’exploit | if len(verse) < 3 and len( .join(verse)) < 80: | Une ivresse belle m’engage…
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Que se dévêt, pli selon pli, la pierre veuve | duplicate of an earlier source | Le noir roc courroucé que la bise le roule
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Rien, ni les vieux jardins reflétés par les yeux, | duplicate of an earlier source | Ne retiendra ce cœur qui dans la mer se trempe,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Rien, ni les vieux jardins reflétés par les yeux | duplicate of an earlier source | Ne retiendra ce cœur qui dans la mer se trempe,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Par quel attrait | duplicate of an earlier source | Menée et quel matin oublié des prophètes
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Quand solennellement cette cité m’apprit | duplicate of an earlier source | Lesquels entre ses fils un autre vol désigne
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE IX LA MUSIQUE | if len(verse) < 3 and len( .join(verse)) < 80: | Ne murmure point d’eau que ne verse ma flûte.
@@ -1133,23 +1133,23 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE XI LE THÉATR
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE PREMIER HERODIADE | duplicate of an earlier source | Je veux que mes cheveux qui ne sont pas des fleurs
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE II L’APRÈS-MIDI D’UN FAUNE | duplicate of an earlier source | Le visible et serein souffle artificiel
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | atteste une morsure | if len(verse) < 3 and len( .join(verse)) < 80: | Mystérieuse, due à quelque auguste dent,
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le jonc vaste et jumeau dont sous l’azur on joue ; | duplicate of an earlier source | Qui, détournant à soi le trouble de la joue,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le jonc vaste et jumeau dont sous l’azur on joue  | duplicate of an earlier source | Qui, détournant à soi le trouble de la joue,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | chaque encolure | if len(verse) < 3 and len( .join(verse)) < 80: | Immortelle, qui noie en l’onde sa brûlure.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | (meurtries | if len(verse) < 3 and len( .join(verse)) < 80: | De la langueur goûtée à ce mal d’être deux)
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Des pieds de l’inhumaine au cœur de la timide | duplicate of an earlier source | Par un doigt simple, afin que sa candeur de plume
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tu sais, ma passion, que pourpre et déjà mûre, | duplicate of an earlier source | Chaque grenade éclate et d’abeilles murmure,
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Tu sais, ma passion, que pourpre et déjà mûre | duplicate of an earlier source | Chaque grenade éclate et d’abeilles murmure,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Couple, adieu ; je vais voir l’ombre que tu devins | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ces nymphes je les veux perpétuer, | duplicate of an earlier source | Mon doute, amas de nuit ancienne, s’achève
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Ces nymphes je les veux perpétuer | duplicate of an earlier source | Mon doute, amas de nuit ancienne, s’achève
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Lys ! et l’un de vous tous par l’ingénuité | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE III LA PROSE | duplicate of an earlier source | PROSE
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Sans que nous en devisions | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le pur vase d’aucun breuvage | duplicate of an earlier source | Le splendide génie éternel n’a pas d’ombre.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | De grandes fleurs avec la balsamique Mort, | if len(verse) < 3 and len( .join(verse)) < 80: | Pour le poète las que la vie étiole.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | D’un lucide contour, lacune, | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Gloire du long désir, Idées, | if not verse: | 
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | le devoir, | duplicate of an earlier source | Idéal que nous font les jardins de cet astre.
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | De grandes fleurs avec la balsamique Mort | if len(verse) < 3 and len( .join(verse)) < 80: | Pour le poète las que la vie étiole.
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | D’un lucide contour, lacune | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Gloire du long désir, Idées | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | le devoir | duplicate of an earlier source | Idéal que nous font les jardins de cet astre.
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Je mets mon exotique soin | if len(verse) < 3 and len( .join(verse)) < 80: | Droit et pur, sous un flot antique de lumière.
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Comme pleure la rive, | if not verse: | 
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Comme pleure la rive | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Par le flot même qui s’écarte | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Que ce pays n’exista pas | duplicate of an earlier source | À ne tendre royal que mon absent tombeau,
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | prouve, hélas ! que bien seul je m’offrais | duplicate of an earlier source | Pour triomphe la faute idéale de roses,
@@ -1160,11 +1160,11 @@ Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | CHAPITRE II LA PLACE D
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le transparent glacier des vols qui n’ont pas fui | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Qu’un éclate de chair humain et parfumant ! | if not verse: | 
 Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le pur vase d’aucun breuvage | if len(verse) < 3 and len( .join(verse)) < 80: | Qu’un éclate de chair humain et parfumant !
-Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le pied sur quelque guivre où notre amour tisonne, | duplicate of an earlier source | Je pense plus longtemps peut-être éperdument
+Stéphane Mallarmé | La Poésie de Stéphane Mallarmé | Le pied sur quelque guivre où notre amour tisonne | duplicate of an earlier source | Je pense plus longtemps peut-être éperdument
 Stéphane Mallarmé | Le Livre des masques/Stéphane Mallarmé | STÉPHANE MALLARMÉ | not a page of the author's own works | 
 Stéphane Mallarmé | Les Contemporains | STÉPHANE MALLARMÉ | if fold(title.strip( .)) in (fold(author), fold(author.spl | Tel qu’en Lui-même enfin l’éternité le change
 Stéphane Mallarmé | Nos maîtres | M. STÉPHANE MALLARMÉ | if fold(title.strip( .)) in (fold(author), fold(author.spl | Au-dessus du bétail écœurant des humains,
-Stéphane Mallarmé | Nos maîtres | La lune sattristait : des séraphins en pleurs, | duplicate of an earlier source | Rêvant, l’archet aux doigts, dans le calme des fleurs
+Stéphane Mallarmé | Nos maîtres | La lune sattristait : des séraphins en pleurs | duplicate of an earlier source | Rêvant, l’archet aux doigts, dans le calme des fleurs
 Stéphane Mallarmé | Nos maîtres | Trompettes tout haut d’or pâmé sur les vélins | if not verse: | 
 Stéphane Mallarmé | Nos maîtres | LE FLORILÈGE DE M. MALLARMÉ | if len(verse) < 3 and len( .join(verse)) < 80: | Aboli bibelot d’inanité sonore,
 Stéphane Mallarmé | Pointes sèches | SUR UN SONNET DE M. STÉPHANE MALLARMÉ | if fold(title.strip( .)) in (fold(author), fold(author.spl | Le silence déjà funèbre d’une moire…
@@ -1241,7 +1241,7 @@ Theodor Fontane | Der Tag von Hemmingstedt | Der Tag von Hemmingstedt | written 
 Theodor Fontane | Der Tod des letzten Grafen von Ruppin | Der Tod des letzten Grafen von Ruppin | written by someone else | 
 Theodor Fontane |  | Der Tower-Brand | duplicate of an earlier source | Wenn’s im Tower Nacht geworden, wenn die Höfe leer und stumm
 Theodor Fontane |  | Treu-Lischen | duplicate of an earlier source | „Mein Lischen, stell das Weinen ein,
-Theodor Fontane |  | „Nicht mal seiner eignen Frau, | if len(verse) < 3 and len( .join(verse)) < 80: | Kätzchen weiß es ganz genau.
+Theodor Fontane |  | „Nicht mal seiner eignen Frau | if len(verse) < 3 and len( .join(verse)) < 80: | Kätzchen weiß es ganz genau.
 Theodor Fontane |  | Unterwegs und wieder daheim | duplicate of an earlier source | 1.
 Theodor Fontane |  | Wahl | if len(verse) < 3 and len( .join(verse)) < 80: | Du hast die Wahl nur zwischen zwein:
 Theodor Fontane |  | Der Wenersee | duplicate of an earlier source | Mit dem Meergott kämpften heißer die Giganten einst denn je;
@@ -2330,3 +2330,424 @@ William Wordsworth | Littell's Living Age/Volume 144/Issue 1865/Surprised by Joy
 William Wordsworth |  | Old Man Travelling | duplicate of an earlier source | The little hedge-row birds,
 William Wordsworth | The Lives of the Poets-Laureate | William Wordsworth | if fold(title.strip( .)) in (fold(author), fold(author.spl | "The moon hung naked in a firmament
 William Wordsworth |  | The White Doe of Rylstone: Or, the Fate of the Nor | if avg > 75 or len(verse) > 900 or prose_like(verse): | The Harp in lowliness obeyed:
+John Donne | The Poems of John Donne (1912), vol. I | Psalme 137 | editorial note: not by the author | Probably by Francis Davison. I. By Euphrates flowry side We 
+John Donne | The Poems of John Donne (1912), vol. I | On the blessed Virgin Mary | editorial note: not by the author | Probably by Henry Constable. In that, ô Queene of Queenes, t
+John Donne | The Poems of John Donne (1912), vol. I | Absence | editorial note: not by the author | That time and absence proves Rather helps than hurts to love
+John Donne | The Poems of John Donne (1912), vol. I | Song | editorial note: not by the author | Probably by the Earl of Pembroke. Soules joy, now I am gone,
+John Donne | The Poems of John Donne (1912), vol. I | Break of Daye | editorial note: not by the author | Stanza prefixed to Donne's Poem (p. 23) in Stowe MS. 961 and
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 18 | formula missing from the source | Wir denken uns ferner, daß sich bei jeder Uhr ein mit ihr be
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 19 | formula missing from the source | wobei rAB die Länge des bewegten Stabes — im ruhenden System
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 25 | technical: formulas | Setzen wir x′=x−vt, so ist klar, daß einem im System k  ruhe
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 26 | formula missing from the source | Mit Hilfe dieses Resultates ist es leicht, die Größen ξ,η,ζ 
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 27 | formula missing from the source | und φ eine vorläufig unbekannte Funktion von v ist. Macht ma
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 29 | technical: formulas | Zur Zeit t=τ=0 werde von dem zu dieser Zeit gemeinsamen Koor
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 30 | technical: formulas | Wir führen zu diesem Zwecke noch ein drittes Koordinatensyst
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 31 | technical: formulas | Da die Beziehungen zwischen x′,y′,z′und x,y,z  die Zeit t ni
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 32 | technical: formulas | Wir fragen nun nach der Bedeutung von φ(v). Wir fassen das S
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 34 | technical: formulas | Wir betrachten eine starre Kugel vom Radius R, welche relati
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 39 | technical: formulas | Aus dieser Gleichung folgt, daß aus der Zusammensetzung zwei
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 40 | technical: formulas | Wir hätten die Formel für U für den Fall, daß v  und w gleic
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 42 | technical: formulas | Das Relativitätsprinzip fordert nun, daß die Maxwell-Hertzsc
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 51 | technical: formulas | Aus der Gleichung für ω′ folgt: Ist ein Beobachter relativ z
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 53 | technical: formulas | Da A2/8π gleich der Lichtenergie pro Volumeneinheit ist, so 
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 54 | technical: formulas | keine Energie hindurch; wir können daher sagen, daß diese Fl
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 56 | technical: formulas | Die auf die Flächeneinheit des Spiegels pro Zeiteinheit auft
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 61 | formula missing from the source | Aus der oben gemachten Voraussetzung in Verbindung mit dem R
+Albert Einstein | Zur Elektrodynamik bewegter Körper | Zur Elektrodynamik bewegter Körper · 62 | formula missing from the source | und bemerken zunächst, daß εX′,εY′,εZ′ die Komponenten der a
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | Relativity · 1 | technical: formulas | Written: 1916 (this revised edition: 1924) Source: Relativit
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | Relativity · 1 | footnote or proof | *) It follows that a natural object is associated also with 
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | Relativity · 1 | footnote or proof | *) We suppose further, that, when three events A, B and C oc
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | THE LORENTZ TRANSFORMATION · 7 | formula missing from the source | Aided by the following illustration, we can readily see that
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | eq. 4: file eq04.gif · 1 | formula missing from the source | immediately follows. If referred to the system K1, the propa
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | eq. 05b: file eq05b.gif: the distance between the  | technical: formulas | Let us now consider a seconds-clock which is permanently sit
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | Relativity · 1 | footnote or proof | *) The objection is of importance more especially when the s
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | Relativity · 1 | footnote or proof | *) By means of the star photographs of two expeditions equip
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | Relativity · 1 | footnote or proof | *) Mathematicians have been confronted with our problem in t
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | GAUSSIAN CO-ORDINATES · 5 | formula missing from the source | So far, these considerations hold for a continuum of two dim
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | GAUSSIAN CO-ORDINATES · 6 | formula missing from the source | where the magnitudes g, etc., have values which vary with th
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | THE SPACE-TIME CONTINUUM OF THE SPEICAL THEORY OF  | technical: formulas | which belongs to two adjacent points of the four-dimensional
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | Relativity · 1 | footnote or proof | *) Proof — According to the theory of Newton, the number of 
+Albert Einstein | Relativity (English translation; the German original is not in the library yet) | APPENDIX II: MINKOWSKI'S FOUR-DIMENSIONAL SPACE (" | technical: formulas | We see from (12) that the imaginary time co-ordinate x, ente
+Albert Einstein | Sidelights on Relativity (English translation; the German original is not in the library yet) | GEOMETRY AND EXPERIENCE · 30 | technical: formulas | We must try to surmount this barrier in the mind, and the pa
+Henri Bergson | Dreams (English translation; the French original is not in the library yet) | FOOTNOTES: · 1 | footnotes | Author's note (1913). This would be the place where especial
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The existence of which we are most assured and which we know
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | I find, first of all, that I pass from state to state. I am 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | For I speak of each of my states as if it formed a block and
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | This amounts to saying that there is no essential difference
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But, as our attention has distinguished and separated them a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | There is, moreover, no stuff more resistant nor more substan
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | From this survival of the past it follows that consciousness
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Thus our personality shoots, grows and ripens without ceasin
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The finished portrait is explained by the features of the mo
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | A material object, of whatever kind, presents opposite chara
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Now, we say that a composite object changes by the displacem
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Thus nothing is created therein, neither form nor matter. Wh
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | All our belief in objects, all our operations on the systems
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Yet succession is an undeniable fact, even in the material w
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Certainly, the operation by which science isolates and close
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The universe endures. The more we study the nature of time, 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | There is no reason, therefore, why a duration, and so a form
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Now, we have considered material objects generally. Are ther
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Doubtless it, also, consists in a portion of extension bound
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But too often one reasons about the things of life in the sa
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | By this is a living being distinguished from all that our pe
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | This, it will be said, is only a metaphor.—It is of the very
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | True, biologists are not agreed on what is gained and what i
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The cause of growing old must lie deeper. We hold that there
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The present state of an unorganized body depends exclusively
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Continuity of change, preservation of the past in the presen
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | It does not enter into our plan to set down here the proofs 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us admit, however, that transformism may be wrong. Let u
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But then, we must no longer speak of life in general as an a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Now, the more we fix our attention on this continuity of lif
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But against this idea of the absolute originality and unfore
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | In vain, therefore, does life evolve before our eyes as a co
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | A very small element of a curve is very near being a straigh
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | In a general way, the most radical progress a science can ac
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Imitation of the living by the unorganized may, however, go 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But scientists are far from agreed on the value of explanati
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | To sum up, those who are concerned only with the functional 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The fact is, neither one nor the other of these two theories
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The mechanistic explanations, we said, hold good for the sys
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But radical finalism is quite as unacceptable, and for the s
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Yet finalism is not, like mechanism, a doctrine with fixed r
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us say at once that to thin out the Leibnizian finalism 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Consider the most complex and the most harmonious organism. 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | There lies the stumbling-block of the vitalistic theories. W
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The error of radical finalism, as also that of radical mecha
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | For that reason, radical finalism is very near radical mecha
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | That is why again they agree in doing away with time. Real d
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Indeed, if the fringe exists, however delicate and indistinc
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | As soon as we go out of the encasings in which radical mecha
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Our reason, incorrigibly presumptuous, imagines itself posse
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Nowhere is the inadequacy of this method so obvious as in th
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Such is the philosophy of life to which we are leading up. I
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | It is true that the cause may then seem beyond our grasp. Al
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us indicate at once the principle of our demonstration. 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | It will be said that resemblance of structure is due to same
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us first remark that, of the two hypotheses just describ
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The principle of mechanism is that "the same causes produce 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us turn, then, to the other hypothesis, and see how it w
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | If I pour into the same glass, by turns, water and wine, the
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But let us come to the examples. It would be interesting fir
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us consider the example on which the advocates of finali
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The question is hard to decide, indeed, when put directly be
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us place side by side the eye of a vertebrate and that o
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us question on this point the two opposed systems of evo
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The first, as is well known, is presented to-day in two quit
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us assume, to begin with, the Darwinian theory of insens
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Let us turn, then, to the hypothesis of sudden variations, a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | To sum up, if the accidental variations that bring about evo
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Though molluscs and vertebrates have evolved separately, bot
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But can an organic structure be likened to an imprint? We ha
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | It may be claimed that considerations of utility are out of 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The more we reflect upon it, the more we shall see that this
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Whether we will or no, we must appeal to some inner directin
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | It is well known that Lamarck attributed to the living being
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | For a mere variation of size is one thing, and a change of f
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | This is especially necessary, we believe, if we wish to get 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | There is, indeed, one point on which both those who affirm a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | We should propose, then, to introduce a distinction between 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | In thus submitting the various present forms of evolutionism
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The neo-Darwinians are probably right, we believe, when they
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | We thus arrive at a hypothesis like Eimer's, according to wh
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Certain neo-Lamarckians do indeed resort to a cause of a psy
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | So we come back, by a somewhat roundabout way, to the idea w
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Two points are equally striking in an organ like the eye: th
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | A mechanistic theory is one which means to show us the gradu
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Then comes the doctrine of finality, which says that the par
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | We must get beyond both points of view, both mechanism and f
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | In general, when the same object appears in one aspect and i
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | If I raise my hand from A to B, this movement appears to me 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | We find it very hard to see things in that light, because we
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | A manufactured thing delineates exactly the form of the work
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | Now I recognize that positive science can and should proceed
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | For us, the whole of an organized machine may, strictly spea
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | With greater precision, we may compare the process by which 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | The greater the effort of the hand, the farther it will go i
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | But, in speaking of a progress toward vision, are we not com
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER I: THE EVOLUTION OF LIFE—MECHA | footnotes | We have dwelt on these resemblances of structure in general,
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 1 | footnotes | The evolution movement would be a simple one, and we should 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 2 | footnotes | When a shell bursts, the particular way it breaks is explain
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 3 | footnotes | The resistance of inert matter was the obstacle that had fir
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 4 | footnotes | But the real and profound causes of division were those whic
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 5 | footnotes | These series may, moreover, be of unequal importance. The au
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 6 | footnotes | So our study of the evolution movement will have to unravel 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 7 | footnotes | That adaptation to environment is the necessary condition of
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 8 | footnotes | The truth is that adaptation explains the sinuosities of the
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 9 | footnotes | But, if the evolution of life is something other than a seri
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 10 | footnotes | If life realizes a plan, it ought to manifest a greater harm
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 11 | footnotes | But it is easier to define the method than to apply it. The 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 12 | footnotes | To begin with the second point, let us say that no definite 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 13 | footnotes | This divergence is shown, first, in the method of alimentati
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 14 | footnotes | The animal, being unable to fix directly the carbon and nitr
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 15 | footnotes | Between mobility and consciousness there is an obvious relat
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 16 | footnotes | How then could the plant, which is fixed in the earth and fi
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 17 | footnotes | To sum up, the vegetable manufactures organic substances dir
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 18 | footnotes | Now, it seems to us most probable that the animal cell and t
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 19 | footnotes | But the two tendencies mutually implied in this rudimentary 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 20 | footnotes | Suppose, as we suggested in the preceding chapter, that at t
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 21 | footnotes | The "harmony" of the two kingdoms, the complementary charact
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 22 | footnotes | Now, the elements into which a tendency splits up are far fr
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 23 | footnotes | This mark is like a trace, still visible in each, of what wa
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 24 | footnotes | What constitutes animality, we said, is the faculty of utili
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 25 | footnotes | The part played by food amongst the higher animals is, indee
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 26 | footnotes | Many facts seem to indicate that the nervous and muscular el
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 27 | footnotes | Conveyed by the arterial blood in the form of glucose, these
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 28 | footnotes | More particularly, it is from the sensori-motor system that 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 29 | footnotes | Consider again what happens in a prolonged fast. It is a rem
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 30 | footnotes | To sum up: if we agree, in short, to understand by "the sens
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 31 | footnotes | We will not dwell here on a point we have treated at length 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 32 | footnotes | It must not be forgotten that the force which is evolving th
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 33 | footnotes | Nothing of the kind in the evolution of life. There, the dis
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 34 | footnotes | The letter kills the spirit. And our most ardent enthusiasm,
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 35 | footnotes | The profound cause of this discordance lies in an irremediab
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 36 | footnotes | This contrast between life in general, and the forms in whic
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 37 | footnotes | Living forms are, by their very definition, forms that are a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 38 | footnotes | Documents are lacking to reconstruct this history in detail,
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 39 | footnotes | One danger lay in wait for them, one obstacle which might ha
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 40 | footnotes | In two directions, in fact, we see the impulse of life to mo
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 41 | footnotes | Evidently, then, it was to the animal's interest to make its
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 42 | footnotes | On the two paths along which the vertebrates and arthropods 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 43 | footnotes | To define these powers, we must consider, in the evolution b
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 44 | footnotes | It is unquestionable, for example, that success is the most 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 45 | footnotes | On the other hand, a group of species that has appeared late
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 46 | footnotes | So, by different ways, we are led to the same conclusion. Th
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 47 | footnotes | Vegetative torpor, instinct, and intelligence—these, then, a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 48 | footnotes | It is important to investigate this point. We have seen in t
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 49 | footnotes | It is because intelligence and instinct, having originally b
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 50 | footnotes | Let us say at the outset that the distinctions we are going 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 51 | footnotes | Now, does an unintelligent animal also possess tools or mach
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 52 | footnotes | The advantages and drawbacks of these two modes of activity 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 53 | footnotes | We may surmise that they began by being implied in each othe
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 54 | footnotes | There ensue, it is true, profound differences of internal st
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 55 | footnotes | It has been asked how far instinct is conscious. Our reply i
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 56 | footnotes | If we examine this point more closely, we shall find that co
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 57 | footnotes | It may be inferred from this that intelligence is likely to 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 58 | footnotes | In order to get at this essential difference we must, withou
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 59 | footnotes | When the horse-fly lays its eggs on the legs or shoulders of
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 60 | footnotes | Now, if we look at intelligence from the same point of view,
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 61 | footnotes | Philosophers distinguish between the matter of our knowledge
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 62 | footnotes | From this second point of view, which is that of knowledge i
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 63 | footnotes | Such, then, are the two divergent modes of knowledge by whic
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 64 | footnotes | If instinct is, above all, the faculty of using an organized
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 65 | footnotes | He transcends himself, however, less than he wishes, less al
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 66 | footnotes | It is necessary here to consider some preliminary details th
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 67 | footnotes | Philosophers will reply that action takes place in an ordere
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 68 | footnotes | Let us start, then, from action, and lay down that the intel
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 69 | footnotes | When we pass in review the intellectual functions, we see th
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 70 | footnotes | On the other hand, the objects we act on are certainly mobil
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 71 | footnotes | Now, fabricating consists in carving out the form of an obje
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 72 | footnotes | We have now enumerated a few of the essential features of hu
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 73 | footnotes | Now, this mobility of words, that makes them able to pass fr
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 74 | footnotes | By what means, what instruments, in short by what method it 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 75 | footnotes | It must, therefore, in order to think itself clearly and dis
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 76 | footnotes | Thus, all the elementary forces of the intellect tend to tra
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 77 | footnotes | Consider continuity. The aspect of life that is accessible t
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 78 | footnotes | Just as we separate in space, we fix in time. The intellect 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 79 | footnotes | Precisely because it is always trying to reconstitute, and t
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 80 | footnotes | All our analyses bring us to this conclusion. But it is hard
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 81 | footnotes | Instinct, on the contrary, is molded on the very form of lif
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 82 | footnotes | When we see in a living body thousands of cells working toge
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 83 | footnotes | Of course there are degrees of perfection in the same instin
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 84 | footnotes | Now, in both cases, in the instinct of the animal and in the
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 85 | footnotes | No doubt many secondary instincts, and also many varieties o
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 86 | footnotes | A man born blind, who had lived among others born blind, cou
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 87 | footnotes | Any one can convince himself of this by studying the ingenio
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 88 | footnotes | This is not saying that the theory of the neo-Darwinians mus
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 89 | footnotes | But the whole difficulty comes from our desire to express th
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 90 | footnotes | Whether it makes instinct a "compound reflex," or a habit fo
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 91 | footnotes | A very significant fact is the swing to and fro of scientifi
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 92 | footnotes | Instinct is sympathy. If this sympathy could extend its obje
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 93 | footnotes | That an effort of this kind is not impossible, is proved by 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 94 | footnotes | How theory of knowledge must take account of these two facul
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 95 | footnotes | The evolution of life, looked at from this point, receives a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 96 | footnotes | From this point of view, not only does consciousness appear 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 97 | footnotes | A noteworthy fact is the extraordinary disproportion between
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 98 | footnotes | The same impression arises when we compare the brain of man 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 99 | footnotes | The difference must therefore be more radical than a superfi
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER II · 100 | footnotes | If, now, we should wish to express this in terms of finality
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | In the course of our first chapter we traced a line of demar
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | On the other side, we have shown in our second chapter that 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | We are now, then, to attempt a genesis of intellect at the s
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Such an attempt may appear, at first, more daring than the b
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | To begin with psychology, we are not to believe that it enge
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | In a cosmogony like that of Spencer, intelligence is taken f
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Metaphysics applies itself to a work of the same kind, thoug
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The agreement of most philosophers on this point comes from 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | At the root of these speculations, then, there are the two c
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Hence the exaggerated confidence of philosophy in the powers
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | More modest, and also alone capable of being completed and p
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | But this method has against it the most inveterate habits of
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The objection presents itself naturally to the mind. But the
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Besides, the risk will appear to grow less, the more our poi
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | But leap it must, that is, leave its own environment. Reason
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | So the vicious circle is only apparent. It is, on the contra
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | At first sight, it may seem prudent to leave the considerati
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | But how does he fail to see that the real result of this so-
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Positive science is, in fact, a work of pure intellect. Now,
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The moment it does so, its fate is sealed. The philosopher h
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | In many cases, however, we feel the frame cracking. But as w
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Let us begin, on the contrary, by tracing a line of demarcat
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Positive science, indeed, may pride itself on the uniform va
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Thus, in renouncing the factitious unity which the understan
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Let us then concentrate attention on that which we have that
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Now let us relax the strain, let us interrupt the effort to 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Behind "spirituality" on the one hand, and "materiality" wit
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The more we succeed in making ourselves conscious of our pro
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | No doubt we make only the first steps in the direction of th
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | We have treated of the first point elsewhere. As to the seco
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | What the Transcendental Aesthetic of Kant appears to have es
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Intelligence, as Kant represents it to us, is bathed in an a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | With Kant, space is given as a ready-made form of our percep
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | But the truth is that there is a fourth, which does not seem
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | From this point of view the knowledge of matter that our per
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Scientific knowledge, thus regarded, rises to a higher plane
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | When we consider the admirable order of mathematics, the per
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | When a poet reads me his verses, I can interest myself enoug
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | All the operations of our intellect tend to geometry, as to 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Let us begin with deduction. The same movement by which I tr
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It has not been enough noticed how feeble is the reach of de
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It creates them in the mind. But it creates also, in things,
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It is this merely negative tendency that the particular laws
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | We cannot insist too strongly that there is something artifi
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | If the mathematical order were a positive thing, if there we
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | But the philosopher will perhaps refuse to found a theory of
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It will be seen in the next chapter how hard it is to determ
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Now, suppose that there are two species of order, and that t
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It is true that we must begin by distinguishing, and even by
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | In a general way, reality is ordered exactly to the degree i
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Now, it will be found that this confusion is the origin of m
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The ancients, indeed, did not ask why nature submits to laws
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | We have said enough to mark the origin of this confusion. It
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Now, as soon as we have clearly distinguished between the or
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The main problem of the theory of knowledge is to know how s
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | But our intelligence is not stopped by this. By a simple sic
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | We said, indeed, that all order necessarily appears as conti
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | This long analysis was necessary to show how the real can pa
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | For want of a better word we have called it consciousness. B
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | When we put back our being into our will, and our will itsel
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The mystery that spreads over the existence of the universe 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Why should we speak of it? The universe is an assemblage of 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Let us extend, then, to the whole of our solar system the tw
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It is otherwise with the second principle of thermodynamics.
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | From this point of view, a world like our solar system is se
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Is it extension in general that we are considering in abstra
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | All our analyses show us, in life, an effort to remount the 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Let us imagine a vessel full of steam at a high pressure, an
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | From this point of view, the general considerations we have 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The impetus of life, of which we are speaking, consists in a
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | An animal high in the scale may be represented in a general 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Now, whence comes the energy? From the ingested food, for fo
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | So that all life, animal and vegetable, seems in its essence
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | The part played by contingency in evolution is therefore gre
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | This twofold result has been obtained in a particular way on
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It is therefore conceivable that life might have assumed a t
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | This question arises, no doubt, from the comparison of life 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Essential also is the progress to reflexion. If our analysis
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | We will not dwell here on a point that we have dealt with in
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It is precisely because a cerebral state expresses simply wh
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | But the two brains may perhaps be less alike than we suppose
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | Radical therefore, also, is the difference between animal co
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It is in this quite special sense that man is the "term" and
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | From our point of view, life appears in its entirety as an i
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | From this point of view, the discordances of which nature of
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | It is true that it has not only abandoned cumbersome baggage
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES:: CHAPTER III: ON THE MEANING OF LIFE—TH | footnotes | These fleeting intuitions, which light up their object only 
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | FOOTNOTES: · 1 | footnotes | , as Plotinus understands it. For while the [Greek: logos] o
+Henri Bergson | Creative Evolution (English translation; the French original is not in the library yet) | ]: CHAPTER IV · 77 | technical: formulas | When positive science speaks of time, what it refers to is t
+Henri Bergson | Time and Free Will (English translation; the French original is not in the library yet) | Time and Free Will · 2 | technical: formulas | We shall distinguish several different artifices in the proc
+Matthias Claudius |  | Urians Reise um die Welt (mit Anmerkungen) | footnotes | Wenn jemand eine Reise thut, So kann er was verzählen; Drum 
+Alfred North Whitehead | The Concept of Nature | CHAPTER IV: THE METHOD OF EXTENSIVE ABSTRACTION ·  | technical: formulas | If A and B are two events, and A′ is part of A and B′ is par
+Alfred North Whitehead | The Concept of Nature | CHAPTER V: SPACE AND MOTION · 37 | technical: formulas | We are now in a position to explore the fundamental characte
+Alfred North Whitehead | The Concept of Nature | CHAPTER V: SPACE AND MOTION · 39 | technical: formulas | The theory of perpendicularity in the timeless space of any 
+Alfred North Whitehead | The Concept of Nature | CHAPTER VIII: SUMMARY · 17 | technical: formulas | Einstein showed how to express the characters of the assembl
+Alfred North Whitehead | Science and the modern world | CHAPTER X: ABSTRACTION · 8 | technical: formulas | Thus the general principle which expresses A’s ingression in
+Alfred North Whitehead | Science and the modern world | CHAPTER X: ABSTRACTION · 17 | technical: formulas | The analytical character of the realm of eternal objects is 
+Alfred North Whitehead | Science and the modern world | CHAPTER X: ABSTRACTION · 22 | technical: formulas | There is thus an analysis of the realm of possibility into s
+Alfred North Whitehead |  | CHAPTER II: TECHNICAL EDUCATION AND ITS RELATION T | technical: formulas | Concreteness is the strength of technical education. I would
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | I WILL commence by drawing your attention to some of the sat
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | Now all this good work does not come about by itself without
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | Prize-givings are always pleasant occasions. We have come he
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | Successful work here will enable you to acquire skill in you
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | What I mean is this: you must make up your mind to find the 
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | The future of the country lies with you. The crown of your s
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | If we may judge of intensity of feeling by length of memory,
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | Therefore, to-night, in recalling the activities of the vari
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | The greatness of a country is nothing else than the greatnes
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | A few days ago I asked a man who has worked in Egypt for man
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | Here we are in this Borough Polytechnic. What an opportunity
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | Consider first the social and recreative sides. For heaven's
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | At the present time—interrupted for the moment by the war—a 
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | But pictures are only one phase of art, and not the sort of 
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | Beautiful things have dignity. Enjoy the rhythm of your danc
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | To make available our industry and common sense in the trade
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | What I have said about art is a parable which applies to oth
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | The wonder of London ever takes the mind with fresh astonish
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER III: A POLYTECHNIC IN WAR-TIME | footnotes | In the next few years the future of the world will be decide
+Alfred North Whitehead |  | CHAPTER VI: THE ORGANISATION OF THOUGHT · 19 | technical: formulas | The first section—namely, the arithmetic stage—deals with th
+Alfred North Whitehead |  | CHAPTER VI: THE ORGANISATION OF THOUGHT · 20 | technical: formulas | We have thus got hold of four new propositions, namely, "p_ 
+Alfred North Whitehead |  | CHAPTER VI: THE ORGANISATION OF THOUGHT · 24 | technical: formulas | Now, consider ƒ(x_). There is the range of values of _x, for
+Alfred North Whitehead |  | CHAPTER VI: THE ORGANISATION OF THOUGHT · 43 | technical: formulas | We accordingly ask whether any other definition of "spatial 
+Alfred North Whitehead |  | III. Time and Space · 15 | technical: formulas | The subsequent explanations can be made easier to follow by 
+Alfred North Whitehead |  | III. Time and Space · 17 | technical: formulas | Condition (1) may be stated as the condition that aEb and bE
+Alfred North Whitehead |  | III. Time and Space · 26 | technical: formulas | For example, consider a rectangular box of height h ft., bre
+Alfred North Whitehead |  | III. Time and Space · 27 | technical: formulas | Furthermore, we have introduced as yet no concept which woul
+Alfred North Whitehead |  | III. Time and Space · 28 | technical: formulas | The convergent set α will be said to "cover" the convergent 
+Alfred North Whitehead |  | III. Time and Space · 35 | technical: formulas | The Uses of Points.—The sole use of points is to facilitate 
+Alfred North Whitehead |  | III. Time and Space · 36 | technical: formulas | Sometimes a double convergence is necessary, namely, a conve
+Alfred North Whitehead |  | IV. Fields of Force · 12 | technical: formulas | For example, consider an electron. There is a scalar distrib
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | FUNDAMENTAL Problems concerning space and time have been con
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | Mathematical physicists have evolved their theory of relativ
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | These various lines of thought have been evolved with surpri
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | First, let us take the ultimate basis of any theory of relat
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | One is to affirm that space and time are conditions for sens
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | The opposed philosophical method of dealing with the questio
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | These two philosophic positions are each designed to explain
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | But we have not yet done with the distinctions which in any 
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | We may conceive of the points of space as self-subsistent en
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | The other theory is associated with Leibniz. Our space conce
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | It follows from the relative theory that a point should be d
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | In this connection I should like to draw attention to the an
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | Analogously, there are certain relations between events whic
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | The point in time is a set of relations between temporal ext
+Alfred North Whitehead |  | FOOTNOTES:: CHAPTER VIII: SPACE, TIME, AND RELATIV | footnotes | I have not thought out an answer to this question. I suggest
+Alfred North Whitehead |  | Diverse Euclidean Measure Systems · 2 | technical: formulas | When we now inquire what measurements of distance are possib
+Alfred North Whitehead |  | X = β_x_, Y = γ_y_, Z = δ_z_. [β ≠ γ ≠ δ.] · 1 | technical: formulas | They proceed to adjust their differences, and first take the
+Alfred North Whitehead |  | X = x_, Y = γ_y/β, Z = δ_z_/β · 1 | technical: formulas | The fundamental divergence is now evident. A and B agree as 
+Alfred North Whitehead |  | X = x_, Y = γ_y/β, Z = δ_z_/β · 2 | technical: formulas | If β ≠ γ ≠ δ, there is one, and only one, set of common rect
+Alfred North Whitehead |  | Relativity in Modern Physics · 5 | technical: formulas | Further, since OO′ is the line of symmetry of their diverse 
+Alfred North Whitehead |  | Relativity in Modern Physics · 6 | technical: formulas | We do not assume that events in various parts of space which
+Alfred North Whitehead |  | Relativity in Modern Physics · 7 | technical: formulas | Now suppose that the point P is moving, and that (u{1}, u_{2
+Alfred North Whitehead |  | Q = R = 0 · 1 | technical: formulas | Here we remember that (u_{1}, _u{2}, u{3}) are the velocitie
+Alfred North Whitehead |  | Q = R = 0 · 2 | technical: formulas | where (l_, _m, n) have nothing to do with the magnitude V, b
+Alfred North Whitehead |  | Q = R = 0 · 9 | technical: formulas | Now V being the velocity of light, unless v_ is large, _v/V 
+Alfred North Whitehead |  | Q = R = 0 · 13 | technical: formulas | But the case of time is different. For simplicity of stateme
+Alfred North Whitehead |  | Q = R = 0 · 14 | technical: formulas | Now, suppose we consider all the events all over space which
+Alfred North Whitehead |  | Q = R = 0 · 15 | technical: formulas | Thus if x_{2} be greater than x_{1}, T_{2} is less than T_{1
+Alfred North Whitehead |  | Diverse Euclidean Measure Systems · 1 | technical: formulas | A measure system is a group of congruent transformations of 
+Alfred North Whitehead |  | From WILLIAMS & NORGATE'S LIST · 1 | technical: formulas | =EDINBURGH.= By the Right Hon. Sir HERBERT MAXWELL, Bart., D
+Alfred North Whitehead |  | From WILLIAMS & NORGATE'S LIST · 2 | technical: formulas | =THE MANUFACTURE OF HISTORICAL MATERIAL.= An Elementary Stud
+Alfred North Whitehead |  |  · 2 | technical: formulas | These lectures will be best understood by reference to some 
+Alfred North Whitehead | An Enquiry Concerning the Principles of Natural Knowledge | Chapter 1 · 10 | technical: formulas | For consider the meaning of saying that a particle  P is at 
+Alfred North Whitehead | An Enquiry Concerning the Principles of Natural Knowledge | Chapter 1 · 15 | technical: formulas | 2.3 It is an obvious suggestion that we should amend  our st
+Alfred North Whitehead | An Enquiry Concerning the Principles of Natural Knowledge | Chapter 2 · 19 | technical: formulas | Again the equations involve the spatial differential  operat
+Michel de Montaigne | Essais de Montaigne | LIVRE PREMIER | table of contents or index | Ch. 1.—=Par diuers moyens l'on arriue à pareille fin.= —(Moy
+Michel de Montaigne | Essais de Montaigne | LIVRE DEUXIEME | table of contents or index | Ch. 1.—=De l'inconstance de nos actions.=—(Variations dans l
+Michel de Montaigne | Essais de Montaigne | LIVRE TROISIEME | table of contents or index | Ch. 1.—=De l'vtile et de l'honneste.=                       
+Michel de Montaigne | Essais de Montaigne | =Éducation des enfants= (Sur l'),—(I, 25), =I= | table of contents or index | =Éloquence= (Sur l'),—(I, 10), =I=. =Enfant= monstrueux (Au 
+Michel de Montaigne | Essais de Montaigne | =Fainéantise= (Sur la),—(I, 8), =I=. —(Contre la), | table of contents or index | =Faux= (Du vrai et du), difficulté d'en juger,—(I, 26), =I=.
+Michel de Montaigne | Essais de Montaigne | =Général= (Sur la conduite d'un) dans une bataille | table of contents or index | =Gloire=, souci que l'on a de faire qu'elle ne soit pas part
+Michel de Montaigne | Essais de Montaigne | =Habitude= (Sur la force de l'),—(I, 22; 35), =I= | table of contents or index | =Hasard= (Part du) dans les événements,—(I, 23), =I=. —résul
+Michel de Montaigne | Essais de Montaigne | =La Boëtie= (Éloge de),—(I, 27), =I= | table of contents or index | =Lâcheté= (Sur la),—(I, 15), =I=. =Lecteur= (Au),—(»), =I=. 
+Michel de Montaigne | Essais de Montaigne | =Mal= (Du bien et du), leur mélange constant,—(II, | table of contents or index | =Malade= (De ne contrefaire le),—(II, 25), =II=. =Mariage= (
+Michel de Montaigne | Essais de Montaigne | =Parcimonie= (De la) des anciens,—(I, 52), =I= | table of contents or index | =Parlementer= (Du danger que court le commandant d'une place
+Michel de Montaigne | Essais de Montaigne | =Raison= (Tout soumettre à l'examen de la) conduit | table of contents or index | =Récits extraordinaires= (Sur le peu de croyance qu'on peut 
+Michel de Montaigne | Essais de Montaigne | =Se connaître= (Sur la nécessité de bien),—(II, 6) | table of contents or index | =Sénèque= (Défense de Plutarque et de),—(II, 32), =II=. =Sen
+Michel de Montaigne | Essais de Montaigne | =Vanité= (De la),—(II, 17), II;—(III, 9), =III= | table of contents or index | =Vertu= (Intérêts de nature à porter à des actes de), —(I, 3
+Michel de Montaigne | Essais de Montaigne | CHAPITRE III | table of contents or index | _Nous prolongeons nos affections et nos haines au delà de no
+Michel de Montaigne | Essais de Montaigne | CHAPITRE XXII | table of contents or index | _Des coutumes et de la circonspection à apporter dans les mo
+Michel de Montaigne | Essais de Montaigne | CHAPITRE XXV | table of contents or index | De l'éducation des enfants. A Madame Diane de Foix, comtesse
+Michel de Montaigne | Essais de Montaigne | LIVRE PREMIER | table of contents or index | CHAPITRE I.—=Par diuers moyens l'on arriue à pareille fin.= 
+Michel de Montaigne | Essais de Montaigne | LIVRE SECOND | table of contents or index | CHAPITRE I.—=De l'inconstance de nos actions.=              
+Arthur Rimbaud | Poésies complètes | LES ÉTRENNES DES ORPHELlNS | table of contents or index | I La chambre est pleine d'ombre; on entend vaguement De deux
