@@ -52,7 +52,14 @@ main{flex:1;min-height:0;position:relative}
 .trnote{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
 .tr{font-family:var(--serif);font-style:italic;font-size:17px;line-height:24px;color:#C9C4B8}
 .author{font-size:15px;font-weight:600}.source{font-size:13px;line-height:18px;color:var(--mute);margin-top:4px}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ib{width:44px;height:44px;border-radius:22px;border:1px solid var(--edge);background:transparent;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--bone)}
+.ib.on{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.ib svg{width:19px;height:19px}
+.hpages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -28px;position:relative}
+.hpages::-webkit-scrollbar{display:none}
+.hpage{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0 28px;box-sizing:border-box;display:flex;flex-direction:column}
+.dots{display:flex;gap:5px;justify-content:center;padding:6px 0 0;min-height:12px}.dots i{width:6px;height:6px;border-radius:3px;background:var(--edge);transition:background .2s,width .2s}.dots i.on{background:var(--brass);width:14px}
 nav{flex:none;height:64px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 nav button{background:none;border:0;font-size:13px;font-weight:600;color:var(--mute)}
 nav button.on{color:var(--brass)}
@@ -103,7 +110,7 @@ label{font-size:13px;line-height:18px;color:var(--mute);display:flex;flex-direct
 <nav><button data-v="feed" class="on">Feed</button><button data-v="daily">Daily</button><button data-v="library">Library</button></nav>
 
 <div class="sheet" id="reader">
-<div class="row"><button class="pill" id="rSave">Save</button><span style="display:flex;gap:8px"><button class="pill" id="rShare">Share</button><button class="x" id="rClose" aria-label="Close">×</button></span></div>
+<div class="row"><button class="pill" id="rSave">Save</button><span style="display:flex;gap:8px"><button class="pill" id="rCopy">Copy</button><button class="pill" id="rShare">Share</button><button class="x" id="rClose" aria-label="Close">×</button></span></div>
 <div class="scroll" id="rBody"></div>
 </div>
 
@@ -244,6 +251,7 @@ function trFor(q){
   var want = S.set.trLang, pub = q.tr || [];
   var t = pub.filter(function (x) { return x.l === want; })[0];
   if (t) return t;
+  if (MTC[dlKey(q)]) return MTC[dlKey(q)];
   if (MTC[mtKey(q)]) return MTC[mtKey(q)];
   return pub.filter(function (x) { return x.l !== q.lang; })[0] || null;
 }
@@ -277,6 +285,66 @@ function machineTranslate(q){
       MTC[k] = t; dbPut(k, t); delete mtBusy[k]; return t;
     });
   }).catch(function () { delete mtBusy[k]; toast('The translation could not be made. Check the connection for the first download.'); return null; });
+}
+/* DeepL with the reader's own free API key (stored only on this phone). Whole stanzas and paragraphs go
+   in one request, so the translation reads in context; the line breaks of each stanza are kept where DeepL can. */
+var DL_SRC = { bg: 'BG', cs: 'CS', da: 'DA', de: 'DE', el: 'EL', en: 'EN', es: 'ES', et: 'ET', fi: 'FI', fr: 'FR', hu: 'HU', id: 'ID', it: 'IT', ja: 'JA', ko: 'KO', lt: 'LT', lv: 'LV', nb: 'NB', nl: 'NL', pl: 'PL', pt: 'PT', ro: 'RO', ru: 'RU', sk: 'SK', sl: 'SL', sv: 'SV', tr: 'TR', uk: 'UK', zh: 'ZH', ar: 'AR' };
+function dlOk(q){ return !!S.set.deeplKey && q.lang && q.lang !== S.set.trLang && !!DL_SRC[q.lang]; }
+function canTranslate(q){ return dlOk(q) || mtOk(q); }
+function dlKey(q){ return 'dl:' + q.id + ':' + S.set.trLang; }
+function httpPost(url, headers, data){
+  var H = plugin('CapacitorHttp');
+  if (H) return H.request({ url: url, method: 'POST', headers: headers, data: data }).then(function (r) { if (r.status >= 300) throw new Error(r.status + ' ' + JSON.stringify(r.data).slice(0, 200)); return typeof r.data === 'string' ? JSON.parse(r.data) : r.data; });
+  return fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+}
+function deepl(texts, src, tgt){
+  var key = S.set.deeplKey.trim(), host = /:fx$/.test(key) ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
+  var body = { text: texts, target_lang: tgt === 'en' ? 'EN-US' : tgt.toUpperCase(), split_sentences: 'nonewlines', preserve_formatting: true };
+  if (src) body.source_lang = src;
+  return httpPost(host + '/v2/translate', { 'Authorization': 'DeepL-Auth-Key ' + key, 'Content-Type': 'application/json' }, body)
+    .then(function (d) { return (d.translations || []).map(function (t) { return t.text; }); });
+}
+function deeplTranslate(q){
+  var k = dlKey(q);
+  if (MTC[k]) return Promise.resolve(MTC[k]);
+  return dbGet(k).then(function (c) {
+    if (c) { MTC[k] = c; return c; }
+    var blocks = [], cur = [];
+    q.lines.forEach(function (l) { if (l.trim()) cur.push(l.trim()); else if (cur.length) { blocks.push(cur); cur = []; } });
+    if (cur.length) blocks.push(cur);
+    toast('Translating with DeepL…');
+    return deepl(blocks.map(function (b) { return b.join('\n'); }), DL_SRC[q.lang], S.set.trLang).then(function (out) {
+      var x = [], same = true;
+      out.forEach(function (t, i) {
+        var ls = String(t).split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l; });
+        if (ls.length !== blocks[i].length) same = false;
+        if (x.length) x.push('');
+        x = x.concat(ls);
+      });
+      var tr = { l: S.set.trLang, n: 'DeepL translation', x: x, dl: 1, free: same ? 0 : 1 };
+      MTC[k] = tr; dbPut(k, tr); return tr;
+    });
+  });
+}
+function translateBest(q){
+  if (dlOk(q)) return deeplTranslate(q).catch(function (e) {
+    toast(/403|456/.test(String(e)) ? (String(e).indexOf('456') >= 0 ? 'DeepL: this month\'s free characters are used up. Using the phone\'s translator.' : 'DeepL did not accept the key. Using the phone\'s translator.') : 'DeepL could not be reached. Using the phone\'s translator.');
+    return mtOk(q) ? loadMt(q).then(function (t) { return t || machineTranslate(q); }) : null;
+  });
+  if (mtOk(q)) return loadMt(q).then(function (t) { return t || machineTranslate(q); });
+  return Promise.resolve(null);
+}
+function copyText(q){
+  if (!q) return;
+  var tr = trFor(q), parts = [];
+  if (q.title && q.title !== q.lines[0]) parts.push(q.title, '');
+  parts = parts.concat(q.lines, ['', '— ' + q.author + (q.source ? ', ' + q.source : '')]);
+  if (tr && S.tr[q.id]) parts = parts.concat(['', (LANGNAME[tr.l] || tr.l) + ' (' + tr.n + '):', ''], tr.x);
+  var text = parts.join('\n'), C = plugin('Clipboard');
+  var done = function () { toast('Copied the full text'); }, fail = function () { toast('Could not copy here'); };
+  if (C) C.write({ string: text }).then(done, fail);
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+  else fail();
 }
 function loadMt(q){ var k = mtKey(q); if (MTC[k] || !idb) return Promise.resolve(MTC[k] || null); return dbGet(k).then(function (t) { if (t) MTC[k] = t; return t; }); }
 function needsTr(q){ return q.lang && q.lang !== S.set.trLang; }
@@ -423,7 +491,7 @@ function cardBox(){
   if (!feed.clientHeight || !feed.appendChild) return { key: key, W: 300, H: 380 };
   var probe = document.createElement('div');
   probe.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:' + feed.clientHeight + 'px;visibility:hidden;pointer-events:none';
-  probe.innerHTML = '<article class="card" style="height:100%"><div class="meta"><span class="cat">X</span><span class="kind">X</span></div><div class="body"><div class="glass"><div class="text" style="font-size:20px;line-height:29px"><div class="r">x</div></div><div><div class="author">X</div><div class="source">X<br>X</div></div></div></div><div class="acts"><button class="pill">Save</button><button class="pill">Share</button><button class="pill">Translate</button></div></article>';
+  probe.innerHTML = '<article class="card" style="height:100%"><div class="meta"><span class="cat">X</span><span class="kind">X</span></div><div class="body"><div class="glass"><div class="text" style="font-size:20px;line-height:29px"><div class="r">x</div></div><div><div class="author">X</div><div class="source">X<br>X</div></div></div></div><div class="dots"><i></i></div><div class="acts"><button class="ib">x</button><button class="pill">Translate</button></div></article>';
   feed.appendChild(probe);
   var card = probe.firstChild, text = card.querySelector('.text'), glass = card.querySelector('.glass'), body = card.querySelector('.body');
   var used = 0; Array.prototype.forEach.call(card.children, function (c) { if (c !== body) used += c.offsetHeight; });
@@ -440,28 +508,56 @@ function layoutFor(q, lines, which, prose){
   if (!LAYC[k]) LAYC[k] = fitText(lines, b.W, b.H, prose == null ? isProse(q) : prose);
   return LAYC[k];
 }
+var ICON = {
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  saved: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'
+};
+function trButton(q, tr, showTr, ph){
+  if (ph) return '';
+  if (tr && (tr.l === S.set.trLang || !canTranslate(q))) return '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>';
+  if (canTranslate(q)) return '<button class="pill" data-act="auto">Translate</button>';
+  if (needsTr(q)) return '<button class="pill" data-act="web">Translate ↗</button>';
+  return '';
+}
 function cardHtml(q){
   var tr = trFor(q), showTr = tr && S.tr[q.id], ph = q.needsText && !q.filled, prose = isProse(q);
   var parts = [{ lay: layoutFor(q, q.lines, 'o'), lang: q.lang, label: '' }];
   if (showTr) parts.push({ lay: layoutFor(q, tr.x, 'tr-' + tr.l + (tr.free ? '-free' : ''), tr.free ? true : null), lang: tr.l, label: tr.n, tr: true });
-  var total = parts.reduce(function (n, p) { return n + p.lay.pages.length; }, 0), idx = 0, html = '';
+  var total = parts.reduce(function (n, p) { return n + p.lay.pages.length; }, 0), pages = '';
   parts.forEach(function (part) {
     part.lay.pages.forEach(function (page) {
-      idx++;
-      html += '<article class="card" data-id="' + esc(q.id) + '" data-cat="' + esc(q.category) + '" data-page="' + idx + '"><div class="lines">' + BG.svg(q.category, q.id) + '</div>' +
-        '<div class="meta"><span class="cat">' + esc(q.category) + (part.tr ? ' · ' + esc(LANGNAME[part.lang] || part.lang) : '') + '</span>' +
-        (total > 1 ? '<button class="pg" data-act="skip" aria-label="Page ' + idx + ' of ' + total + ', skip to the next text">' + esc(q.kind || '') + ' · <b>' + idx + ' / ' + total + '</b>' + (idx < total ? ' ↓' : '') + '</button>' : '<span class="kind">' + esc(q.kind || '') + '</span>') + '</div>' +
-        '<div class="body"><div class="glass">' + (part.tr ? '<div class="trnote" style="margin:0">' + esc(part.label) + '</div>' : '') +
-        '<div class="text' + (ph ? ' ph' : '') + (prose ? ' prose' : '') + '" lang="' + esc(part.lang || '') + '" style="font-size:' + part.lay.fs + 'px;line-height:' + part.lay.lh + 'px">' + pageHtml(page, part.lay) + '</div>' +
-        '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div></div>' +
-        '<div class="acts">' +
-        (ph ? '' : '<button class="pill' + (S.saved[q.id] ? ' on' : '') + '" data-act="save">' + (S.saved[q.id] ? 'Saved' : 'Save') + '</button><button class="pill" data-act="share">Share</button>') +
-        (tr ? '<button class="pill' + (showTr ? ' on' : '') + '" data-act="tr">' + (showTr ? 'Original only' : 'Translate') + '</button>' : (!ph && mtOk(q) ? '<button class="pill" data-act="mt">Translate</button>' : (!ph && needsTr(q) ? '<button class="pill" data-act="web">Translate ↗</button>' : ''))) +
-        (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
-        '</div></article>';
+      pages += '<div class="hpage"><div class="body"><div class="glass">' + (part.tr ? '<div class="trnote" style="margin:0">' + esc(LANGNAME[part.lang] || part.lang) + ' · ' + esc(part.label) + '</div>' : '') +
+        '<div class="text' + (ph ? ' ph' : '') + ((prose || (part.tr && tr.free)) ? ' prose' : '') + '" lang="' + esc(part.lang || '') + '" style="font-size:' + part.lay.fs + 'px;line-height:' + part.lay.lh + 'px">' + pageHtml(page, part.lay) + '</div>' +
+        '<div><div class="author">' + esc(q.author) + '</div><div class="source">' + esc(q.source || '') + '</div></div></div></div></div>';
     });
   });
-  return html;
+  var dots = '';
+  if (total > 1) for (var i = 0; i < Math.min(total, 12); i++) dots += '<i' + (i ? '' : ' class="on"') + '></i>';
+  return '<article class="card" data-id="' + esc(q.id) + '" data-cat="' + esc(q.category) + '" data-total="' + total + '"><div class="lines">' + BG.svg(q.category, q.id) + '</div>' +
+    '<div class="meta"><span class="cat">' + esc(q.category) + '</span>' +
+    (total > 1 ? '<button class="pg" data-act="next" aria-label="Next page">' + esc(q.kind || '') + ' · <b class="pgn">1 / ' + total + '</b> →</button>' : '<span class="kind">' + esc(q.kind || '') + '</span>') + '</div>' +
+    '<div class="hpages">' + pages + '</div>' +
+    (total > 1 ? '<div class="dots" aria-hidden="true">' + dots + '</div>' : '') +
+    '<div class="acts">' +
+    (ph ? '' : '<button class="ib' + (S.saved[q.id] ? ' on' : '') + '" data-act="save" aria-label="' + (S.saved[q.id] ? 'Saved' : 'Save') + '">' + (S.saved[q.id] ? ICON.saved : ICON.save) + '</button>' +
+      '<button class="ib" data-act="share" aria-label="Share as story">' + ICON.share + '</button>' +
+      '<button class="ib" data-act="copy" aria-label="Copy the full text">' + ICON.copy + '</button>') +
+    trButton(q, tr, showTr, ph) +
+    (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
+    '</div></article>';
+}
+function bindPages(root){
+  Array.prototype.forEach.call((root || document).querySelectorAll('.card[data-total]:not([data-hp])'), function (c) {
+    c.dataset.hp = 1;
+    var hp = c.querySelector('.hpages'), total = +c.dataset.total; if (!hp || total < 2) return;
+    hp.addEventListener('scroll', function () {
+      var i = Math.round(hp.scrollLeft / Math.max(1, hp.clientWidth));
+      var n = c.querySelector('.pgn'); if (n) n.textContent = (i + 1) + ' / ' + total;
+      Array.prototype.forEach.call(c.querySelectorAll('.dots i'), function (d, k) { d.classList.toggle('on', k === Math.min(i, 11)); });
+    }, { passive: true });
+  });
 }
 var sentinelIO = null;
 function renderChips(){
@@ -480,6 +576,7 @@ function more(){
   var old = feed.querySelector('.sentinel'); if (old) old.remove();
   feed.insertAdjacentHTML('beforeend', html);
   shown = end;
+  bindPages(feed);
   if (!ORDER.length) feed.innerHTML = '<div class="card"><div class="body"><div class="sub">' + (S.cat === 'Saved' ? 'Nothing saved yet. Tap Save on any passage and it collects here.' : 'Nothing here yet.') + '</div></div></div>';
   if (shown < ORDER.length) { feed.insertAdjacentHTML('beforeend', '<div class="sentinel" style="height:1px"></div>'); watchSentinel(); }
   watchCards();
@@ -509,8 +606,11 @@ function refreshCard(id){
   var els = document.querySelectorAll('.card[data-id="' + CSS.escape(id) + '"]'); if (!els.length) return;
   var q = byId(id); if (!q) return;
   var feed = $('feed'), first = els[0], keep = Array.prototype.some.call(els, function (e) { return Math.abs(e.offsetTop - feed.scrollTop) < 4; });
+  var oldPage = 0, hp0 = first.querySelector('.hpages'); if (hp0) oldPage = Math.round(hp0.scrollLeft / Math.max(1, hp0.clientWidth));
   first.insertAdjacentHTML('beforebegin', cardHtml(q));
   Array.prototype.forEach.call(els, function (e) { e.remove(); });
+  bindPages(feed);
+  var nc = feed.querySelector('.card[data-id="' + CSS.escape(id) + '"] .hpages'); if (nc && oldPage) nc.scrollLeft = oldPage * nc.clientWidth;
   if (keep) { var n = feed.querySelector('.card[data-id="' + CSS.escape(id) + '"]'); if (n) feed.scrollTop = n.offsetTop; }
   watchCards();
 }
@@ -560,7 +660,7 @@ function openReader(id){
     '<div class="sub" style="margin-top:6px">' + esc(q.author) + (q.work && q.work !== q.title ? ' · ' + esc(q.work) : '') + '</div>' +
     readerText(q.lines, prose, q.lang) +
     (tr ? '<div style="margin-top:20px">' + (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose || tr.free ? ' prose' : '') + '">' + readerText(tr.x, prose || !!tr.free, tr.l, true) + '</div></div>' : '') + '<button class="pill" id="rTr" style="margin-top:12px">' + (showTr ? 'Hide translation' : 'Show translation (' + esc(LANGNAME[tr.l] || tr.l) + ')') + '</button></div>'
-      : (readable(q) && mtOk(q) ? '<button class="pill" id="rMt" style="margin-top:20px">Translate</button>' : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : ''))) +
+      : (readable(q) && canTranslate(q) ? '<button class="pill" id="rMt" style="margin-top:20px">Translate</button>' : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : ''))) +
     '<div class="source" style="margin-top:24px">' + esc(q.edition || q.source || '') + '</div>';
   $('rSave').textContent = S.saved[id] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[id]);
   var wasHidden = !$('reader').classList.contains('show');
@@ -590,6 +690,7 @@ function renderDaily(){
     box('Morning', 'morning', m, 'mCat', st.mCat) + box('Evening', 'evening', e, 'eCat', st.eCat) +
     '<div class="box"><div class="row"><div class="sub">After 20 passages at night, the feed ends on a goodnight card.</div><button class="sw" role="switch" aria-label="Evening limit" aria-checked="' + !!st.limit + '" data-sw="limit"><span><i></i></span></button></div></div>' +
     '<div class="box"><div class="row"><div><div class="eyebrow">Background</div><div class="sub" style="margin-top:4px">A slow light field behind the text. Still uses no animation; Off saves the most battery.</div></div><select id="fxSel" aria-label="Background"><option value="on"' + (st.fx !== 'still' && st.fx !== 'off' ? ' selected' : '') + '>Moving</option><option value="still"' + (st.fx === 'still' ? ' selected' : '') + '>Still</option><option value="off"' + (st.fx === 'off' ? ' selected' : '') + '>Off</option></select></div></div>' +
+    '<div class="box"><div class="eyebrow">DeepL (best translations)</div><div class="sub">With a free DeepL API key, Translate uses DeepL: whole stanzas in context, 500,000 characters a month free. Get one at deepl.com/pro-api. The key stays on this phone.</div><input type="text" id="dlKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="DeepL API key" aria-label="DeepL API key" value="' + esc(st.deeplKey || '') + '" style="width:100%"><div class="row"><button class="pill" id="dlTest">Save and test</button><span class="sub" id="dlState">' + (st.deeplKey ? 'Key saved' : 'Without a key the phone translates on its own (ML Kit).') + '</span></div></div>' +
     '<div class="box"><div class="row"><div><div class="eyebrow">Translations</div><div class="sub" style="margin-top:4px">Published translations where they exist; otherwise Translate ↗ opens DeepL or Google.</div></div><select id="trLang" aria-label="Translation language"><option value="de"' + (st.trLang === 'de' ? ' selected' : '') + '>Deutsch</option><option value="en"' + (st.trLang === 'en' ? ' selected' : '') + '>English</option></select></div></div>' +
     '<div class="sub" style="margin-top:16px">' + (plugin('LocalNotifications') ? 'Reminders are scheduled on this phone for the next 14 days and refresh each time you open the app.' : 'Phone reminders work in the installed Android app.') + '</div>';
 }
@@ -863,21 +964,30 @@ $('feed').addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b) return; var id = b.closest('.card').dataset.id, a = b.dataset.act;
   if (a === 'save') toggleSave(id);
   if (a === 'tr') { S.tr[id] = !S.tr[id]; refreshCard(id); }
-  if (a === 'mt') { b.disabled = true; b.textContent = 'Translating…'; loadMt(byId(id)).then(function (t) { return t || machineTranslate(byId(id)); }).then(function (t) { if (t) S.tr[id] = true; refreshCard(id); }); }
+  if (a === 'mt' && false) { b.disabled = true; b.textContent = 'Translating…'; loadMt(byId(id)).then(function (t) { return t || machineTranslate(byId(id)); }).then(function (t) { if (t) S.tr[id] = true; refreshCard(id); }); }
   if (a === 'share') openStory(id);
   if (a === 'paste') openPaste(id);
   if (a === 'read') openReader(id);
-  if (a === 'skip') { var c = b.closest('.card'), n = c.nextElementSibling; while (n && n.dataset && n.dataset.id === id) n = n.nextElementSibling; if (n) $('feed').scrollTo({ top: n.offsetTop, behavior: 'smooth' }); }
+  if (a === 'next') { var hp = b.closest('.card').querySelector('.hpages'), i = Math.round(hp.scrollLeft / hp.clientWidth), tot = +b.closest('.card').dataset.total; hp.scrollTo({ left: (i + 1 < tot ? i + 1 : 0) * hp.clientWidth, behavior: 'smooth' }); }
+  if (a === 'copy') copyText(byId(id));
+  if (a === 'auto') { b.disabled = true; b.textContent = 'Translating…'; translateBest(byId(id)).then(function (t) { if (t) S.tr[id] = true; refreshCard(id); if (t) setTimeout(function () { var hp = document.querySelector('.card[data-id="' + CSS.escape(id) + '"] .hpages'); if (hp) hp.scrollTo({ left: hp.scrollWidth, behavior: 'smooth' }); }, 60); }); }
   if (a === 'web') webTranslate(byId(id));
 });
 $('rBody').addEventListener('click', function (e) {
   if (e.target.id === 'rTr') { S.tr[readerId] = !S.tr[readerId]; var top = $('rBody').scrollTop; openReader(readerId); $('rBody').scrollTop = top; refreshCard(readerId); }
   if (e.target.id === 'rWeb') webTranslate(byId(readerId));
-  if (e.target.id === 'rMt') { var rid = readerId; e.target.disabled = true; e.target.textContent = 'Translating…'; loadMt(byId(rid)).then(function (t) { return t || machineTranslate(byId(rid)); }).then(function (t) { if (t) S.tr[rid] = true; openReader(rid); refreshCard(rid); }); }
+  if (e.target.id === 'rMt') { var rid = readerId; e.target.disabled = true; e.target.textContent = 'Translating…'; translateBest(byId(rid)).then(function (t) { if (t) S.tr[rid] = true; openReader(rid); refreshCard(rid); }); }
 });
 $('shuffle').addEventListener('click', function () { S.cat = 'All'; S.author = null; renderChips(); show('feed'); resetFeed(); });
 document.querySelector('nav').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) show(b.dataset.v); });
 $('daily').addEventListener('click', function (e) {
+  if (e.target.id === 'dlTest') {
+    S.set.deeplKey = $('dlKey').value.trim(); store('settings', S.set);
+    if (!S.set.deeplKey) { $('dlState').textContent = 'Key removed'; return; }
+    $('dlState').textContent = 'Testing…';
+    deepl(['Die Welt ist alles, was der Fall ist.'], 'DE', 'en').then(function (r) { $('dlState').textContent = 'Works: ' + (r[0] || ''); }, function (err) { $('dlState').textContent = 'Not accepted: ' + String(err).slice(0, 80); });
+    return;
+  }
   var sw = e.target.closest('[data-sw]'), j = e.target.closest('[data-open]');
   if (sw) { S.set[sw.dataset.sw] = !S.set[sw.dataset.sw]; saveSet(); renderDaily(); }
   if (j) openReader(j.dataset.open);
@@ -903,6 +1013,7 @@ var st; $('search').addEventListener('input', function () { clearTimeout(st); st
 $('rClose').addEventListener('click', function () { $('reader').classList.remove('show'); fxPause(); });
 $('rSave').addEventListener('click', function () { toggleSave(readerId); $('rSave').textContent = S.saved[readerId] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[readerId]); });
 $('rShare').addEventListener('click', function () { openStory(readerId); });
+$('rCopy').addEventListener('click', function () { copyText(byId(readerId)); });
 $('pasteClose').addEventListener('click', function () { $('pasteSheet').classList.remove('show'); fxPause(); });
 $('pasteSave').addEventListener('click', function () { savePaste(false); });
 $('pasteDelete').addEventListener('click', function () { savePaste(true); });
