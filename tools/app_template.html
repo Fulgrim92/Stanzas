@@ -211,6 +211,7 @@ function trFor(q){
   var t = pub.filter(function (x) { return x.l === want; })[0];
   if (t) return t;
   if (MTC[dlKey(q)]) return MTC[dlKey(q)];
+  if (MTC[aiKey(q)]) return MTC[aiKey(q)];
   if (MTC[mtKey(q)]) return MTC[mtKey(q)];
   return pub.filter(function (x) { return x.l !== q.lang; })[0] || null;
 }
@@ -249,19 +250,32 @@ function machineTranslate(q){
    in one request, so the translation reads in context; the line breaks of each stanza are kept where DeepL can. */
 var DL_SRC = { bg: 'BG', cs: 'CS', da: 'DA', de: 'DE', el: 'EL', en: 'EN', es: 'ES', et: 'ET', fi: 'FI', fr: 'FR', hu: 'HU', id: 'ID', it: 'IT', ja: 'JA', ko: 'KO', lt: 'LT', lv: 'LV', nb: 'NB', nl: 'NL', pl: 'PL', pt: 'PT', ro: 'RO', ru: 'RU', sk: 'SK', sl: 'SL', sv: 'SV', tr: 'TR', uk: 'UK', zh: 'ZH', ar: 'AR' };
 function dlOk(q){ return !!S.set.deeplKey && q.lang && q.lang !== S.set.trLang && !!DL_SRC[q.lang]; }
-function canTranslate(q){ return dlOk(q) || mtOk(q); }
-function dlKey(q){ return 'dl:' + q.id + ':' + S.set.trLang; }
+function canTranslate(q){ return dlOk(q) || aiOk(q) || mtOk(q); }
+function dlKey(q){ return 'dl2:' + q.id + ':' + S.set.trLang; }
+function ctxOf(q, max){
+  var c = q.author + (q.work ? ', ' + q.work : '') + (q.title && q.title !== q.work ? ': ' + q.title : '') + '.';
+  var p = q.prevId && byId(q.prevId);
+  if (p) { var t = p.lines.filter(function (l) { return l.trim(); }).join(' '); c += ' Text before this passage: ' + (t.length > max ? '…' + t.slice(t.length - max) : t); }
+  return c;
+}
 function httpPost(url, headers, data){
   var H = plugin('CapacitorHttp');
   if (H) return H.request({ url: url, method: 'POST', headers: headers, data: data }).then(function (r) { if (r.status >= 300) throw new Error(r.status + ' ' + JSON.stringify(r.data).slice(0, 200)); return typeof r.data === 'string' ? JSON.parse(r.data) : r.data; });
   return fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
 }
-function deepl(texts, src, tgt){
+function deepl(texts, src, tgt, context){
   var key = S.set.deeplKey.trim(), host = /:fx$/.test(key) ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
-  var body = { text: texts, target_lang: tgt === 'en' ? 'EN-US' : tgt.toUpperCase(), split_sentences: 'nonewlines', preserve_formatting: true };
-  if (src) body.source_lang = src;
-  return httpPost(host + '/v2/translate', { 'Authorization': 'DeepL-Auth-Key ' + key, 'Content-Type': 'application/json' }, body)
-    .then(function (d) { return (d.translations || []).map(function (t) { return t.text; }); });
+  var base = { text: texts, target_lang: tgt === 'en' ? 'EN-US' : tgt.toUpperCase(), split_sentences: 'nonewlines', preserve_formatting: true };
+  if (src) base.source_lang = src;
+  if (context) base.context = context;
+  var rich = Object.assign({}, base, { model_type: 'quality_optimized',
+    custom_instructions: ['This is literature or philosophy: translate the meaning and the images faithfully into natural, idiomatic language, not word by word.', 'Keep the line breaks of each stanza where the sense allows.', 'Do not add explanations.'] });
+  var post = function (b) { return httpPost(host + '/v2/translate', { 'Authorization': 'DeepL-Auth-Key ' + key, 'Content-Type': 'application/json' }, b); };
+  var go = S.set.dlPlain ? post(base) : post(rich).catch(function (e) {
+    if (/^(403|456)/.test(String(e.message || e))) throw e;
+    return post(base).then(function (d) { S.set.dlPlain = 1; store('settings', S.set); return d; });   // this plan does not offer the extras
+  });
+  return go.then(function (d) { return (d.translations || []).map(function (t) { return t.text; }); });
 }
 function deeplTranslate(q){
   var k = dlKey(q);
@@ -272,7 +286,7 @@ function deeplTranslate(q){
     q.lines.forEach(function (l) { if (l.trim()) cur.push(l.trim()); else if (cur.length) { blocks.push(cur); cur = []; } });
     if (cur.length) blocks.push(cur);
     toast('Translating with DeepL…');
-    return deepl(blocks.map(function (b) { return b.join('\n'); }), DL_SRC[q.lang], S.set.trLang).then(function (out) {
+    return deepl(blocks.map(function (b) { return b.join('\n'); }), DL_SRC[q.lang], S.set.trLang, ctxOf(q, 900)).then(function (out) {
       var x = [], same = true;
       out.forEach(function (t, i) {
         var ls = String(t).split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l; });
@@ -285,13 +299,51 @@ function deeplTranslate(q){
     });
   });
 }
-function translateBest(q){
-  if (dlOk(q)) return deeplTranslate(q).catch(function (e) {
-    toast(/403|456/.test(String(e)) ? (String(e).indexOf('456') >= 0 ? 'DeepL: this month\'s free characters are used up. Using the phone\'s translator.' : 'DeepL did not accept the key. Using the phone\'s translator.') : 'DeepL could not be reached. Using the phone\'s translator.');
-    return mtOk(q) ? loadMt(q).then(function (t) { return t || machineTranslate(q); }) : null;
+/* Claude with the reader's own Anthropic API key (stored only on this phone): translations from Latin, Greek and
+   other languages DeepL does not cover, and a short explanation of what a passage means and where it stands. */
+var TL_NAME = { de: 'German', en: 'English', fr: 'French', it: 'Italian', es: 'Spanish' };
+function aiOk(q){ return !!S.set.aiKey && q.lang && q.lang !== S.set.trLang; }
+function claude(system, user, max){
+  return httpPost('https://api.anthropic.com/v1/messages', { 'x-api-key': S.set.aiKey.trim(), 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' },
+    { model: S.set.aiModel || 'claude-sonnet-5-5', max_tokens: max || 2000, system: system, messages: [{ role: 'user', content: user }] })
+    .then(function (d) { return (d.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('').trim(); });
+}
+function aiKey(q){ return 'ai:' + q.id + ':' + S.set.trLang; }
+function claudeTranslate(q){
+  var k = aiKey(q);
+  if (MTC[k]) return Promise.resolve(MTC[k]);
+  return dbGet(k).then(function (c) {
+    if (c) { MTC[k] = c; return c; }
+    toast('Translating with Claude…');
+    var tl = TL_NAME[S.set.trLang] || S.set.trLang;
+    return claude('You are a literary translator of poetry and philosophy. Translate into ' + tl + ' so that the meaning, the images and the tone come across in natural ' + tl + '; sense matters more than word order. Keep the stanza and paragraph breaks as blank lines; lines may be joined or split where the sense needs it. Never add, leave out or explain anything. Reply with the translation only.',
+      'Context (not to translate): ' + ctxOf(q, 900) + '\n\nText (' + (LANGNAME[q.lang] || q.lang) + '):\n\n' + q.lines.join('\n'), 4000).then(function (t) {
+      var tr = { l: S.set.trLang, n: 'Translation by Claude (AI)', x: t.split('\n').map(function (l) { return l.trimEnd(); }), ai: 1, free: 1 };
+      MTC[k] = tr; dbPut(k, tr); return tr;
+    });
   });
-  if (mtOk(q)) return loadMt(q).then(function (t) { return t || machineTranslate(q); });
-  return Promise.resolve(null);
+}
+var EXC = {};
+function exKey(q){ return 'ex:' + q.id + ':' + S.set.trLang; }
+function explain(q){
+  var k = exKey(q);
+  if (EXC[k]) return Promise.resolve(EXC[k]);
+  return dbGet(k).then(function (c) {
+    if (c) { EXC[k] = c; return c; }
+    var tl = TL_NAME[S.set.trLang] || S.set.trLang;
+    return claude('You explain poems and philosophical passages to a thoughtful reader, in ' + tl + '. In 120 to 220 words: what the passage says at its core, the key images or terms and what they mean here, and where it stands in the work and in the author\'s thought. Plain prose, no headings, no lists, no flattery. Quote only words that are in the passage. If you are not sure about the context, say so instead of guessing.',
+      'Context: ' + ctxOf(q, 1200) + '\n\nPassage (' + (LANGNAME[q.lang] || q.lang) + '):\n\n' + q.lines.join('\n'), 1200).then(function (t) { EXC[k] = t; dbPut(k, t); return t; });
+  });
+}
+function translateBest(q){
+  var phone = function () { return mtOk(q) ? loadMt(q).then(function (t) { return t || machineTranslate(q); }) : Promise.resolve(null); };
+  var viaAi = function () { return aiOk(q) ? claudeTranslate(q).catch(function (e) { toast('Claude: ' + (/401/.test(String(e)) ? 'the key was not accepted.' : 'not reachable.') + (mtOk(q) ? ' Using the phone\'s translator.' : '')); return phone(); }) : phone(); };
+  if (dlOk(q)) return deeplTranslate(q).catch(function (e) {
+    var m = String(e);
+    toast(m.indexOf('456') >= 0 ? 'DeepL: this month\'s free characters are used up.' : /403/.test(m) ? 'DeepL did not accept the key.' : 'DeepL could not be reached.');
+    return viaAi();
+  });
+  return viaAi();
 }
 function copyText(q){
   if (!q) return;
@@ -480,6 +532,7 @@ var ICON = {
   save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
   saved: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>',
+  explain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>',
   ctx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7a3 3 0 0 1 2 1v14a3 3 0 0 0-2-1H3z"/><path d="M21 5h-7a3 3 0 0 0-2 1v14a3 3 0 0 1 2-1h7z"/></svg>',
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'
 };
@@ -513,6 +566,7 @@ function cardHtml(q){
     (ph ? '' : '<button class="ib' + (S.saved[q.id] ? ' on' : '') + '" data-act="save" aria-label="' + (S.saved[q.id] ? 'Saved' : 'Save') + '">' + (S.saved[q.id] ? ICON.saved : ICON.save) + '</button>' +
       '<button class="ib" data-act="share" aria-label="Share as story">' + ICON.share + '</button>' +
       '<button class="ib" data-act="copy" aria-label="Copy the full text">' + ICON.copy + '</button>' +
+      (S.set.aiKey && !ph ? '<button class="ib" data-act="explain" aria-label="Explain">' + ICON.explain + '</button>' : '') +
       (q.prevId || q.nextId ? '<button class="ib' + (q.dep ? ' hint' : '') + '" data-act="ctx" aria-label="Read in context">' + ICON.ctx + '</button>' : '')) +
     trButton(q, tr, showTr, ph) +
     (q.needsText || q.mine ? '<button class="pill brass" data-act="paste">' + (ph ? 'Paste text' : 'Edit text') + '</button>' : '') +
@@ -622,6 +676,11 @@ function readerText(lines, prose, lang, inner){
   return inner ? '<div style="font-size:' + fs + 'px;line-height:' + lh + 'px">' + body + '</div>' : '<div class="rtext' + (prose ? ' prose' : '') + '" lang="' + esc(lang || '') + '" style="font-size:' + fs + 'px;line-height:' + lh + 'px">' + body + '</div>';
 }
 var readerId = null;
+function runExplain(id, btn){
+  if (btn) { btn.disabled = true; btn.textContent = 'Thinking…'; }
+  explain(byId(id)).then(function () { if (readerId === id) { var top = $('rBody').scrollTop; openReader(id); $('rBody').scrollTop = top; } },
+    function (e) { if (btn) { btn.disabled = false; btn.textContent = 'Explain'; } toast('Claude: ' + (/401/.test(String(e)) ? 'the key was not accepted.' : /429|529/.test(String(e)) ? 'busy right now, try again.' : 'not reachable.')); });
+}
 function ctxBefore(q){
   var p = q.prevId && byId(q.prevId); if (!p) return '';
   var lines = p.lines.filter(function (l) { return l.trim(); }), txt = lines.join(' ');
@@ -635,6 +694,7 @@ function ctxNav(q){
 }
 function openReader(id){
   var q = byId(id); if (!q) return; readerId = id;
+  if (S.set.aiKey && !EXC[exKey(q)] && !EXC['?' + exKey(q)]) { EXC['?' + exKey(q)] = 1; dbGet(exKey(q)).then(function (t) { if (t && readerId === id) { EXC[exKey(q)] = t; openReader(id); } }); }
   var prose = isProse(q), tr = trFor(q), showTr = tr && S.tr[q.id];
   $('rBody').innerHTML = '<div class="eyebrow">' + esc(q.category) + ' · ' + esc(q.kind || '') + '</div>' +
     '<div class="rtitle" style="margin-top:8px">' + esc(q.title || q.author) + '</div>' +
@@ -643,6 +703,8 @@ function openReader(id){
     readerText(q.lines, prose, q.lang) +
     (tr ? '<div style="margin-top:20px">' + (showTr ? '<div class="trbox"><div class="trnote">' + esc(tr.n) + '</div><div class="tr' + (prose || tr.free ? ' prose' : '') + '">' + readerText(tr.x, prose || !!tr.free, tr.l, true) + '</div></div>' : '') + '<button class="pill" id="rTr" style="margin-top:12px">' + (showTr ? 'Hide translation' : 'Show translation (' + esc(LANGNAME[tr.l] || tr.l) + ')') + '</button></div>'
       : (readable(q) && canTranslate(q) ? '<button class="pill" id="rMt" style="margin-top:20px">Translate</button>' : (needsTr(q) && readable(q) ? '<button class="pill" id="rWeb" style="margin-top:20px">Translate ↗</button>' : ''))) +
+    (EXC[exKey(q)] ? '<div class="trbox" style="margin-top:20px"><div class="trnote">Explanation by Claude (AI), it can be wrong</div><div class="prose" style="font-size:16px;line-height:1.55">' + EXC[exKey(q)].split(/\n\s*\n/).map(function (p) { return '<p style="margin:0 0 10px">' + esc(p) + '</p>'; }).join('') + '</div></div>'
+      : (S.set.aiKey && readable(q) ? '<button class="pill" id="rEx" style="margin-top:12px">Explain</button>' : '')) +
     ctxNav(q) +
     '<div class="source" style="margin-top:24px">' + esc(q.edition || q.source || '') + '</div>';
   $('rSave').textContent = S.saved[id] ? 'Saved' : 'Save'; $('rSave').classList.toggle('on', !!S.saved[id]);
@@ -674,6 +736,7 @@ function renderDaily(){
     '<div class="box"><div class="row"><div class="sub">After 20 passages at night, the feed ends on a goodnight card.</div><button class="sw" role="switch" aria-label="Evening limit" aria-checked="' + !!st.limit + '" data-sw="limit"><span><i></i></span></button></div></div>' +
     '<div class="box"><div class="row"><div><div class="eyebrow">Background</div><div class="sub" style="margin-top:4px">A slow light field behind the text. Still uses no animation; Off saves the most battery.</div></div><select id="fxSel" aria-label="Background"><option value="on"' + (st.fx !== 'still' && st.fx !== 'off' ? ' selected' : '') + '>Moving</option><option value="still"' + (st.fx === 'still' ? ' selected' : '') + '>Still</option><option value="off"' + (st.fx === 'off' ? ' selected' : '') + '>Off</option></select></div></div>' +
     '<div class="box"><div class="eyebrow">DeepL (best translations)</div><div class="sub">With a free DeepL API key, Translate uses DeepL: whole stanzas in context, 500,000 characters a month free. Get one at deepl.com/pro-api. The key stays on this phone.</div><input type="text" id="dlKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="DeepL API key" aria-label="DeepL API key" value="' + esc(st.deeplKey || '') + '" style="width:100%"><div class="row"><button class="pill" id="dlTest">Save and test</button><span class="sub" id="dlState">' + (st.deeplKey ? 'Key saved' : 'Without a key the phone translates on its own (ML Kit).') + '</span></div></div>' +
+    '<div class="box"><div class="eyebrow">Claude (explanations, Latin and Greek)</div><div class="sub">With your own Anthropic API key, an Explain button says what a passage means and where it stands, and Latin, Greek and other languages DeepL lacks are translated by Claude. Paid per use at console.anthropic.com. The key stays on this phone.</div><input type="text" id="aiKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Anthropic API key" aria-label="Anthropic API key" value="' + esc(st.aiKey || '') + '" style="width:100%"><div class="row"><button class="pill" id="aiTest">Save and test</button><span class="sub" id="aiState">' + (st.aiKey ? 'Key saved' : 'Optional') + '</span></div></div>' +
     '<div class="box"><div class="row"><div><div class="eyebrow">Translations</div><div class="sub" style="margin-top:4px">Published translations where they exist; otherwise Translate ↗ opens DeepL or Google.</div></div><select id="trLang" aria-label="Translation language"><option value="de"' + (st.trLang === 'de' ? ' selected' : '') + '>Deutsch</option><option value="en"' + (st.trLang === 'en' ? ' selected' : '') + '>English</option></select></div></div>' +
     '<div class="sub" style="margin-top:16px">' + (plugin('LocalNotifications') ? 'Reminders are scheduled on this phone for the next 14 days and refresh each time you open the app.' : 'Phone reminders work in the installed Android app.') + '</div>';
 }
@@ -955,19 +1018,29 @@ $('feed').addEventListener('click', function (e) {
   if (a === 'next') { var hp = b.closest('.card').querySelector('.hpages'), i = Math.round(hp.scrollLeft / hp.clientWidth), tot = +b.closest('.card').dataset.total; hp.scrollTo({ left: (i + 1 < tot ? i + 1 : 0) * hp.clientWidth, behavior: 'smooth' }); }
   if (a === 'copy') copyText(byId(id));
   if (a === 'ctx') openReader(id);
+  if (a === 'explain') { openReader(id); var eb = $('rEx'); if (eb) runExplain(id, eb); }
   if (a === 'auto') { b.disabled = true; b.textContent = 'Translating…'; translateBest(byId(id)).then(function (t) { if (t) S.tr[id] = true; refreshCard(id); if (t) setTimeout(function () { var hp = document.querySelector('.card[data-id="' + CSS.escape(id) + '"] .hpages'); if (hp) hp.scrollTo({ left: hp.scrollWidth, behavior: 'smooth' }); }, 60); }); }
   if (a === 'web') webTranslate(byId(id));
 });
 $('rBody').addEventListener('click', function (e) {
   if (e.target.id === 'rTr') { S.tr[readerId] = !S.tr[readerId]; var top = $('rBody').scrollTop; openReader(readerId); $('rBody').scrollTop = top; refreshCard(readerId); }
   if (e.target.id === 'rWeb') webTranslate(byId(readerId));
+  if (e.target.id === 'rEx') runExplain(readerId, e.target);
   var nb = e.target.closest('[data-open]'); if (nb) openReader(nb.dataset.open);
   if (e.target.id === 'rMt') { var rid = readerId; e.target.disabled = true; e.target.textContent = 'Translating…'; translateBest(byId(rid)).then(function (t) { if (t) S.tr[rid] = true; openReader(rid); refreshCard(rid); }); }
 });
 $('shuffle').addEventListener('click', function () { S.cat = 'All'; S.author = null; renderChips(); show('feed'); resetFeed(); });
 document.querySelector('nav').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) show(b.dataset.v); });
 $('daily').addEventListener('click', function (e) {
+  if (e.target.id === 'aiTest') {
+    S.set.aiKey = $('aiKey').value.trim(); store('settings', S.set); resetFeed();
+    if (!S.set.aiKey) { $('aiState').textContent = 'Key removed'; return; }
+    $('aiState').textContent = 'Testing…';
+    claude('Translate into German. Reply with the translation only.', 'Πάντα ῥεῖ.', 60).then(function (r) { $('aiState').textContent = 'Works: ' + r; }, function (err) { $('aiState').textContent = 'Not accepted: ' + String(err).slice(0, 80); });
+    return;
+  }
   if (e.target.id === 'dlTest') {
+    S.set.dlPlain = 0;
     S.set.deeplKey = $('dlKey').value.trim(); store('settings', S.set);
     if (!S.set.deeplKey) { $('dlState').textContent = 'Key removed'; return; }
     $('dlState').textContent = 'Testing…';
