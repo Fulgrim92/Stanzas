@@ -1,7 +1,7 @@
 {
- "version": "d7f084a85e3d",
- "built": "2026-12-03T23:58:43Z",
- "total": 14754,
+ "version": "6cc6f597d77a",
+ "built": "2026-12-04T00:17:03Z",
+ "total": 15063,
  "shards": [
   {
    "author": "Dante Alighieri",
@@ -65,13 +65,14 @@
   {
    "author": "Henri Bergson",
    "file": "henri-bergson.json",
-   "count": 588,
+   "count": 871,
    "famous": 1,
-   "hash": "a570ba62b98e",
-   "bytes": 925185,
+   "hash": "a2fcc7795320",
+   "bytes": 1435759,
    "cats": {
-    "Philosophy": 575,
-    "Nature": 13
+    "Philosophy": 856,
+    "Nature": 14,
+    "Love": 1
    },
    "langs": [
     "en",
@@ -250,13 +251,13 @@
   {
    "author": "Matthias Claudius",
    "file": "matthias-claudius.json",
-   "count": 9,
+   "count": 10,
    "famous": 0,
-   "hash": "3e8528035f72",
-   "bytes": 9676,
+   "hash": "b5685585027b",
+   "bytes": 13541,
    "cats": {
     "Nature": 4,
-    "Philosophy": 5
+    "Philosophy": 6
    },
    "langs": [
     "de"
@@ -328,12 +329,12 @@
   {
    "author": "John Donne",
    "file": "john-donne.json",
-   "count": 279,
+   "count": 276,
    "famous": 9,
-   "hash": "b11570ba6253",
-   "bytes": 622240,
+   "hash": "8de9d18b903c",
+   "bytes": 619960,
    "cats": {
-    "Love": 264,
+    "Love": 261,
     "Nature": 21
    },
    "langs": [
@@ -374,12 +375,12 @@
   {
    "author": "Albert Einstein",
    "file": "albert-einstein.json",
-   "count": 335,
+   "count": 333,
    "famous": 3,
-   "hash": "4809995d58a1",
-   "bytes": 327963,
+   "hash": "a7897b23be23",
+   "bytes": 326259,
    "cats": {
-    "Nature": 335
+    "Nature": 333
    },
    "langs": [
     "de",
@@ -477,14 +478,14 @@
   {
    "author": "Thomas Hardy",
    "file": "thomas-hardy.json",
-   "count": 222,
+   "count": 221,
    "famous": 3,
-   "hash": "025ba0586ccb",
-   "bytes": 371394,
+   "hash": "dd72d8bb2b9f",
+   "bytes": 370545,
    "cats": {
-    "Philosophy": 142,
     "Nature": 54,
-    "Love": 34
+    "Love": 34,
+    "Philosophy": 141
    },
    "langs": [
     "en"
@@ -1031,12 +1032,12 @@
   {
    "author": "François de La Rochefoucauld",
    "file": "francois-de-la-rochefoucauld.json",
-   "count": 696,
+   "count": 695,
    "famous": 7,
-   "hash": "97401686d225",
-   "bytes": 394012,
+   "hash": "a514a00e9799",
+   "bytes": 392819,
    "cats": {
-    "Philosophy": 696
+    "Philosophy": 695
    },
    "langs": [
     "fr"
@@ -1347,14 +1348,14 @@
   {
    "author": "Alfred North Whitehead",
    "file": "alfred-north-whitehead.json",
-   "count": 1817,
+   "count": 1851,
    "famous": 2,
-   "hash": "ab954423cebf",
-   "bytes": 1820214,
+   "hash": "842feb4c09d6",
+   "bytes": 1849196,
    "cats": {
-    "Philosophy": 1764,
-    "Nature": 50,
-    "Love": 3
+    "Philosophy": 1795,
+    "Nature": 52,
+    "Love": 4
    },
    "langs": [
     "en"
@@ -1408,12 +1409,12 @@
   {
    "author": "William Wordsworth",
    "file": "william-wordsworth.json",
-   "count": 130,
+   "count": 128,
    "famous": 6,
-   "hash": "3c438aee7429",
-   "bytes": 439133,
+   "hash": "4c78f06a3f66",
+   "bytes": 437993,
    "cats": {
-    "Nature": 124,
+    "Nature": 122,
     "Love": 16
    },
    "langs": [
