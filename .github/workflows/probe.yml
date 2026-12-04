@@ -1,0 +1,26 @@
+name: Probe sources
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: URLs separated by spaces
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch
+        run: |
+          mkdir -p out; i=0
+          for u in ${{ github.event.inputs.urls }}; do
+            i=$((i+1))
+            code=$(curl -sL -A "StanzaLibraryBuilder/1.0 (private reading app; github.com/Fulgrim92/Stanzas)" -o "out/$i.html" -w "%{http_code} %{url_effective}" "$u")
+            echo "$i $code $u" | tee -a out/index.txt
+            sleep 1
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: out
