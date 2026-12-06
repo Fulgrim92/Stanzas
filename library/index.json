@@ -1,6 +1,6 @@
 {
- "version": "db9f4c16536b",
- "built": "2026-12-06T10:23:02Z",
+ "version": "5219c1fe30f5",
+ "built": "2026-12-06T10:41:07Z",
  "total": 15063,
  "shards": [
   {
@@ -8,8 +8,8 @@
    "file": "dante-alighieri.json",
    "count": 101,
    "famous": 10,
-   "hash": "cd71b1fc842b",
-   "bytes": 1328691,
+   "hash": "f0427b6a4a7e",
+   "bytes": 2010148,
    "cats": {
     "Philosophy": 99,
     "Nature": 2
@@ -406,8 +406,8 @@
    "file": "epictetus.json",
    "count": 53,
    "famous": 4,
-   "hash": "715a9df76cbc",
-   "bytes": 126624,
+   "hash": "1348e44ff164",
+   "bytes": 171038,
    "cats": {
     "Philosophy": 53
    },
@@ -605,8 +605,8 @@
    "file": "horace.json",
    "count": 103,
    "famous": 9,
-   "hash": "212f0a529c67",
-   "bytes": 117745,
+   "hash": "4c351f1cfb3b",
+   "bytes": 259655,
    "cats": {
     "Philosophy": 78,
     "Nature": 22,
@@ -713,8 +713,8 @@
    "file": "laozi.json",
    "count": 81,
    "famous": 7,
-   "hash": "3d8d83e051f2",
-   "bytes": 33770,
+   "hash": "640b799b2c25",
+   "bytes": 90015,
    "cats": {
     "Philosophy": 81
    },
@@ -1139,8 +1139,8 @@
    "file": "william-shakespeare.json",
    "count": 160,
    "famous": 14,
-   "hash": "06b4067fb3c0",
-   "bytes": 151389,
+   "hash": "f73a28f7e2a0",
+   "bytes": 270316,
    "cats": {
     "Love": 135,
     "Nature": 36
@@ -1335,8 +1335,8 @@
    "file": "virgil.json",
    "count": 10,
    "famous": 3,
-   "hash": "b44cee2d2d24",
-   "bytes": 41292,
+   "hash": "3ec26ac73770",
+   "bytes": 104481,
    "cats": {
     "Nature": 9,
     "Love": 1
