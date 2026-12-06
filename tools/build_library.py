@@ -1709,6 +1709,14 @@ def pgde_units(key, data):
                 units[cur].append(l)
     for k in list(units):
         x = units[k]
+        if key in ('vergil-idyllen-voss', 'horaz-oden-voss', 'dante-streckfuss'):
+            # verse translations: a line of 140 characters or more is the editor's introduction, not the poem
+            y = []
+            for l in x:
+                if len(l) >= 140 or (not l and y and not y[-1]):
+                    continue
+                y.append(l)
+            x = units[k] = y
         while x and not x[0]:
             x.pop(0)
         while x and not x[-1]:
