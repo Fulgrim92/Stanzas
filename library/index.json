@@ -1,6 +1,6 @@
 {
- "version": "6cc6f597d77a",
- "built": "2026-12-04T12:41:33Z",
+ "version": "db9f4c16536b",
+ "built": "2026-12-06T10:23:02Z",
  "total": 15063,
  "shards": [
   {
@@ -38,8 +38,8 @@
    "file": "marcus-aurelius.json",
    "count": 486,
    "famous": 8,
-   "hash": "bda4848f5680",
-   "bytes": 477724,
+   "hash": "a09602e9ad13",
+   "bytes": 734765,
    "cats": {
     "Philosophy": 486
    },
