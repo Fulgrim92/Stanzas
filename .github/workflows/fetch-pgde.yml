@@ -1,0 +1,31 @@
+name: Fetch German translations
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Fetch again even if cached (yes/no)'
+        required: false
+        default: 'no'
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/pgde.py ${{ inputs.force == 'yes' && '--force' || '' }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "stanza-library-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sources/pgde
+          if ! git diff --cached --quiet; then
+            git commit -m "German translations from Projekt Gutenberg-DE"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 10; done
+          fi
+          gh workflow run build-library.yml -R ${{ github.repository }}

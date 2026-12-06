@@ -1619,6 +1619,176 @@ def catalog_ids_any(by, words, lang, n):
     return sorted(set(hits))[:n]
 
 
+# ---------------------------------------------------------------- classic German translations
+ROMAN = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100}
+ORD_DE = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebente', 'achte', 'neunte', 'zehnte']
+ZH = {'一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9}
+
+
+def roman(s):
+    n, prev = 0, 0
+    for c in reversed(s.upper()):
+        v = ROMAN.get(c, 0)
+        n, prev = (n - v, prev) if v < prev else (n + v, v)
+    return n
+
+
+def zh_num(s):
+    s = s.strip('第章')
+    if s == '十':
+        return 10
+    if '十' in s:
+        a, b = s.split('十')
+        return (ZH.get(a, 1) if a else 1) * 10 + (ZH.get(b, 0) if b else 0)
+    return ZH.get(s, 0)
+
+
+def orig_keys(author):
+    """Original passages of an author by a key the German translation can be matched on."""
+    out = {}
+    for it in ITEMS.get(author, []):
+        t = it['t']
+        k = None
+        if author == 'Laozi':
+            k = zh_num(t) or None
+        elif author == 'William Shakespeare':
+            m = re.match(r'Sonnet (\d+)', t)
+            k = int(m.group(1)) if m else None
+        elif author == 'Dante Alighieri':
+            m = re.match(r'(Inferno|Purgatorio|Paradiso), Canto ([IVXLC]+)$', t)
+            k = (m.group(1), roman(m.group(2))) if m else None
+        elif author in ('Horace', 'Marcus Aurelius'):
+            m = re.match(r'([IVX]+|\d+)\.(\d+)$', t)
+            k = ((roman(m.group(1)) if not m.group(1).isdigit() else int(m.group(1))), int(m.group(2))) if m else None
+        elif author in ('Virgil', 'Epictetus'):
+            m = re.search(r'(\d+)$', t)
+            k = int(m.group(1)) if m else None
+        if k is not None and it['l'] != 'de':
+            out[k] = it
+    return out
+
+
+def pgde_units(key, data):
+    ch = data['chapters']
+    units = {}
+    body = lambda x: [l for l in x if not l.startswith('§ ')]
+    if key in ('laozi-wilhelm', 'shakespeare-sonette-tieck'):
+        for c in ch:
+            if re.fullmatch(r'\d+', c['h']):
+                units[int(c['h'])] = body(c['x'])
+    elif key == 'dante-streckfuss':
+        cantos = [c for c in ch if any(re.match(r'§ \S+ Gesang', l) for l in c['x'][:3])]
+        if len(cantos) == 100:
+            for i, c in enumerate(cantos):
+                k = ('Inferno', i + 1) if i < 34 else ('Purgatorio', i - 33) if i < 67 else ('Paradiso', i - 66)
+                units[k] = body(c['x'])
+    elif key == 'horaz-oden-voss':
+        book, last = 0, 99
+        for c in ch:
+            m = re.match(r'(\d+)\.', c['h'])
+            if not m:
+                continue
+            n = int(m.group(1))
+            if n <= last:
+                book += 1
+            last = n
+            units[(book, n)] = body(c['x'])
+    elif key == 'vergil-idyllen-voss':
+        for c in ch:
+            m = re.match(r'(\w+) Idylle', c['h'])
+            if m and m.group(1).lower() in ORD_DE:
+                units[ORD_DE.index(m.group(1).lower()) + 1] = body(c['x'])
+    elif key == 'epiktet-hilty':
+        cur = None
+        for l in ch[0]['x'] if ch else []:
+            m = re.fullmatch(r'§ (\d+)', l)
+            if m:
+                cur = int(m.group(1))
+                units[cur] = []
+            elif cur:
+                units[cur].append(l)
+    for k in list(units):
+        x = units[k]
+        while x and not x[0]:
+            x.pop(0)
+        while x and not x[-1]:
+            x.pop()
+        if not x:
+            del units[k]
+    return units
+
+
+def schneider_units(raw):
+    """Marc Aurel, Selbstbetrachtungen (F. C. Schneider): '<Erstes> Buch', then paragraphs numbered on their own line."""
+    text = strip_gutenberg(raw)
+    books = ['erstes', 'zweites', 'drittes', 'viertes', 'fünftes', 'sechstes', 'siebentes', 'achtes', 'neuntes', 'zehntes', 'elftes', 'zwölftes']
+    units, b, n, cur = {}, 0, None, []
+    def flush():
+        if b and n:
+            paras, buf = [], []
+            for l in cur:
+                if l.strip():
+                    buf.append(l.strip())
+                elif buf:
+                    paras += [' '.join(buf), '']
+                    buf = []
+            if buf:
+                paras.append(' '.join(buf))
+            while paras and not paras[-1]:
+                paras.pop()
+            if paras:
+                units[(b, n)] = paras
+    for l in text.split('\n'):
+        s = l.strip()
+        m = re.fullmatch(r'(\w+) Buch\.?', s)
+        if m and m.group(1).lower() in books:
+            flush()
+            b, n, cur = books.index(m.group(1).lower()) + 1, None, []
+            continue
+        if b and re.fullmatch(r'\d{1,3}\.?', s):
+            flush()
+            n, cur = int(s.rstrip('.')), []
+            continue
+        if n:
+            cur.append(l)
+    flush()
+    return units
+
+
+def attach_de(author, units, label):
+    origs = orig_keys(author)
+    pairs = [(origs[k], units[k]) for k in origs if k in units]
+    if len(pairs) < max(3, 0.3 * len(origs)):
+        log(f'    {author} [de] {label}: only {len(pairs)} of {len(origs)} matched, not used')
+        return
+    ratios = sorted(len(' '.join(t)) / max(1, len(' '.join(it['x']))) for it, t in pairs)
+    med = ratios[len(ratios) // 2]
+    good = [(it, t) for it, t in pairs if med / 2.2 <= len(' '.join(t)) / max(1, len(' '.join(it['x']))) <= med * 2.2]
+    if len(good) / len(pairs) < 0.82:
+        log(f'    {author} [de] {label}: lengths disagree ({len(good) / len(pairs):.0%} consistent), not used')
+        return
+    for it, t in good:              # a pair whose length is far off is left out rather than shown wrong
+        it['tr'] = [x for x in it.get('tr', []) if x['l'] != 'de'] + [{'l': 'de', 'n': label, 'x': t}]
+    log(f'  + {author} [de] {label}: {len(good)} of {len(origs)} passages ({len(good) / len(pairs):.0%} consistent)')
+
+
+PGDE = [('Laozi', 'laozi-wilhelm'), ('William Shakespeare', 'shakespeare-sonette-tieck'), ('Dante Alighieri', 'dante-streckfuss'),
+        ('Horace', 'horaz-oden-voss'), ('Virgil', 'vergil-idyllen-voss'), ('Epictetus', 'epiktet-hilty')]
+
+
+def german_translations():
+    for author, key in PGDE:
+        f = os.path.join('sources/pgde', key + '.json')
+        if not os.path.exists(f):
+            log(f'  - {author} [de]: {key} not fetched yet')
+            continue
+        data = json.load(open(f, encoding='utf-8'))
+        attach_de(author, pgde_units(key, data), f'Übers. {data["translator"]}, Projekt Gutenberg-DE')
+    raw, via = fetch_book(15028)
+    if raw:
+        attach_de('Marcus Aurelius', schneider_units(raw), 'Übers. F. C. Schneider (1857), Project Gutenberg #15028')
+
+
 # ---------------------------------------------------------------- write
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -1636,6 +1806,8 @@ def main():
     wikisource({'en'})
     log('== Translations')
     translations()
+    log('== German translations')
+    german_translations()
     # English translations stand in only while too little of the original is in the library
     for who, orig, name in (('Albert Einstein', 'de', 'German'), ('Henri Bergson', 'fr', 'French')):
         its = ITEMS.get(who, [])
