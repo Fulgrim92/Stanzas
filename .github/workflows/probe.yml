@@ -6,7 +6,7 @@ on:
         description: URLs separated by spaces
         required: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -20,7 +20,8 @@ jobs:
             echo "$i $code $u" | tee -a out/index.txt
             sleep 1
           done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe
-          path: out
+      - name: Push to the probe branch
+        run: |
+          cd out && git init -q && git checkout -q -b probe && git add -A
+          git -c user.name=probe -c user.email=probe@example.com commit -q -m probe
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe
