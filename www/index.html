@@ -417,6 +417,21 @@ function fromShard(x){
     source: [x.t, x.w].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(' · ') };
 }
 var ALL = [], BYID = {};
+/* A tapped notification names its passage. When the tap starts the app, the library is not loaded yet,
+   so the request waits until it is; if a library update renamed the passage, it is found by author and first line. */
+var PENDING_OPEN = null;
+function findPassage(x){
+  if (byId(x.id)) return x.id;
+  if (!x.a || !x.f) return null;
+  var norm = function (t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }, f = norm(x.f);
+  var hit = BIG.concat(CORE).filter(function (q) { return q.author === x.a && norm(q.lines.filter(function (l) { return l.trim(); })[0]) === f; })[0];
+  return hit ? hit.id : null;
+}
+function openPending(){
+  if (!PENDING_OPEN) return;
+  var id = findPassage(PENDING_OPEN);
+  if (id) { PENDING_OPEN = null; openReader(id); }
+}
 function rebuild(){
   var core = CORE.concat(S.added).map(function (q) {
     var c = S.custom[q.id];
@@ -797,7 +812,7 @@ function schedule(){
           var hm = S.set[k[0]].split(':'), at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, +hm[0], +hm[1], 0);
           if (at <= now) return;
           var q = pick(k[1], at, k[2]);
-          out.push({ id: d * 2 + idx + 1, title: k[3] + ' · ' + q.author, body: q.lines.filter(function (l) { return l.trim(); }).slice(0, 4).join('\n'), schedule: { at: at, allowWhileIdle: true }, extra: { id: q.id } });
+          out.push({ id: d * 2 + idx + 1, title: k[3] + ' · ' + q.author, body: q.lines.filter(function (l) { return l.trim(); }).slice(0, 4).join('\n'), schedule: { at: at, allowWhileIdle: true }, extra: { id: q.id, a: q.author, f: (q.lines.filter(function (l) { return l.trim(); })[0] || '').trim() } });
         });
       }
       if (out.length) return LN.schedule({ notifications: out });
@@ -849,7 +864,7 @@ function loadCached(){
       var items = [];
       arr.forEach(function (a) { if (a && a.data) a.data.forEach(function (x) { items.push(fromShard(x)); }); });
       linkNeighbours(items);
-      BIG = items; rebuild();
+      BIG = items; rebuild(); openPending();
     });
   });
 }
@@ -1128,7 +1143,7 @@ $('bannerGo').addEventListener('click', function () { openUrl(apkUrl); toast('Op
 $('bannerX').addEventListener('click', function () { store('skipBuild', +$('banner').dataset.build || 0); $('banner').classList.remove('show'); });
 (function () {
   var LN = plugin('LocalNotifications');
-  if (LN && LN.addListener) LN.addListener('localNotificationActionPerformed', function (ev) { var id = ev && ev.notification && ev.notification.extra && ev.notification.extra.id; if (id && byId(id)) openReader(id); });
+  if (LN && LN.addListener) LN.addListener('localNotificationActionPerformed', function (ev) { var x = ev && ev.notification && ev.notification.extra; if (x && x.id) { PENDING_OPEN = x; openPending(); } });
   var App = plugin('App');
   if (App && App.addListener) App.addListener('resume', function () { syncLibrary(); checkAppUpdate(); });
 })();
@@ -1417,7 +1432,7 @@ var SHADER = (function () {
   };
 })();
 
-rebuild(); startFx(); renderChips(); resetFeed();
+rebuild(); startFx(); renderChips(); resetFeed(); openPending();
 loadCached().then(function () { if (BIG.length) resetFeed(); }).then(function () { syncLibrary(); checkAppUpdate(); schedule(); });
 </script>
 </body>
